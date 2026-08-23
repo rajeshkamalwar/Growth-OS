@@ -180,12 +180,12 @@ async def build_customer_dashboard(
     website = await session.scalar(
         select(WebsiteAnalysis)
         .where(WebsiteAnalysis.tenant_id == tenant_id, WebsiteAnalysis.workspace_id == workspace_id)
-        .order_by(WebsiteAnalysis.created_at.desc())
+        .order_by(WebsiteAnalysis.created_at.desc(), WebsiteAnalysis.id.desc())
     )
     geo = await session.scalar(
         select(GeoAnalysis)
         .where(GeoAnalysis.tenant_id == tenant_id, GeoAnalysis.workspace_id == workspace_id)
-        .order_by(GeoAnalysis.created_at.desc())
+        .order_by(GeoAnalysis.created_at.desc(), GeoAnalysis.id.desc())
     )
     authority = await session.scalar(
         select(AuthorityOpportunityAnalysis)
@@ -193,12 +193,18 @@ async def build_customer_dashboard(
             AuthorityOpportunityAnalysis.tenant_id == tenant_id,
             AuthorityOpportunityAnalysis.workspace_id == workspace_id,
         )
-        .order_by(AuthorityOpportunityAnalysis.created_at.desc())
+        .order_by(
+            AuthorityOpportunityAnalysis.created_at.desc(), AuthorityOpportunityAnalysis.id.desc()
+        )
     )
     cycle = await session.scalar(
         select(MonitoringCycle)
         .where(MonitoringCycle.tenant_id == tenant_id, MonitoringCycle.workspace_id == workspace_id)
-        .order_by(MonitoringCycle.created_at.desc())
+        .order_by(
+            MonitoringCycle.updated_at.desc(),
+            MonitoringCycle.created_at.desc(),
+            MonitoringCycle.id.desc(),
+        )
     )
     seo_findings = list(
         (

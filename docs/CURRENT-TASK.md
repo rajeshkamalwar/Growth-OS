@@ -4,24 +4,25 @@
 
 V1-008 — V1 Hardening and End-to-End Acceptance
 
-## Status: V1-007 locally validated; V1-008 implementation in progress
+## Status: V1-008 locally validated; external acceptance pending
 
-V1-007 now provides a tenant-safe local customer dashboard and durable evidence-backed report history across business memory, goals, website/SEO, GEO/AEO, social, authority, orchestrator priorities, monitoring, approvals, audit activity, and progress. It distinguishes observed, inferred, stale, partial, and unavailable states and does not fabricate customer metrics. Evidence is recorded in [`docs/evidence/v1-007-local.md`](evidence/v1-007-local.md).
+V1-008 now provides a passing realistic local customer journey across onboarding/business memory, goal and policy, website/SEO, GEO/AEO, social, authority/backlinks, cross-domain orchestration, monitoring pause/resume, approval boundaries, reporting, and dashboard integration. Evidence is recorded in [`docs/evidence/v1-008-local.md`](evidence/v1-008-local.md).
 
-The local vertical proves localhost HTTP/API integration, not rendered-browser behavior, production connector truth, PostgreSQL runtime operation, or external outcomes. Completion credit remains bounded by actual acceptance evidence.
+Local construction is complete through V1-008. The roadmap score remains `0 / 15` under the existing scorecard rule because live connectors, controlled external-action exercises, PostgreSQL runtime, rendered-browser behavior, continuous staging runtime, and required reviewed merge evidence remain pending. The consolidated register is [`docs/DEFERRED-ACCEPTANCE.md`](DEFERRED-ACCEPTANCE.md).
 
 ## Preserved prior evidence
 
 - V1-005 local authority evidence: [`docs/evidence/v1-005-local.md`](evidence/v1-005-local.md).
 - V1-006 local orchestrator evidence: [`docs/evidence/v1-006-local.md`](evidence/v1-006-local.md).
 - V1-007 local reporting evidence: [`docs/evidence/v1-007-local.md`](evidence/v1-007-local.md).
+- V1-008 local end-to-end evidence: [`docs/evidence/v1-008-local.md`](evidence/v1-008-local.md).
 - V1-004 local social evidence: [`docs/evidence/v1-004-local.md`](evidence/v1-004-local.md).
 - V1-003 local GEO evidence: [`docs/evidence/v1-003-local.md`](evidence/v1-003-local.md).
 - V1-002 local website/SEO evidence: [`docs/evidence/v1-002-local.md`](evidence/v1-002-local.md).
 
-## Active implementation target
+## Remaining acceptance target
 
-Construct and execute a realistic local V1 end-to-end acceptance scenario from customer onboarding through reporting and dashboard integration. Cover positive and failure paths, tenant isolation, persistence, deduplication, provenance, audit records, malformed and missing evidence, acquisition/cache/robots failures, duplicate work, idempotency, retries, pause and approval boundaries, rollback notes, empty and partial customer states, packaging, migrations, routes, and API contracts. Consolidate all unavailable external gates without promoting their acceptance status.
+Close the consolidated deferred gates only in explicitly authorized environments. Do not promote any capability beyond its linked evidence and do not perform external writes, spending, account changes, deployment, outreach, publishing, backlink creation, or site modification without the required approval.
 
 ## Deferred acceptance register
 

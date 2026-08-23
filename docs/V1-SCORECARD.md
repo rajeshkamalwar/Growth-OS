@@ -7,9 +7,9 @@ definition-of-done customer outcomes. An outcome earns credit only after its end
 check passes with linked evidence. Reusable foundations and partial verticals earn no fractional or
 completion credit.
 
-- **Current milestone:** V1-002 — local supplied-evidence vertical validated; gated external
+- **Current milestone:** V1-008 — complete local customer workflow validated; gated external
   acceptance remains
-- **Next milestone:** V1-002 approved read-only connectors and controlled-target site adapter
+- **Next milestone:** close the consolidated deferred acceptance register in authorized environments
 - **Last evidence date:** 2026-08-23
 - **DEVOPS-006 merge:** `8b18052fead4ed2d0a49ec1899d44531e61bdef7`
   ([PR #111](https://github.com/rajeshkamalwar/Growth-OS/pull/111))
@@ -63,6 +63,19 @@ These foundations reduce implementation work but contribute **zero completion cr
   earns no completion credit until approved production read-only ingestion and approved
   sandbox/test-account provider execution pass. See
   [local V1-004 evidence](evidence/v1-004-local.md).
+- Tenant-safe local GEO/AEO observations and opportunity reasoning using supplied/cached evidence,
+  with explicit live-provider-unavailable states. See [local V1-003 evidence](evidence/v1-003-local.md).
+- Tenant-safe local authority/backlink evidence, competitive opportunities, provenance, confidence,
+  history, dedupe, and review-only outreach drafts. See [local V1-005 evidence](evidence/v1-005-local.md).
+- Deterministic cross-domain orchestration, monitoring history, dedupe, pause/kill/resume, approvals,
+  and auditability over stored local evidence. See [local V1-006 evidence](evidence/v1-006-local.md).
+- Plain-language customer dashboard and durable evidence-backed report history across the V1 domains.
+  See [local V1-007 evidence](evidence/v1-007-local.md).
+- A passing representative local V1 workflow covering positive and failure paths across onboarding,
+  intelligence domains, prioritization, controls, reporting, and customer routes. This remains
+  uncredited because external/runtime acceptance requirements are pending. See
+  [local V1-008 evidence](evidence/v1-008-local.md) and the
+  [deferred acceptance register](DEFERRED-ACCEPTANCE.md).
 - Deterministic development handoff, gate, review, recovery, and bounded auto-merge infrastructure
   through DEVOPS-006.
 - Existing unit/integration, tenant-boundary, migration, lint, formatting, typing, and dependency
