@@ -71,13 +71,16 @@ recommendations with provenance and confidence.
 **Dependencies.** V1-001 business/site context and persistent memory.
 
 **Acceptance criteria.** A fixture-backed end-to-end run ingests a representative site and cached or
-sandboxed read-only source results, produces deterministic tenant-scoped snapshots and actionable
-SEO findings, distinguishes unavailable/unknown data from zero, deduplicates repeat runs, and never
-changes a live site.
+sandboxed source results, produces deterministic tenant-scoped snapshots and actionable SEO
+findings, distinguishes unavailable/unknown data from zero, deduplicates repeat runs, and never
+changes a live site. Completion credit also requires separately approved read-only acceptance
+evidence that one customer can connect and ingest its website, Search Console, GA4, and basic SERP
+sources. Fixtures remain required test coverage but are not sufficient completion evidence.
 
 **Verification evidence.** Parser, connector-contract, snapshot, opportunity, provenance,
 idempotency, failure, and two-tenant isolation tests; representative report fixtures; browser/API
-acceptance output; connector-permission inventory; and reviewed PR SHAs.
+acceptance output; connector-permission inventory; redacted evidence from the approved read-only
+integration acceptance; and reviewed PR SHAs.
 
 **Risk classification and gates.** Low risk for offline analysis and read-only integrations; medium
 risk for new connector endpoints, jobs, or additive tables expressly included here. OAuth/account
@@ -135,13 +138,15 @@ scheduling or publishing.
 V1-003 after those dependencies are met.
 
 **Acceptance criteria.** An end-to-end test generates channel-appropriate drafts from traceable
-customer inputs, prevents unsupported metric claims, preserves draft/review/approval state, ingests
-fixture or approved read-only performance idempotently, and proves no publish call can occur without
-a separate explicit human authorization and configured policy.
+customer inputs, prevents unsupported metric claims, preserves draft/review/approval state, and
+ingests fixture performance idempotently. Completion credit also requires separately approved
+read-only acceptance evidence that one customer can connect and ingest observed performance through
+at least one production social integration; fixtures are not sufficient completion evidence. No
+publish call can occur without a separate explicit human authorization and configured policy.
 
 **Verification evidence.** Strategy, provenance, content-safety, workflow-state, provider-contract,
-idempotency, no-publish, audit, and tenant-isolation tests; representative customer review flow; and
-reviewed PR SHAs.
+idempotency, no-publish, audit, and tenant-isolation tests; representative customer review flow;
+redacted evidence from the approved production social read-only acceptance; and reviewed PR SHAs.
 
 **Risk classification and gates.** Low risk for internal drafts and fixture/read-only analysis;
 medium risk for included additive APIs, jobs, or provider adapter. Social account modification,
@@ -264,8 +269,10 @@ observability, security, failure handling, and operator/customer documentation.
 
 **Acceptance criteria.** All 15 scorecard outcomes pass end to end with linked evidence; full local
 and CI gates pass; recovery and pause behavior are exercised; tenant, auth, approval, cost, audit,
-and evidence boundaries hold; no blocking independent review finding remains; and any gated external
-acceptance step remains unexecuted until separately approved.
+and evidence boundaries hold; and no blocking independent review finding remains. Any read-only
+integration acceptance required for completion credit must be separately approved and executed;
+approval-gated publishing, outreach, live-site modification, or other external-write acceptance
+steps remain unexecuted unless separately authorized.
 
 **Verification evidence.** Versioned acceptance matrix and artifacts, full test/lint/format/type/
 security/dependency/migration gates, performance and accessibility results, failure/recovery drill,

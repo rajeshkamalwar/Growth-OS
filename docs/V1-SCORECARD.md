@@ -83,3 +83,7 @@ production deployment or external-action permission.
 Update this scorecard only from acceptance evidence. For each credited outcome, link the passing
 end-to-end check and reviewed merge SHA, advance the numerator by one, recalculate
 `completed / 15 * 100`, update the evidence date, and preserve partial foundations separately.
+Fixture or sandbox coverage alone cannot credit outcomes that require core or production connector
+operation; link separately approved, redacted read-only integration acceptance evidence for those
+outcomes. This evidence requirement does not authorize account changes, secrets, publishing,
+external writes, or production deployment.
