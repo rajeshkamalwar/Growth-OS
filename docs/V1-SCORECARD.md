@@ -7,8 +7,9 @@ definition-of-done customer outcomes. An outcome earns credit only after its end
 check passes with linked evidence. Reusable foundations and partial verticals earn no fractional or
 completion credit.
 
-- **Current milestone:** V1-001 — acceptance passed; reviewed merge pending
-- **Next milestone:** V1-002 — Website intelligence and SEO execution, after V1-001 merge
+- **Current milestone:** V1-002 — local supplied-evidence vertical validated; gated external
+  acceptance remains
+- **Next milestone:** V1-002 approved read-only connectors and controlled-target site adapter
 - **Last evidence date:** 2026-08-23
 - **DEVOPS-006 merge:** `8b18052fead4ed2d0a49ec1899d44531e61bdef7`
   ([PR #111](https://github.com/rajeshkamalwar/Growth-OS/pull/111))
@@ -51,6 +52,11 @@ These foundations reduce implementation work but contribute **zero completion cr
   pending reviewed merge.
 - Offline on-page evidence extraction and bounded robots acquisition/caching policy substrates,
   including the completed PRODUCT-015 selector.
+- Tenant-safe durable supplied-HTML website analyses, deterministic prioritized SEO findings,
+  unknown-versus-zero connector states, deduplication, redacted audit, and customer presentation.
+  This remains partial and earns no completion credit until the roadmap's approved real connector
+  and controlled-target adapter acceptance passes. See
+  [local V1-002 evidence](evidence/v1-002-local.md).
 - Deterministic development handoff, gate, review, recovery, and bounded auto-merge infrastructure
   through DEVOPS-006.
 - Existing unit/integration, tenant-boundary, migration, lint, formatting, typing, and dependency
@@ -68,13 +74,15 @@ reviewed V1-001 merge. Delivery order and detailed boundaries are defined in the
 
 ## Blockers
 
-No current blocker is recorded. A demonstrated product-delivery blocker may justify narrowly scoped
-infrastructure work, but development-tooling expansion remains frozen after DEVOPS-006 and should
-remain below 10% of sprint effort.
+V1-002 completion is blocked at its explicit external-action boundary. Local supplied-evidence
+analysis is validated, but roadmap acceptance requires approved real read-only website/Search
+Console/GA4/SERP ingestion and one reversible write against a controlled non-live site-adapter target.
 
 ## High-risk gates awaiting approval
 
-None currently. PR #112 merged PRODUCT-015, so it is not a pending approval gate.
+Approval is required before providing connector credentials or accessing real customer data sources,
+and before exercising any site adapter that writes to an external target, including a controlled
+non-live target. No such access or write has occurred.
 
 Future milestones identify gates, but they are not pre-approved: authentication/authorization or
 tenant-isolation architecture, destructive migrations, secrets, production infrastructure or

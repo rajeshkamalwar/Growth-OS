@@ -33,4 +33,20 @@ def create_web_router() -> APIRouter:
     async def onboarding_js() -> FileResponse:
         return FileResponse(ASSETS / "onboarding.js", media_type="text/javascript")
 
+    @router.get("/website-intelligence", include_in_schema=False)
+    async def website_intelligence() -> FileResponse:
+        return FileResponse(
+            ASSETS / "website_intelligence.html",
+            media_type="text/html",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @router.get("/website-intelligence.css", include_in_schema=False)
+    async def website_intelligence_css() -> FileResponse:
+        return FileResponse(ASSETS / "website_intelligence.css", media_type="text/css")
+
+    @router.get("/website-intelligence.js", include_in_schema=False)
+    async def website_intelligence_js() -> FileResponse:
+        return FileResponse(ASSETS / "website_intelligence.js", media_type="text/javascript")
+
     return router

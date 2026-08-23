@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website intelligence | Growth OS</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/website-intelligence.css"><script src="/website-intelligence.js" defer></script>
+</head>
+<body>
+  <header><a href="/onboarding">Growth OS</a><span>Website intelligence</span></header>
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Website and SEO</p><h1 id="page-title">See what needs attention</h1>
+      <p>Analyze a bounded HTML observation from your connected website. Growth OS stores evidence, explains priorities, and never changes your site.</p>
+    </section>
+    <div id="error" role="alert" hidden></div><div id="status" role="status" aria-live="polite"></div>
+    <section class="card" aria-labelledby="analyze-title">
+      <h2 id="analyze-title">Analyze one page safely</h2>
+      <form id="analysis-form">
+        <label for="page-url">Page address</label><input id="page-url" type="url" required>
+        <label for="page-html">Page HTML</label><textarea id="page-html" required rows="12" maxlength="1000000" placeholder="Paste the HTML captured from a page you are authorized to analyze"></textarea>
+        <button type="submit">Analyze page</button>
+      </form>
+      <p class="note">This local V1 flow does not crawl, connect accounts, publish, or modify a website. Search Console, GA4, and SERP data remain marked unavailable until approved read-only connectors are configured.</p>
+    </section>
+    <section id="results" class="card" aria-labelledby="results-title" hidden>
+      <div class="score"><div><p class="eyebrow">Observed health</p><h2 id="results-title">Latest analysis</h2></div><strong id="health-score"></strong></div>
+      <p id="scope-note"></p><div id="source-status" class="sources"></div><div id="findings"></div>
+    </section>
+  </main>
+</body>
+</html>

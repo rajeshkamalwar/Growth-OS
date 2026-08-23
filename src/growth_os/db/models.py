@@ -1,5 +1,6 @@
 from datetime import date, datetime
 from enum import StrEnum
+from typing import Any
 from uuid import UUID
 
 from sqlalchemy import (
@@ -60,6 +61,17 @@ class AutonomyLevel(StrEnum):
     RECOMMEND_ONLY = "recommend_only"
     APPROVAL_REQUIRED = "approval_required"
     LOW_RISK_AUTO = "low_risk_auto"
+
+
+class WebsiteAnalysisStatus(StrEnum):
+    COMPLETED = "completed"
+    FAILED = "failed"
+
+
+class SeoFindingSeverity(StrEnum):
+    HIGH = "high"
+    MEDIUM = "medium"
+    LOW = "low"
 
 
 class Tenant(UUIDTimestampMixin, Base):
@@ -217,6 +229,89 @@ class WorkspaceCompetitor(UUIDTimestampMixin, Base):
     def __init__(self, **kwargs: object) -> None:
         kwargs.setdefault("is_archived", False)
         super().__init__(**kwargs)
+
+
+class WebsiteAnalysis(UUIDTimestampMixin, Base):
+    __tablename__ = "website_analyses"
+    __table_args__ = (
+        UniqueConstraint("id", "tenant_id", name="uq_website_analyses_id_tenant_id"),
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_website_analyses_workspace_tenant",
+        ),
+        ForeignKeyConstraint(
+            ["site_id", "workspace_id", "tenant_id"],
+            ["sites.id", "sites.workspace_id", "sites.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_website_analyses_site_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id",
+            "workspace_id",
+            "site_id",
+            "input_hash",
+            name="uq_website_analyses_tenant_workspace_site_input",
+        ),
+    )
+
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    site_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    source_kind: Mapped[str] = mapped_column(String(30), nullable=False)
+    input_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[WebsiteAnalysisStatus] = mapped_column(
+        Enum(
+            WebsiteAnalysisStatus,
+            native_enum=False,
+            create_constraint=True,
+            name="website_analysis_status",
+            values_callable=lambda enum: [item.value for item in enum],
+            length=20,
+        ),
+        nullable=False,
+    )
+    page_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    health_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+
+
+class SeoFinding(UUIDTimestampMixin, Base):
+    __tablename__ = "seo_findings"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["analysis_id", "tenant_id"],
+            ["website_analyses.id", "website_analyses.tenant_id"],
+            ondelete="CASCADE",
+            name="fk_seo_findings_analysis_tenant",
+        ),
+        UniqueConstraint("analysis_id", "fingerprint", name="uq_seo_findings_analysis_fingerprint"),
+    )
+
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    site_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    analysis_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    category: Mapped[str] = mapped_column(String(40), nullable=False)
+    severity: Mapped[SeoFindingSeverity] = mapped_column(
+        Enum(
+            SeoFindingSeverity,
+            native_enum=False,
+            create_constraint=True,
+            name="seo_finding_severity",
+            values_callable=lambda enum: [item.value for item in enum],
+            length=10,
+        ),
+        nullable=False,
+    )
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    explanation: Mapped[str] = mapped_column(String(1000), nullable=False)
+    recommendation: Mapped[str] = mapped_column(String(1000), nullable=False)
+    source_url: Mapped[str] = mapped_column(String(2048), nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    confidence: Mapped[str] = mapped_column(String(20), nullable=False)
 
 
 class Membership(UUIDTimestampMixin, Base):

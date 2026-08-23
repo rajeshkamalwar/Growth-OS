@@ -2,28 +2,27 @@
 
 ## Task ID
 
-V1-001 ([GitHub issue #115](https://github.com/rajeshkamalwar/Growth-OS/issues/115))
+V1-002 — Website and SEO intelligence engine
 
-## Status: acceptance passed — independent review and merge pending
+## Status: local supplied-evidence vertical validated — external acceptance approval required
 
-The V1 customer-capability sprint is authorized by PLANNING-025
-([issue #113](https://github.com/rajeshkamalwar/Growth-OS/issues/113)) and measured by
-[`docs/V1-SCORECARD.md`](V1-SCORECARD.md). DEVOPS-006 and PRODUCT-015 remain complete at their
-recorded merge SHAs; development-tooling expansion remains frozen.
+The local V1-002 vertical now provides tenant-safe, durable, idempotent website and SEO intelligence
+from bounded customer-supplied same-origin HTML observations. It produces source-backed prioritized
+findings, explicitly reports unavailable connector data, and exposes a plain-language customer page
+at `/website-intelligence`. Evidence is recorded in
+[`docs/evidence/v1-002-local.md`](evidence/v1-002-local.md).
 
-V1-001 now provides a responsive eight-step onboarding journey and a durable tenant/workspace-
-scoped business-context read. Host Chrome and disposable PostgreSQL acceptance passed for two
-tenants, revisit/edit behavior, reversible competitor archive/restore, redacted audits, responsive
-and keyboard behavior, migration recovery, and the full local repository gates. Evidence is in
-[`docs/evidence/v1-001/verification.md`](evidence/v1-001/verification.md). PR #116 remains a draft
-until its exact final head receives a fresh zero-finding independent review.
+This validated slice performs no live crawl, connector OAuth, external account access, website write,
+or scheduled work. Full V1-002 roadmap acceptance cannot proceed without explicit authorization for
+real read-only website/Search Console/GA4/SERP ingestion and for one reversible write against a
+controlled non-live site-adapter target.
 
 ## Next implementation target
 
-After V1-001 merges, credit scorecard outcomes 1 and 2 with the reviewed merge SHA, then begin
-V1-002 — Website intelligence and SEO execution. Start with its safe offline/read-only vertical and
-do not treat fixtures as completion evidence for required live connectors or controlled-target
-execution.
+After authorization, exercise approved read-only customer ingestion and a controlled non-live
+site-adapter target through the existing policy, approval, audit, pause, idempotency, verification,
+and rollback foundations. Do not treat the supplied-evidence vertical as proof of live connector or
+external-write behavior.
 
 ## Approval and execution gates
 
@@ -36,12 +35,12 @@ Explicit human approval remains required for authentication/authorization archit
 tenant-isolation architecture, destructive migrations, secrets, production infrastructure or
 deployment, material security tradeoffs, spending money, external writes, live website
 modification, social publishing, outreach/email, real backlink creation, and third-party account
-modification. V1-001 required none of these gates: competitor removal is reversible soft archive,
-and all browser/PostgreSQL acceptance used disposable local targets with synthetic data.
+modification. V1-002 is currently stopped at this boundary before real connector credentials,
+approved live read-only ingestion, or a controlled-target website write.
 
 ## Rollback
 
-Revert V1-001 UI/API consumers while retaining additive `locations_markets` and `is_archived`
-state. Downgrading either V1-001 migration is disposable-environment-only unless explicit approval,
-a verified backup, and a tested recovery plan cover meaningful data. No external system,
-credential, customer account, or production recovery is required.
+Revert the website-intelligence UI/API/analyzer consumers while retaining analysis evidence.
+Migration `20260823_0009` is additive, but its downgrade drops all analysis history and is therefore
+disposable-environment-only unless explicit approval, a verified backup, and a tested recovery plan
+cover meaningful data. No external system has been modified by the local supplied-evidence slice.

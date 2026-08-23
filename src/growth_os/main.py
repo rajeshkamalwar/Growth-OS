@@ -8,6 +8,7 @@ from growth_os.api.errors import install_error_handlers
 from growth_os.api.execution import create_execution_router
 from growth_os.api.foundation import create_foundation_router
 from growth_os.api.health import ReadinessProbe, create_health_router
+from growth_os.api.website_intelligence import create_website_intelligence_router
 from growth_os.core.config import Settings, get_settings
 from growth_os.db.session import (
     check_database,
@@ -54,6 +55,7 @@ def create_app(
     app.include_router(create_health_router(app_readiness_probe))
     app.include_router(create_foundation_router(app_session_factory))
     app.include_router(create_execution_router(app_session_factory))
+    app.include_router(create_website_intelligence_router(app_session_factory))
     app.include_router(create_web_router())
     return app
 

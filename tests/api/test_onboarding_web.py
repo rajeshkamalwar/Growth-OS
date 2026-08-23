@@ -57,3 +57,22 @@ async def test_onboarding_assets_are_local_and_available(client: AsyncClient) ->
     assert "autonomySummary" in javascript.text
     assert " — ${detail}" in javascript.text
     assert 'setAttribute("aria-labelledby",`step-title-${step}`)' in javascript.text
+
+
+async def test_website_intelligence_page_is_customer_facing_and_safe(client: AsyncClient) -> None:
+    page = await client.get("/website-intelligence")
+    css = await client.get("/website-intelligence.css")
+    javascript = await client.get("/website-intelligence.js")
+
+    assert page.status_code == 200
+    assert css.status_code == 200
+    assert javascript.status_code == 200
+    assert "See what needs attention" in page.text
+    assert "never changes your site" in page.text
+    assert "Search Console, GA4, and SERP data remain marked unavailable" in page.text
+    assert 'role="alert"' in page.text
+    assert 'aria-live="polite"' in page.text
+    assert "textContent" in javascript.text
+    assert "innerHTML" not in javascript.text
+    assert "website-analyses" in javascript.text
+    assert "No website changes were made" in javascript.text
