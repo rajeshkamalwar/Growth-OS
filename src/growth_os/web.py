@@ -113,4 +113,30 @@ def create_web_router() -> APIRouter:
     async def growth_orchestrator_js() -> FileResponse:
         return FileResponse(ASSETS / "growth_orchestrator.js", media_type="text/javascript")
 
+    @router.get("/dashboard", include_in_schema=False)
+    async def dashboard() -> FileResponse:
+        return FileResponse(
+            ASSETS / "dashboard.html",
+            media_type="text/html",
+            headers={
+                "Cache-Control": "no-store",
+                "Content-Security-Policy": (
+                    "default-src 'self'; script-src 'self'; style-src 'self'; "
+                    "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+                    "base-uri 'none'; frame-ancestors 'none'"
+                ),
+                "Referrer-Policy": "no-referrer",
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "DENY",
+            },
+        )
+
+    @router.get("/dashboard.css", include_in_schema=False)
+    async def dashboard_css() -> FileResponse:
+        return FileResponse(ASSETS / "dashboard.css", media_type="text/css")
+
+    @router.get("/dashboard.js", include_in_schema=False)
+    async def dashboard_js() -> FileResponse:
+        return FileResponse(ASSETS / "dashboard.js", media_type="text/javascript")
+
     return router

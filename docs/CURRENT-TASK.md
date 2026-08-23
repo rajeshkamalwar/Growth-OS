@@ -2,26 +2,26 @@
 
 ## Task ID
 
-V1-007 — Evidence-Backed Reporting and Customer Dashboard
+V1-008 — V1 Hardening and End-to-End Acceptance
 
-## Status: V1-006 locally validated; V1-007 implementation in progress
+## Status: V1-007 locally validated; V1-008 implementation in progress
 
-V1-006 now provides a tenant-safe local Growth Orchestrator over persisted customer goals, autonomy policy, SEO, GEO/AEO, social, and authority evidence. It produces deterministic cross-domain priorities, recommendation history, provenance, approval-aware states, change detection, deduplication, no-action decisions, and workspace-effective pause/kill/resume controls. Evidence is recorded in [`docs/evidence/v1-006-local.md`](evidence/v1-006-local.md).
+V1-007 now provides a tenant-safe local customer dashboard and durable evidence-backed report history across business memory, goals, website/SEO, GEO/AEO, social, authority, orchestrator priorities, monitoring, approvals, audit activity, and progress. It distinguishes observed, inferred, stale, partial, and unavailable states and does not fabricate customer metrics. Evidence is recorded in [`docs/evidence/v1-007-local.md`](evidence/v1-007-local.md).
 
-The local vertical performs no external writes and does not prove a production scheduler, connector runtime, PostgreSQL runtime, or external-action execution. Completion credit remains bounded by actual acceptance evidence.
+The local vertical proves localhost HTTP/API integration, not rendered-browser behavior, production connector truth, PostgreSQL runtime operation, or external outcomes. Completion credit remains bounded by actual acceptance evidence.
 
 ## Preserved prior evidence
 
 - V1-005 local authority evidence: [`docs/evidence/v1-005-local.md`](evidence/v1-005-local.md).
+- V1-006 local orchestrator evidence: [`docs/evidence/v1-006-local.md`](evidence/v1-006-local.md).
+- V1-007 local reporting evidence: [`docs/evidence/v1-007-local.md`](evidence/v1-007-local.md).
 - V1-004 local social evidence: [`docs/evidence/v1-004-local.md`](evidence/v1-004-local.md).
 - V1-003 local GEO evidence: [`docs/evidence/v1-003-local.md`](evidence/v1-003-local.md).
 - V1-002 local website/SEO evidence: [`docs/evidence/v1-002-local.md`](evidence/v1-002-local.md).
 
 ## Active implementation target
 
-Build V1-007 as one coherent customer product that explains what Growth OS knows, found, prioritized, changed, completed, and needs approved. Integrate onboarding memory, goals, website/SEO, GEO/AEO, social, authority, monitoring, approvals, audit history, evidence, and progress into a plain-language dashboard plus repeatable evidence-backed report history. Do not expose only raw APIs and do not invent measurements.
-
-After local V1-007 validation and checkpoint, continue directly to V1-008 hardening and end-to-end acceptance.
+Construct and execute a realistic local V1 end-to-end acceptance scenario from customer onboarding through reporting and dashboard integration. Cover positive and failure paths, tenant isolation, persistence, deduplication, provenance, audit records, malformed and missing evidence, acquisition/cache/robots failures, duplicate work, idempotency, retries, pause and approval boundaries, rollback notes, empty and partial customer states, packaging, migrations, routes, and API contracts. Consolidate all unavailable external gates without promoting their acceptance status.
 
 ## Deferred acceptance register
 

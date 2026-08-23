@@ -873,3 +873,33 @@ class GrowthRecommendation(UUIDTimestampMixin, Base):
     cost: Mapped[int] = mapped_column(Integer, nullable=False)
     policy_factor: Mapped[int] = mapped_column(Integer, nullable=False)
     evidence: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+
+
+class CustomerReport(Base):
+    __tablename__ = "customer_reports"
+    __table_args__ = (
+        UniqueConstraint("id", "tenant_id", name="uq_customer_reports_id_tenant_id"),
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_customer_reports_workspace_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id",
+            "workspace_id",
+            "report_date",
+            "content_hash",
+            name="uq_customer_reports_dedupe",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(primary_key=True)
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    report_date: Mapped[date] = mapped_column(Date, nullable=False, index=True)
+    content_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
