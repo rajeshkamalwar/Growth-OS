@@ -29,6 +29,10 @@ Success: no issues found in 2 source files
 
 `pytest` without the venv was unavailable in this shell, so validation used the repository virtualenv.
 
+After independent review identified context-hash and citation-bound defects, commit `dc0045f` corrected both. A fresh verifier found zero actionable findings and confirmed regression coverage for brand/competitor hash divergence, stable normalized context, API deduplication behavior, and citation acceptance/rejection at the 2,048-character boundary.
+
+Full repository validation then passed: Ruff lint and format check, strict configured mypy, 967 tests passed with 7 PostgreSQL-only tests skipped because `GROWTH_OS_TEST_DATABASE_URL` was not configured, dependency audit reported no known vulnerabilities, offline Alembic `base -> head` upgrade and `20260823_0010 -> base` downgrade SQL rendered successfully, `git diff --check` passed, and the worktree was clean.
+
 ## Recovery and rollback notes
 
 Migration `20260823_0010` is additive. Downgrade drops `geo_opportunities` and `geo_analyses`, which destroys local GEO/AEO analysis history. Use downgrade only in disposable environments or after an explicit backup and restore plan for meaningful data. Application rollback is to revert the GEO analyzer, API router wiring, UI assets/routes, tests, evidence, and migration before applying the downgrade.
