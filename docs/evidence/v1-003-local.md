@@ -33,6 +33,19 @@ After independent review identified context-hash and citation-bound defects, com
 
 Full repository validation then passed: Ruff lint and format check, strict configured mypy, 967 tests passed with 7 PostgreSQL-only tests skipped because `GROWTH_OS_TEST_DATABASE_URL` was not configured, dependency audit reported no known vulnerabilities, offline Alembic `base -> head` upgrade and `20260823_0010 -> base` downgrade SQL rendered successfully, `git diff --check` passed, and the worktree was clean.
 
+## Public-interface acceptance observation
+
+The packaged FastAPI application was started over localhost with an isolated SQLite acceptance database and exercised through its real HTTP routes, rather than by calling analyzer functions directly. Observed behavior:
+
+- `/health`, `/geo-intelligence`, and `/geo-intelligence.js` returned HTTP 200.
+- The customer page displayed its plain-language purpose and explicitly disclosed that it does not contact external AI services.
+- The public tenant/workspace APIs created an isolated customer context, and `POST .../geo-analyses` returned HTTP 201 for two cached observations.
+- The response reported two prompts, one brand mention, one `OtherCo` mention, the supplied `example.org` citation domain, and live AI access as `unavailable` rather than zero or measured.
+- Repeating the exact request returned the same durable analysis with `deduplicated: true`; changing the brand context created a distinct analysis.
+- Listing returned both analyses, a mismatched tenant header returned HTTP 404, and a 2,049-character citation was rejected with HTTP 422 before persistence.
+
+Firefox browser automation was attempted for a rendered screenshot, but the local Jcode Firefox extension was not installed/connected. The network-level customer page and API acceptance passed; rendered-browser visual acceptance remains environment-blocked and is not claimed.
+
 ## Recovery and rollback notes
 
 Migration `20260823_0010` is additive. Downgrade drops `geo_opportunities` and `geo_analyses`, which destroys local GEO/AEO analysis history. Use downgrade only in disposable environments or after an explicit backup and restore plan for meaningful data. Application rollback is to revert the GEO analyzer, API router wiring, UI assets/routes, tests, evidence, and migration before applying the downgrade.
