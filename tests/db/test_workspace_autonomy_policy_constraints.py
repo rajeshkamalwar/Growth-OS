@@ -113,13 +113,15 @@ async def test_postgresql_enforces_enum_null_and_database_default(
     postgres_session: AsyncSession,
 ) -> None:
     tenant, workspace = await create_workspace(postgres_session)
+    tenant_id = tenant.id
+    workspace_id = workspace.id
     await postgres_session.execute(
         text(
             "INSERT INTO workspace_autonomy_policies "
             "(id, tenant_id, workspace_id, level) "
             "VALUES (:id, :tenant, :workspace, 'observe_only')"
         ),
-        {"id": uuid4(), "tenant": tenant.id, "workspace": workspace.id},
+        {"id": uuid4(), "tenant": tenant_id, "workspace": workspace_id},
     )
     assert (
         await postgres_session.scalar(text("SELECT is_paused FROM workspace_autonomy_policies"))
@@ -137,7 +139,7 @@ async def test_postgresql_enforces_enum_null_and_database_default(
     ):
         with pytest.raises(IntegrityError):
             await postgres_session.execute(
-                text(statement), {"id": uuid4(), "tenant": tenant.id, "workspace": workspace.id}
+                text(statement), {"id": uuid4(), "tenant": tenant_id, "workspace": workspace_id}
             )
             await postgres_session.commit()
         await postgres_session.rollback()

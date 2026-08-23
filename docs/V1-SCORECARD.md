@@ -7,8 +7,8 @@ definition-of-done customer outcomes. An outcome earns credit only after its end
 check passes with linked evidence. Reusable foundations and partial verticals earn no fractional or
 completion credit.
 
-- **Current milestone:** V1-001 — Business onboarding and persistent memory
-- **Next milestone:** V1-001 — complete and prove the first vertical customer journey
+- **Current milestone:** V1-001 — acceptance passed; reviewed merge pending
+- **Next milestone:** V1-002 — Website intelligence and SEO execution, after V1-001 merge
 - **Last evidence date:** 2026-08-23
 - **DEVOPS-006 merge:** `8b18052fead4ed2d0a49ec1899d44531e61bdef7`
   ([PR #111](https://github.com/rajeshkamalwar/Growth-OS/pull/111))
@@ -19,8 +19,8 @@ completion credit.
 
 | # | Customer outcome | Roadmap owner | Status | Completion evidence |
 |---:|---|---|---|---|
-| 1 | Complete a plain-language business, website, goal, competitor, and autonomy onboarding journey. | V1-001 | Remaining | End-to-end check not yet passed |
-| 2 | Return to durable, correct, tenant-safe business memory that later capabilities can use. | V1-001 | Remaining | End-to-end check not yet passed |
+| 1 | Complete a plain-language business, website, goal, competitor, and autonomy onboarding journey. | V1-001 | Acceptance passed — merge pending | [Browser/PostgreSQL evidence](evidence/v1-001/verification.md); [PR #116](https://github.com/rajeshkamalwar/Growth-OS/pull/116) awaiting reviewed merge SHA |
+| 2 | Return to durable, correct, tenant-safe business memory that later capabilities can use. | V1-001 | Acceptance passed — merge pending | [Two-tenant durable-memory evidence](evidence/v1-001/verification.md); [PR #116](https://github.com/rajeshkamalwar/Growth-OS/pull/116) awaiting reviewed merge SHA |
 | 3 | See trustworthy website, Search Console, GA4, SERP, and connector/snapshot status. | V1-002 | Remaining | End-to-end check not yet passed |
 | 4 | Receive source-backed technical and on-page SEO health findings. | V1-002 | Remaining | End-to-end check not yet passed |
 | 5 | Receive prioritized metadata, internal-link, content-decay, and keyword/page opportunities. | V1-002 | Remaining | End-to-end check not yet passed |
@@ -37,15 +37,18 @@ completion credit.
 
 ## Fully completed customer capabilities
 
-None. Existing work has not yet passed any of the 15 end-to-end customer-outcome checks.
+V1-001 outcomes 1 and 2 have passed their end-to-end checks, but they do not receive completion
+credit until the exact accepted head has a zero-finding independent review and merges. This keeps
+the numerator at zero until the scorecard can link the required reviewed merge SHA.
 
 ## Partial and reusable foundations
 
 These foundations reduce implementation work but contribute **zero completion credit**:
 
 - Tenant/workspace, site, pagination, error, health/readiness, and audit foundations.
-- Durable business profile, primary growth goal, autonomy preference, competitor catalog, and
-  onboarding-completeness records and APIs.
+- Durable business profile, primary growth goal, autonomy preference, reversible competitor catalog,
+  onboarding-completeness records, aggregate business memory, and the accepted onboarding journey
+  pending reviewed merge.
 - Offline on-page evidence extraction and bounded robots acquisition/caching policy substrates,
   including the completed PRODUCT-015 selector.
 - Deterministic development handoff, gate, review, recovery, and bounded auto-merge infrastructure
@@ -53,13 +56,15 @@ These foundations reduce implementation work but contribute **zero completion cr
 - Existing unit/integration, tenant-boundary, migration, lint, formatting, typing, and dependency
   security verification foundations.
 
-None alone proves a usable onboarding journey, live intelligence domain, continuous orchestrator,
-customer dashboard, daily report, or full V1 acceptance.
+Foundations alone do not prove a live intelligence domain, continuous orchestrator, customer
+dashboard, daily report, or full V1 acceptance. V1-001's separate browser/PostgreSQL acceptance is
+recorded above but remains uncredited until merge.
 
 ## Remaining customer capabilities
 
-All 15 outcomes in the definition-of-done table remain. Delivery order and detailed boundaries are
-defined in the [V1 customer-capability roadmap](../plans/V1-CAPABILITY-ROADMAP.md).
+Thirteen outcomes remain unaccepted. Two have passed acceptance but remain uncredited pending the
+reviewed V1-001 merge. Delivery order and detailed boundaries are defined in the
+[V1 customer-capability roadmap](../plans/V1-CAPABILITY-ROADMAP.md).
 
 ## Blockers
 

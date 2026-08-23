@@ -114,6 +114,7 @@ class BusinessProfileCreate(StrictInput):
     business_description: str | None = Field(default=None, min_length=1, max_length=4000)
     products_services: str | None = Field(default=None, min_length=1, max_length=4000)
     target_audience: str | None = Field(default=None, min_length=1, max_length=4000)
+    locations_markets: str | None = Field(default=None, min_length=1, max_length=4000)
     positioning: str | None = Field(default=None, min_length=1, max_length=4000)
     brand_voice: str | None = Field(default=None, min_length=1, max_length=4000)
     actor_id: UUID | None = None
@@ -124,6 +125,7 @@ class BusinessProfileUpdate(StrictInput):
     business_description: str | None = Field(default=None, min_length=1, max_length=4000)
     products_services: str | None = Field(default=None, min_length=1, max_length=4000)
     target_audience: str | None = Field(default=None, min_length=1, max_length=4000)
+    locations_markets: str | None = Field(default=None, min_length=1, max_length=4000)
     positioning: str | None = Field(default=None, min_length=1, max_length=4000)
     brand_voice: str | None = Field(default=None, min_length=1, max_length=4000)
     actor_id: UUID | None = None
@@ -145,6 +147,7 @@ class BusinessProfileResponse(AuditFields):
     business_description: str | None
     products_services: str | None
     target_audience: str | None
+    locations_markets: str | None
     positioning: str | None
     brand_voice: str | None
 
@@ -219,6 +222,7 @@ class WorkspaceCompetitorUpdate(StrictInput):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     website_url: AnyHttpUrl | None = Field(default=None, max_length=2048)
     notes: str | None = Field(default=None, min_length=1, max_length=4000)
+    is_archived: StrictBool | None = None
     actor_id: UUID | None = None
 
     @model_validator(mode="after")
@@ -228,6 +232,8 @@ class WorkspaceCompetitorUpdate(StrictInput):
             raise ValueError("At least one competitor field must be updated")
         if "name" in supplied and self.name is None:
             raise ValueError("Competitor name cannot be cleared")
+        if "is_archived" in supplied and self.is_archived is None:
+            raise ValueError("Competitor archive state cannot be cleared")
         return self
 
 
@@ -237,6 +243,7 @@ class WorkspaceCompetitorResponse(AuditFields):
     name: str
     website_url: str | None
     notes: str | None
+    is_archived: bool
 
 
 class MembershipCreate(StrictInput):
@@ -272,6 +279,20 @@ class SiteResponse(AuditFields):
     workspace_id: UUID
     name: str
     url: str
+
+
+class BusinessContextResponse(BaseModel):
+    tenant_id: UUID
+    workspace: WorkspaceResponse
+    sites: list[SiteResponse]
+    sites_total: int = Field(ge=0)
+    business_profile: BusinessProfileResponse | None
+    primary_goal: PrimaryGrowthGoalResponse | None
+    competitors: list[WorkspaceCompetitorResponse]
+    competitors_total: int = Field(ge=0)
+    is_context_truncated: bool
+    autonomy_preference: AutonomyPolicyResponse | None
+    onboarding_status: OnboardingStatusResponse
 
 
 class ConnectorStatusCreate(StrictInput):

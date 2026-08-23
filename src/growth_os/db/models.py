@@ -105,6 +105,7 @@ class WorkspaceBusinessProfile(UUIDTimestampMixin, Base):
     business_description: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     products_services: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     target_audience: Mapped[str | None] = mapped_column(String(4000), nullable=True)
+    locations_markets: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     positioning: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     brand_voice: Mapped[str | None] = mapped_column(String(4000), nullable=True)
 
@@ -209,6 +210,13 @@ class WorkspaceCompetitor(UUIDTimestampMixin, Base):
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     website_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    is_archived: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default="false", nullable=False
+    )
+
+    def __init__(self, **kwargs: object) -> None:
+        kwargs.setdefault("is_archived", False)
+        super().__init__(**kwargs)
 
 
 class Membership(UUIDTimestampMixin, Base):
