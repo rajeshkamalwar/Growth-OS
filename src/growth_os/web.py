@@ -49,4 +49,20 @@ def create_web_router() -> APIRouter:
     async def website_intelligence_js() -> FileResponse:
         return FileResponse(ASSETS / "website_intelligence.js", media_type="text/javascript")
 
+    @router.get("/geo-intelligence", include_in_schema=False)
+    async def geo_intelligence() -> FileResponse:
+        return FileResponse(
+            ASSETS / "geo_intelligence.html",
+            media_type="text/html",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @router.get("/geo-intelligence.css", include_in_schema=False)
+    async def geo_intelligence_css() -> FileResponse:
+        return FileResponse(ASSETS / "geo_intelligence.css", media_type="text/css")
+
+    @router.get("/geo-intelligence.js", include_in_schema=False)
+    async def geo_intelligence_js() -> FileResponse:
+        return FileResponse(ASSETS / "geo_intelligence.js", media_type="text/javascript")
+
     return router
