@@ -719,3 +719,57 @@ class AuditEvent(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
     )
+
+
+class BacklinkEvidenceObservation(UUIDTimestampMixin, Base):
+    __tablename__ = "backlink_evidence_observations"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_backlink_evidence_workspace_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id",
+            "workspace_id",
+            "provider",
+            "external_key",
+            "observed_on",
+            name="uq_backlink_evidence_external_key",
+        ),
+        CheckConstraint(
+            "source_kind IN ('supplied_fixture','supplied_evidence')",
+            name="backlink_evidence_source_kind",
+        ),
+    )
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    provider: Mapped[str] = mapped_column(String(50), nullable=False)
+    external_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    observed_on: Mapped[date] = mapped_column(Date, nullable=False)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    source_kind: Mapped[str] = mapped_column(String(30), nullable=False)
+    observed: Mapped[bool] = mapped_column(Boolean, nullable=False)
+
+
+class AuthorityOpportunityAnalysis(UUIDTimestampMixin, Base):
+    __tablename__ = "authority_opportunity_analyses"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_authority_analyses_workspace_tenant",
+        ),
+        UniqueConstraint("id", "tenant_id", name="uq_authority_analyses_id_tenant_id"),
+        UniqueConstraint(
+            "tenant_id", "workspace_id", "input_hash", name="uq_authority_analyses_input"
+        ),
+    )
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    input_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    opportunities: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
+    outreach_drafts: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)

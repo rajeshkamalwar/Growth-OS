@@ -81,4 +81,20 @@ def create_web_router() -> APIRouter:
     async def social_strategy_js() -> FileResponse:
         return FileResponse(ASSETS / "social_strategy.js", media_type="text/javascript")
 
+    @router.get("/authority-opportunities", include_in_schema=False)
+    async def authority_opportunities() -> FileResponse:
+        return FileResponse(
+            ASSETS / "authority_opportunities.html",
+            media_type="text/html",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @router.get("/authority-opportunities.css", include_in_schema=False)
+    async def authority_opportunities_css() -> FileResponse:
+        return FileResponse(ASSETS / "authority_opportunities.css", media_type="text/css")
+
+    @router.get("/authority-opportunities.js", include_in_schema=False)
+    async def authority_opportunities_js() -> FileResponse:
+        return FileResponse(ASSETS / "authority_opportunities.js", media_type="text/javascript")
+
     return router
