@@ -44,7 +44,7 @@ The packaged FastAPI application was started over localhost with an isolated SQL
 - Repeating the exact request returned the same durable analysis with `deduplicated: true`; changing the brand context created a distinct analysis.
 - Listing returned both analyses, a mismatched tenant header returned HTTP 404, and a 2,049-character citation was rejected with HTTP 422 before persistence.
 
-Firefox browser automation was attempted for a rendered screenshot, but the local Jcode Firefox extension was not installed/connected. The network-level customer page and API acceptance passed; rendered-browser visual acceptance remains environment-blocked and is not claimed.
+Rendered-browser automation was attempted through both the Jcode Firefox bridge and local Safari automation. Firefox was blocked because its Jcode extension was not installed/connected. Safari reached macOS permission gates that would require granting Terminal broader Accessibility control, which was declined rather than broadening machine access for this check. The network-level customer page and API acceptance passed and repeatable page/assets/OpenAPI integration coverage is committed; rendered-browser visual acceptance remains environment-blocked and is not claimed.
 
 ## Recovery and rollback notes
 
