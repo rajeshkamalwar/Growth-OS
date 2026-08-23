@@ -1,5 +1,5 @@
 from collections.abc import AsyncIterator
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated, Any
 from uuid import UUID
 
@@ -358,10 +358,12 @@ def create_orchestrator_router(session_factory: async_sessionmaker[AsyncSession]
                 resource_type="monitoring_cycle",
                 resource_id=cycle.id,
                 details={
+                    "workspace_id": str(workspace_id),
                     "input_hash": input_hash,
                     "external_writes": "none",
                     "status": status_value.value,
                 },
+                created_at=datetime.now(UTC),
             )
         )
         await session.commit()
@@ -422,7 +424,8 @@ def create_orchestrator_router(session_factory: async_sessionmaker[AsyncSession]
                 event_type="monitoring_cycle.paused",
                 resource_type="monitoring_cycle",
                 resource_id=cycle.id,
-                details={},
+                details={"workspace_id": str(workspace_id)},
+                created_at=datetime.now(UTC),
             )
         )
         await session.commit()
@@ -453,7 +456,8 @@ def create_orchestrator_router(session_factory: async_sessionmaker[AsyncSession]
                 event_type="monitoring_cycle.killed",
                 resource_type="monitoring_cycle",
                 resource_id=cycle.id,
-                details={"external_writes": "none"},
+                details={"workspace_id": str(workspace_id), "external_writes": "none"},
+                created_at=datetime.now(UTC),
             )
         )
         await session.commit()
@@ -485,7 +489,8 @@ def create_orchestrator_router(session_factory: async_sessionmaker[AsyncSession]
                 event_type="monitoring_cycle.resumed",
                 resource_type="monitoring_cycle",
                 resource_id=cycle.id,
-                details={"external_writes": "none"},
+                details={"workspace_id": str(workspace_id), "external_writes": "none"},
+                created_at=datetime.now(UTC),
             )
         )
         await session.commit()

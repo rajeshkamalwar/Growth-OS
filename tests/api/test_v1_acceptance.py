@@ -304,6 +304,11 @@ async def test_v1_local_acceptance_flow_dedupe_pause_reporting_and_boundaries(
     assert blocked.json()["deduplicated"] is True
     resumed = await client.post(f"{cycles}/{cycle_body['id']}/resume", headers=headers)
     assert resumed.status_code == 200
+    monitoring_dashboard = (await client.get(f"{base}/dashboard", headers=headers)).json()
+    assert any(
+        item["title"] == "monitoring_cycle.resumed"
+        for item in monitoring_dashboard["audit_history"]
+    )
 
     job_payload = {
         "workspace_id": workspace_id,

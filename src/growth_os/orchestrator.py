@@ -116,6 +116,7 @@ def build_growth_queue(
         risk = RiskLevel.LOW
         confidence = str(f.get("confidence", "medium"))
         policy = 12 if autonomy_level == AutonomyLevel.LOW_RISK_AUTO else 0
+        requires_approval = approval_required(autonomy_level, risk)
         fp = stable_hash({"domain": "seo", "source": f.get("fingerprint"), "title": f.get("title")})
         drafts.append(
             RecommendationDraft(
@@ -123,7 +124,7 @@ def build_growth_queue(
                 fp,
                 str(f.get("title")),
                 str(f.get("recommendation")),
-                "recommended",
+                "awaiting_approval" if requires_approval else "recommended",
                 _score(
                     impact=impact,
                     freshness=90,
@@ -134,7 +135,7 @@ def build_growth_queue(
                 ),
                 confidence,
                 risk,
-                approval_required(autonomy_level, risk),
+                requires_approval,
                 impact,
                 90,
                 8,
@@ -147,6 +148,7 @@ def build_growth_queue(
         impact = {"high": 22, "medium": 15}.get(pr, 8)
         risk = RiskLevel.READ_ONLY
         confidence = str(g.get("confidence", "medium"))
+        requires_approval = approval_required(autonomy_level, risk)
         fp = stable_hash({"domain": "geo", "source": g.get("fingerprint"), "title": g.get("title")})
         drafts.append(
             RecommendationDraft(
@@ -154,13 +156,13 @@ def build_growth_queue(
                 fp,
                 str(g.get("title")),
                 str(g.get("recommendation")),
-                "recommended",
+                "awaiting_approval" if requires_approval else "recommended",
                 _score(
                     impact=impact, freshness=85, cost=6, risk=risk, confidence=confidence, policy=5
                 ),
                 confidence,
                 risk,
-                approval_required(autonomy_level, risk),
+                requires_approval,
                 impact,
                 85,
                 6,

@@ -24,6 +24,8 @@ Constructed and passed one realistic local customer workflow spanning onboarding
 
 The acceptance scenario exposed nondeterministic latest-record selection when multiple analyses or monitoring updates shared timestamps. Dashboard queries now use deterministic ID tie-breakers and select monitoring by `updated_at`, then `created_at`, then ID. This ensures a just-paused/resumed cycle is reflected instead of an arbitrary same-timestamp row.
 
+The final exact-head acceptance review found and fixed two additional regressions. SEO and GEO recommendations that require approval now use the customer-visible `awaiting_approval` state instead of `recommended`. Monitoring completion and control audit events now carry their workspace identifier and precise UTC timestamps, so the tenant-scoped customer activity history can include the latest pause, kill, resume, and completion events deterministically.
+
 ## Validation
 
 - Focused V1 acceptance: `1 passed`.
@@ -40,6 +42,9 @@ The acceptance scenario exposed nondeterministic latest-record selection when mu
 - The default production-configured API was also started without PostgreSQL available. Over real TCP, `/health` remained `200` while `/ready` truthfully returned `503` with `database: unavailable`. This validates the liveness/readiness dependency boundary and does not count as PostgreSQL runtime acceptance.
 - The built wheel was installed with its declared runtime dependencies into a fresh supported-Python scratch environment and the same real-TCP workflow passed against the installed artifact. The installer rejected macOS Python 3.9 as below the declared `>=3.12` requirement; installation and the full public workflow succeeded under supported Python. The test-only `aiosqlite` adapter was installed separately because the production package correctly targets PostgreSQL. This validates wheel contents, dependency metadata, importability, and packaged public behavior, not PostgreSQL runtime acceptance.
 - Browser bridge setup was attempted but the Firefox extension did not connect. Rendered-browser acceptance remains explicitly pending.
+- Final closure verification after the exact-head fixes: focused orchestrator/reporting/V1 acceptance tests `7 passed`; full suite `983 passed, 7 skipped`; Ruff, format, strict mypy, dependency audit, upgrade/rollback SQL rendering, `git diff --check`, wheel build, and installed-wheel public HTTP smoke all passed. An independent read-only review reported no remaining actionable findings in the closure diff.
+- PostgreSQL closure inspection found no configured `GROWTH_OS_TEST_DATABASE_URL`, PostgreSQL client/server binaries, running service, listener, container runtime, or project provisioning script. No unknown database was touched.
+- Browser closure inspection found the native host configured but the Firefox bridge extension awaiting human installation/approval at `/Users/rudra/.jcode/browser/browser-agent-bridge.xpi`.
 
 ## Security and tenant boundaries
 

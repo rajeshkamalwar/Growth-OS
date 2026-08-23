@@ -125,6 +125,18 @@ def test_growth_queue_is_deterministic_policy_aware_and_no_action() -> None:
         authority_items=[],
     )
     assert ordered[0] == reversed_order[0]
+    approval_bound = build_growth_queue(
+        goal="Demos",
+        autonomy_level=AutonomyLevel.RECOMMEND_ONLY,
+        policy_paused=False,
+        killed=False,
+        seo_findings=[seo_a],
+        geo_opportunities=[{"id": "g", "fingerprint": "g", "title": "G", "recommendation": "G"}],
+        social_items=[],
+        authority_items=[],
+    )
+    assert all(draft.requires_approval for draft in approval_bound[2])
+    assert all(draft.status == "awaiting_approval" for draft in approval_bound[2])
 
 
 async def seed_seo_geo(factory: async_sessionmaker, tenant_id: str, workspace_id: str) -> None:
@@ -238,15 +250,21 @@ async def test_monitoring_cycle_dedupes_audits_openapi_pause_kill_and_tenant_saf
     async with factory() as session:
         assert len(list((await session.scalars(select(MonitoringCycle))).all())) == 1
         assert len(list((await session.scalars(select(GrowthRecommendation))).all())) == 2
-        events = [
-            e.event_type
+        audit_events = [
+            e
             for e in (
                 await session.scalars(
                     select(AuditEvent).where(AuditEvent.tenant_id == UUID(tenant_id))
                 )
             ).all()
         ]
+        events = {event.event_type for event in audit_events}
         assert "monitoring_cycle.completed" in events
         assert "monitoring_cycle.paused" in events
         assert "monitoring_cycle.killed" in events
         assert "monitoring_cycle.resumed" in events
+        monitoring_events = [
+            event for event in audit_events if event.event_type.startswith("monitoring_cycle.")
+        ]
+        assert monitoring_events
+        assert all(event.details["workspace_id"] == workspace_id for event in monitoring_events)

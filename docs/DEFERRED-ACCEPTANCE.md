@@ -24,6 +24,11 @@ This is the single consolidated register for acceptance that cannot be completed
 
 The installed browser bridge was checked and repair was attempted. The Firefox extension was not connected. The remaining human action is to install/approve `/Users/rudra/.jcode/browser/browser-agent-bridge.xpi` in Firefox, then rerun browser acceptance. Static assets, HTTP routes, API integration, and security headers were validated locally, but this is not rendered-browser acceptance.
 
+## Local environment closure instructions
+
+- PostgreSQL: provide an isolated disposable PostgreSQL database and export its uncommitted URL as `GROWTH_OS_TEST_DATABASE_URL` using the `postgresql+asyncpg://` driver. On a clean Homebrew setup, the minimum path is `brew install postgresql@16`, `brew services start postgresql@16`, add its `bin` directory to `PATH`, create `growth_os_v1_acceptance`, and export the test URL. Do not point this variable at an unknown or production database.
+- Firefox: click **Add** on the open extension prompt, or open `about:addons`, choose **Install Add-on From File…**, select `/Users/rudra/.jcode/browser/browser-agent-bridge.xpi`, and approve installation. Then rerun the browser bridge status check and rendered journey.
+
 ## Prohibited inference
 
 No deferred item may be represented as externally validated or fully accepted until its exact test passes with linked evidence. No credentials, spending, publishing, outreach, backlink creation, website modification, third-party account change, deployment, or destructive operation was performed during local V1 completion.
