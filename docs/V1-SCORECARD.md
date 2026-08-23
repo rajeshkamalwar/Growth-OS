@@ -57,6 +57,12 @@ These foundations reduce implementation work but contribute **zero completion cr
   This remains partial and earns no completion credit until the roadmap's approved real connector
   and controlled-target adapter acceptance passes. See
   [local V1-002 evidence](evidence/v1-002-local.md).
+- Tenant-safe local social strategies, evidence-informed channel plans and calendars, reviewable
+  content drafts, constrained internal review state, dated fixture-performance ingestion,
+  deduplication, provenance, audit records, and customer presentation. This remains partial and
+  earns no completion credit until approved production read-only ingestion and approved
+  sandbox/test-account provider execution pass. See
+  [local V1-004 evidence](evidence/v1-004-local.md).
 - Deterministic development handoff, gate, review, recovery, and bounded auto-merge infrastructure
   through DEVOPS-006.
 - Existing unit/integration, tenant-boundary, migration, lint, formatting, typing, and dependency
@@ -77,6 +83,11 @@ reviewed V1-001 merge. Delivery order and detailed boundaries are defined in the
 V1-002 completion is blocked at its explicit external-action boundary. Local supplied-evidence
 analysis is validated, but roadmap acceptance requires approved real read-only website/Search
 Console/GA4/SERP ingestion and one reversible write against a controlled non-live site-adapter target.
+
+V1-004 has also reached its local external-action boundary. Local strategy, draft-review, and
+fixture-performance behavior is validated, but completion requires approved production social
+read-only ingestion and an approved sandbox/test-account scheduling or publishing exercise through
+the provider and control-plane path.
 
 ## High-risk gates awaiting approval
 

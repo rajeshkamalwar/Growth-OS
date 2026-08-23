@@ -65,4 +65,20 @@ def create_web_router() -> APIRouter:
     async def geo_intelligence_js() -> FileResponse:
         return FileResponse(ASSETS / "geo_intelligence.js", media_type="text/javascript")
 
+    @router.get("/social-strategy", include_in_schema=False)
+    async def social_strategy() -> FileResponse:
+        return FileResponse(
+            ASSETS / "social_strategy.html",
+            media_type="text/html",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @router.get("/social-strategy.css", include_in_schema=False)
+    async def social_strategy_css() -> FileResponse:
+        return FileResponse(ASSETS / "social_strategy.css", media_type="text/css")
+
+    @router.get("/social-strategy.js", include_in_schema=False)
+    async def social_strategy_js() -> FileResponse:
+        return FileResponse(ASSETS / "social_strategy.js", media_type="text/javascript")
+
     return router

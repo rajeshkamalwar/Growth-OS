@@ -85,6 +85,13 @@ class GeoOpportunityPriority(StrEnum):
     LOW = "low"
 
 
+class SocialDraftStatus(StrEnum):
+    DRAFT = "draft"
+    IN_REVIEW = "in_review"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+
+
 class Tenant(UUIDTimestampMixin, Base):
     __tablename__ = "tenants"
 
@@ -397,6 +404,105 @@ class GeoOpportunity(UUIDTimestampMixin, Base):
     recommendation: Mapped[str] = mapped_column(String(1000), nullable=False)
     evidence: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     confidence: Mapped[str] = mapped_column(String(20), nullable=False)
+
+
+class SocialStrategy(UUIDTimestampMixin, Base):
+    __tablename__ = "social_strategies"
+    __table_args__ = (
+        UniqueConstraint("id", "tenant_id", name="uq_social_strategies_id_tenant_id"),
+        UniqueConstraint(
+            "id",
+            "tenant_id",
+            "workspace_id",
+            name="uq_social_strategies_id_tenant_workspace",
+        ),
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_social_strategies_workspace_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id", "workspace_id", "input_hash", name="uq_social_strategies_input"
+        ),
+    )
+
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    input_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    channels: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    calendar_start: Mapped[date] = mapped_column(Date, nullable=False)
+    strategy: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+
+
+class SocialContentDraft(UUIDTimestampMixin, Base):
+    __tablename__ = "social_content_drafts"
+    __table_args__ = (
+        UniqueConstraint("id", "tenant_id", name="uq_social_content_drafts_id_tenant_id"),
+        ForeignKeyConstraint(
+            ["strategy_id", "tenant_id", "workspace_id"],
+            [
+                "social_strategies.id",
+                "social_strategies.tenant_id",
+                "social_strategies.workspace_id",
+            ],
+            ondelete="CASCADE",
+            name="fk_social_content_drafts_strategy_tenant",
+        ),
+        UniqueConstraint("strategy_id", "channel", name="uq_social_content_drafts_channel"),
+    )
+
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    strategy_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    channel: Mapped[str] = mapped_column(String(30), nullable=False)
+    scheduled_for: Mapped[date] = mapped_column(Date, nullable=False)
+    content_pillar: Mapped[str] = mapped_column(String(100), nullable=False)
+    brief: Mapped[str] = mapped_column(String(1000), nullable=False)
+    body: Mapped[str] = mapped_column(Text, nullable=False)
+    call_to_action: Mapped[str] = mapped_column(String(500), nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    status: Mapped[SocialDraftStatus] = mapped_column(
+        Enum(
+            SocialDraftStatus,
+            native_enum=False,
+            create_constraint=True,
+            name="social_draft_status",
+            values_callable=lambda enum: [item.value for item in enum],
+            length=20,
+        ),
+        nullable=False,
+        default=SocialDraftStatus.DRAFT,
+    )
+
+
+class SocialPerformanceObservation(UUIDTimestampMixin, Base):
+    __tablename__ = "social_performance_observations"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_social_performance_workspace_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id",
+            "workspace_id",
+            "provider",
+            "external_key",
+            "observed_on",
+            name="uq_social_performance_external_key",
+        ),
+    )
+
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    provider: Mapped[str] = mapped_column(String(50), nullable=False)
+    external_key: Mapped[str] = mapped_column(String(200), nullable=False)
+    channel: Mapped[str] = mapped_column(String(30), nullable=False)
+    observed_on: Mapped[date] = mapped_column(Date, nullable=False)
+    metrics: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    source_kind: Mapped[str] = mapped_column(String(30), nullable=False)
 
 
 class Membership(UUIDTimestampMixin, Base):
