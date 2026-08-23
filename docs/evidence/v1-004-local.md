@@ -52,6 +52,25 @@ The seven skipped tests require `GROWTH_OS_TEST_DATABASE_URL`; no PostgreSQL ser
 
 A fresh read-only review identified three actionable issues: a draft could reference another workspace in the same tenant at the database layer, performance deduplication discarded later observations for the same external post, and duplicate normalized channels were silently collapsed. The implementation now uses a tenant/workspace/strategy composite foreign key, includes observation date in performance identity, rejects duplicate channels, and includes regression tests for all three findings. A fresh verifier reported zero actionable findings and independently reran `git diff --check`, focused Ruff, focused mypy, and the five focused tests successfully.
 
+## Real-network public-interface and integration acceptance
+
+The packaged FastAPI application was started on `127.0.0.1` with an isolated durable SQLite
+acceptance database and exercised through real TCP/HTTP requests. The run observed:
+
+- HTTP 200 for health, `/social-strategy`, its JavaScript asset, and OpenAPI.
+- Business profile and primary goal persistence followed by fixture performance ingestion.
+- Case-normalized provider/channel values, exact-repeat performance deduplication, and retention of
+  a later dated observation for the same external post.
+- A two-channel strategy with two drafts, explicit `not_connected_or_authorized` publishing status,
+  no metric claims, and both `geo_analysis` and `social_performance` evidence references.
+- Exact-repeat strategy deduplication, duplicate-channel and unsupported-channel HTTP 422 responses,
+  cross-tenant HTTP 404 non-disclosure, invalid direct approval HTTP 409, and successful
+  `draft -> in_review -> approved` internal review transitions.
+
+The final observed response contained two drafts and one internally approved draft. The acceptance
+driver recorded `external_calls: none`. This proves the local public API and V1-001/V1-003 evidence
+integration boundary, not a production social provider connection or scheduling/publishing path.
+
 ## Recovery and rollback
 
 Migration `20260823_0011` is additive. Its downgrade drops social performance observations, drafts, strategies, and their audit-adjacent operational history. Use downgrade only in a disposable environment or after explicit approval, a verified backup, and a tested restore plan for meaningful data. Application rollback is to disable the social router/page, revert the generator, API, models, migration, tests, and evidence note, while leaving all external provider accounts untouched because none were accessed.

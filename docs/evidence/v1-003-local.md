@@ -46,6 +46,25 @@ The packaged FastAPI application was started over localhost with an isolated SQL
 
 Rendered-browser automation was attempted through both the Jcode Firefox bridge and local Safari automation. Firefox was blocked because its Jcode extension was not installed/connected. Safari reached macOS permission gates that would require granting Terminal broader Accessibility control, which was declined rather than broadening machine access for this check. The network-level customer page and API acceptance passed, and commit `15a4a52` adds repeatable page, asset, cache/media header, route-presence, and OpenAPI request-bound coverage. The complete repository gate suite passed again with that integration test included; rendered-browser visual acceptance remains environment-blocked and is not claimed.
 
+## Fresh real-network integration acceptance
+
+After V1-004 was added, the packaged FastAPI application was started on `127.0.0.1` with an
+isolated durable SQLite acceptance database and exercised through real TCP/HTTP requests. This
+fresh run observed:
+
+- HTTP 200 for health, `/geo-intelligence`, its JavaScript asset, and OpenAPI.
+- Durable tenant/workspace creation and GEO analysis creation through the public API.
+- One brand mention, one `OtherCo` mention, the supplied `example.org` citation domain, and live AI
+  access reported as `unavailable` rather than a fabricated measurement.
+- Exact-repeat deduplication returning the same analysis, list retrieval returning one item,
+  cross-tenant access returning HTTP 404, and a 2,049-character citation returning HTTP 422.
+- The stored GEO analysis crossing the next internal integration boundary and appearing as
+  `geo_analysis` evidence in a subsequently generated V1-004 social strategy.
+
+No external service was contacted. This strengthens the local public-interface and internal
+integration evidence, but it does not prove live AI/search/connectors or rendered-browser visual
+acceptance.
+
 ## Recovery and rollback notes
 
 Migration `20260823_0010` is additive. Downgrade drops `geo_opportunities` and `geo_analyses`, which destroys local GEO/AEO analysis history. Use downgrade only in disposable environments or after an explicit backup and restore plan for meaningful data. Application rollback is to revert the GEO analyzer, API router wiring, UI assets/routes, tests, evidence, and migration before applying the downgrade.
