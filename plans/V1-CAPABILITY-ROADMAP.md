@@ -66,19 +66,25 @@ prioritized SEO opportunities without needing SEO tooling expertise.
 **Substantial in-scope capability.** Build a bounded website observation pipeline using crawl and
 on-page evidence plus read-only Search Console, GA4, and SERP inputs; normalize daily snapshots;
 detect technical, metadata, internal-link, content-decay, and keyword/page opportunities; explain
-recommendations with provenance and confidence.
+recommendations with provenance and confidence; and execute permitted low-risk metadata or
+internal-link updates through a policy-controlled, idempotent site-adapter boundary with audit,
+verification, pause, and rollback controls.
 
 **Dependencies.** V1-001 business/site context and persistent memory.
 
 **Acceptance criteria.** A fixture-backed end-to-end run ingests a representative site and cached or
 sandboxed source results, produces deterministic tenant-scoped snapshots and actionable SEO
 findings, distinguishes unavailable/unknown data from zero, deduplicates repeat runs, and never
-changes a live site. Completion credit also requires separately approved read-only acceptance
+changes a live site without explicit human approval. A production-capable site adapter exercised
+against a controlled non-live target must prove that an allowed low-risk update executes once, is
+verified, is auditable and reversible, and that denied, paused, duplicate, or approval-required
+actions do not execute. Completion credit also requires separately approved read-only acceptance
 evidence that one customer can connect and ingest its website, Search Console, GA4, and basic SERP
 sources. Fixtures remain required test coverage but are not sufficient completion evidence.
 
 **Verification evidence.** Parser, connector-contract, snapshot, opportunity, provenance,
-idempotency, failure, and two-tenant isolation tests; representative report fixtures; browser/API
+idempotency, policy/approval, execution, post-write verification, rollback, failure, and two-tenant
+isolation tests; controlled-target adapter acceptance; representative report fixtures; browser/API
 acceptance output; connector-permission inventory; redacted evidence from the approved read-only
 integration acceptance; and reviewed PR SHAs.
 
@@ -87,8 +93,8 @@ risk for new connector endpoints, jobs, or additive tables expressly included he
 modification, secrets, production infrastructure, crawling production targets without permission,
 and any live website write require explicit human approval.
 
-**Non-goals.** Fabricated rankings or traffic, black-hat SEO, unbounded crawling, automatic metadata
-or content changes, paid tools without approval, and production deployment.
+**Non-goals.** Fabricated rankings or traffic, black-hat SEO, unbounded crawling, unrestricted or
+approval-bypassing website changes, paid tools without approval, and production deployment.
 
 **Rollback.** Disable scheduled ingestion, revert consumers/endpoints, and retain evidence snapshots.
 Remove additive data only under an approved recovery plan; connector credentials are never created or
@@ -131,21 +137,27 @@ reviewable content drafts tied to business goals, with clear publishing and appr
 
 **Substantial in-scope capability.** Use business memory and observed performance to create bounded
 strategies, calendars, briefs, and drafts; ingest read-only performance from at least one social
-provider where approved; support an internal review/approval state and an adapter boundary for later
-scheduling or publishing.
+provider where approved; support internal review/approval state; and schedule or publish permitted
+content through a policy-controlled, idempotent production-provider adapter with audit,
+verification, pause, and failure/retry controls.
 
 **Dependencies.** V1-001 memory and V1-002 evidence conventions. It may proceed in parallel with
 V1-003 after those dependencies are met.
 
 **Acceptance criteria.** An end-to-end test generates channel-appropriate drafts from traceable
 customer inputs, prevents unsupported metric claims, preserves draft/review/approval state, and
-ingests fixture performance idempotently. Completion credit also requires separately approved
+ingests fixture performance idempotently. A production-capable provider adapter exercised against
+an approved sandbox or test account must prove that allowed content is scheduled or published once,
+the provider result and audit evidence are captured, and denied, paused, duplicate, or
+approval-required actions do not execute. Completion credit also requires separately approved
 read-only acceptance evidence that one customer can connect and ingest observed performance through
-at least one production social integration; fixtures are not sufficient completion evidence. No
-publish call can occur without a separate explicit human authorization and configured policy.
+at least one production social integration; fixtures are not sufficient completion evidence. Every
+live customer scheduling or publishing call requires separate explicit human authorization and
+configured policy.
 
 **Verification evidence.** Strategy, provenance, content-safety, workflow-state, provider-contract,
-idempotency, no-publish, audit, and tenant-isolation tests; representative customer review flow;
+idempotency, policy/approval, schedule/publish, provider-result, retry, audit, and tenant-isolation
+tests; approved sandbox/test-account adapter acceptance; representative customer review flow;
 redacted evidence from the approved production social read-only acceptance; and reviewed PR SHAs.
 
 **Risk classification and gates.** Low risk for internal drafts and fixture/read-only analysis;
@@ -153,8 +165,9 @@ medium risk for included additive APIs, jobs, or provider adapter. Social accoun
 secrets, spending, scheduling/publishing, other external writes, and production deployment are human
 gates.
 
-**Non-goals.** Autonomous publishing authorization, engagement bots, deceptive/generated evidence,
-high-volume posting, paid promotion, or third-party account administration.
+**Non-goals.** Unrestricted or approval-bypassing publishing, engagement bots,
+deceptive/generated evidence, high-volume posting, paid promotion, or third-party account
+administration.
 
 **Rollback.** Disable generation/ingestion, revert workflow consumers and UI, preserve drafts and
 audit history, and leave all provider accounts untouched.

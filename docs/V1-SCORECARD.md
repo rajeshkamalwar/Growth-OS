@@ -24,10 +24,10 @@ completion credit.
 | 3 | See trustworthy website, Search Console, GA4, SERP, and connector/snapshot status. | V1-002 | Remaining | End-to-end check not yet passed |
 | 4 | Receive source-backed technical and on-page SEO health findings. | V1-002 | Remaining | End-to-end check not yet passed |
 | 5 | Receive prioritized metadata, internal-link, content-decay, and keyword/page opportunities. | V1-002 | Remaining | End-to-end check not yet passed |
-| 6 | Review low-risk SEO actions under policy, approval, audit, verification, and rollback controls. | V1-002 | Remaining | End-to-end check not yet passed |
+| 6 | Execute permitted low-risk SEO updates through policy, approval, audit, verification, pause, idempotency, and rollback controls. | V1-002 | Remaining | End-to-end check not yet passed |
 | 7 | Track GEO/AEO prompts, brand/competitor mentions, citations, trends, and opportunities. | V1-003 | Remaining | End-to-end check not yet passed |
 | 8 | Receive an evidence-informed social strategy, channel plan, calendar, and content drafts. | V1-004 | Remaining | End-to-end check not yet passed |
-| 9 | Review social approval/publishing state and observed performance through a safe provider boundary. | V1-004 | Remaining | End-to-end check not yet passed |
+| 9 | Schedule or publish permitted social content through policy, approval, audit, pause, idempotency, and provider-result controls, and ingest observed performance. | V1-004 | Remaining | End-to-end check not yet passed |
 | 10 | Monitor backlink movement and receive prioritized competitive authority opportunities. | V1-005 | Remaining | End-to-end check not yet passed |
 | 11 | Review provenance-backed outreach briefs/drafts without automatic sending or link creation. | V1-005 | Remaining | End-to-end check not yet passed |
 | 12 | Receive one evidence-, goal-, risk-, cost-, and policy-aware priority queue across growth domains. | V1-006 | Remaining | End-to-end check not yet passed |
@@ -85,5 +85,8 @@ end-to-end check and reviewed merge SHA, advance the numerator by one, recalcula
 `completed / 15 * 100`, update the evidence date, and preserve partial foundations separately.
 Fixture or sandbox coverage alone cannot credit outcomes that require core or production connector
 operation; link separately approved, redacted read-only integration acceptance evidence for those
-outcomes. This evidence requirement does not authorize account changes, secrets, publishing,
-external writes, or production deployment.
+outcomes. Outcomes 6 and 9 additionally require controlled-target evidence from a production-capable
+adapter proving the permitted external-action path and its policy controls; fixtures alone are not
+sufficient. This evidence requirement does not authorize account changes, live customer website
+modification or social scheduling/publishing, secrets, other external writes, or production
+deployment; each live external action requires separate explicit human approval.
