@@ -31,7 +31,7 @@ Success: no issues found in 2 source files
 
 After independent review identified context-hash and citation-bound defects, commit `dc0045f` corrected both. A fresh verifier found zero actionable findings and confirmed regression coverage for brand/competitor hash divergence, stable normalized context, API deduplication behavior, and citation acceptance/rejection at the 2,048-character boundary.
 
-Full repository validation then passed: Ruff lint and format check, strict configured mypy, 967 tests passed with 7 PostgreSQL-only tests skipped because `GROWTH_OS_TEST_DATABASE_URL` was not configured, dependency audit reported no known vulnerabilities, offline Alembic `base -> head` upgrade and `20260823_0010 -> base` downgrade SQL rendered successfully, `git diff --check` passed, and the worktree was clean.
+Full repository validation then passed: Ruff lint and format check, strict configured mypy, 968 tests passed with 7 PostgreSQL-only tests skipped because `GROWTH_OS_TEST_DATABASE_URL` was not configured, dependency audit reported no known vulnerabilities, offline Alembic `base -> head` upgrade and `20260823_0010 -> base` downgrade SQL rendered successfully, `git diff --check` passed, and the worktree was clean.
 
 ## Public-interface acceptance observation
 
@@ -44,7 +44,7 @@ The packaged FastAPI application was started over localhost with an isolated SQL
 - Repeating the exact request returned the same durable analysis with `deduplicated: true`; changing the brand context created a distinct analysis.
 - Listing returned both analyses, a mismatched tenant header returned HTTP 404, and a 2,049-character citation was rejected with HTTP 422 before persistence.
 
-Rendered-browser automation was attempted through both the Jcode Firefox bridge and local Safari automation. Firefox was blocked because its Jcode extension was not installed/connected. Safari reached macOS permission gates that would require granting Terminal broader Accessibility control, which was declined rather than broadening machine access for this check. The network-level customer page and API acceptance passed and repeatable page/assets/OpenAPI integration coverage is committed; rendered-browser visual acceptance remains environment-blocked and is not claimed.
+Rendered-browser automation was attempted through both the Jcode Firefox bridge and local Safari automation. Firefox was blocked because its Jcode extension was not installed/connected. Safari reached macOS permission gates that would require granting Terminal broader Accessibility control, which was declined rather than broadening machine access for this check. The network-level customer page and API acceptance passed, and commit `15a4a52` adds repeatable page, asset, cache/media header, route-presence, and OpenAPI request-bound coverage. The complete repository gate suite passed again with that integration test included; rendered-browser visual acceptance remains environment-blocked and is not claimed.
 
 ## Recovery and rollback notes
 
