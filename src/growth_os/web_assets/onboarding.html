@@ -28,7 +28,7 @@
         </ol>
       </aside>
 
-      <section class="panel" aria-labelledby="step-title">
+      <section id="step-panel" class="panel" aria-labelledby="step-title-0">
         <div id="loading" role="status" aria-live="polite">Checking for saved progress…</div>
         <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
         <div id="error" class="error" role="alert" hidden>
@@ -38,7 +38,7 @@
 
         <form id="onboarding-form" novalidate hidden>
           <section class="step" data-step="0">
-            <p class="eyebrow">Step 1</p><h2 id="step-title" tabindex="-1">Organization and workspace</h2>
+            <p class="eyebrow">Step 1</p><h2 id="step-title-0" tabindex="-1">Organization and workspace</h2>
             <p>Give this workspace names your team will recognize.</p>
             <label for="tenant-name">Organization name</label>
             <input id="tenant-name" name="tenant_name" required maxlength="200" autocomplete="organization">
@@ -47,7 +47,7 @@
           </section>
 
           <section class="step" data-step="1" hidden>
-            <p class="eyebrow">Step 2</p><h2 tabindex="-1">Your website</h2>
+            <p class="eyebrow">Step 2</p><h2 id="step-title-1" tabindex="-1">Your website</h2>
             <p>We will store this website address only. Nothing is crawled or connected during setup.</p>
             <label for="site-name">Website name</label>
             <input id="site-name" name="site_name" required maxlength="200" placeholder="Main website">
@@ -56,7 +56,7 @@
           </section>
 
           <section class="step" data-step="2" hidden>
-            <p class="eyebrow">Step 3</p><h2 tabindex="-1">What does your business do?</h2>
+            <p class="eyebrow">Step 3</p><h2 id="step-title-2" tabindex="-1">What does your business do?</h2>
             <label for="company-name">Company name</label>
             <input id="company-name" name="company_name" required maxlength="200" autocomplete="organization">
             <label for="business-description">Company description</label>
@@ -66,7 +66,7 @@
           </section>
 
           <section class="step" data-step="3" hidden>
-            <p class="eyebrow">Step 4</p><h2 tabindex="-1">Who do you serve?</h2>
+            <p class="eyebrow">Step 4</p><h2 id="step-title-3" tabindex="-1">Who do you serve?</h2>
             <label for="target-audience">Target audience</label>
             <textarea id="target-audience" name="target_audience" maxlength="4000" rows="4"></textarea>
             <label for="locations-markets">Locations or markets</label>
@@ -78,7 +78,7 @@
           </section>
 
           <section class="step" data-step="4" hidden>
-            <p class="eyebrow">Step 5</p><h2 tabindex="-1">Your primary growth goal</h2>
+            <p class="eyebrow">Step 5</p><h2 id="step-title-4" tabindex="-1">Your primary growth goal</h2>
             <label for="objective">What is the main outcome you want?</label>
             <textarea id="objective" name="objective" required maxlength="2000" rows="4"></textarea>
             <label for="success-definition">How will you recognize success? <span>(optional)</span></label>
@@ -88,7 +88,7 @@
           </section>
 
           <section class="step" data-step="5" hidden>
-            <p class="eyebrow">Step 6</p><h2 tabindex="-1">Competitors</h2>
+            <p class="eyebrow">Step 6</p><h2 id="step-title-5" tabindex="-1">Competitors</h2>
             <p>Add one competitor per line. You can leave this empty if you are not sure yet.</p>
             <label for="competitors">Competitor names</label>
             <textarea id="competitors" name="competitors" maxlength="4000" rows="7" placeholder="Example competitor&#10;Another competitor"></textarea>
@@ -96,7 +96,7 @@
           </section>
 
           <section class="step" data-step="6" hidden>
-            <p class="eyebrow">Step 7</p><h2 tabindex="-1">How should Growth OS help?</h2>
+            <p class="eyebrow">Step 7</p><h2 id="step-title-6" tabindex="-1">How should Growth OS help?</h2>
             <fieldset>
               <legend>Choose a preference</legend>
               <label class="choice"><input type="radio" name="level" value="observe_only" checked> <span><strong>Observe only</strong>Store context without suggesting or doing work.</span></label>
@@ -108,7 +108,7 @@
           </section>
 
           <section class="step" data-step="7" hidden>
-            <p class="eyebrow">Step 8</p><h2 tabindex="-1">Review your setup</h2>
+            <p class="eyebrow">Step 8</p><h2 id="step-title-7" tabindex="-1">Review your setup</h2>
             <div id="review" class="review"></div>
             <div class="safety-note"><strong>Growth OS is paused.</strong> Completing setup stores your business context. It does not start monitoring or actions.</div>
           </section>

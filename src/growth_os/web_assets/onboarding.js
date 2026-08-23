@@ -32,6 +32,7 @@ async function api(url,options={}){
 
 function render(){
   document.querySelectorAll(".step").forEach((section,index)=>section.hidden=index!==step);
+  document.querySelector("#step-panel").setAttribute("aria-labelledby",`step-title-${step}`);
   document.querySelectorAll("#step-list li").forEach((item,index)=>index===step?item.setAttribute("aria-current","step"):item.removeAttribute("aria-current"));
   document.querySelector("#progress-label").textContent=`Step ${step+1} of 8`;
   document.querySelector("#progress-bar").style.width=`${(step+1)*12.5}%`;

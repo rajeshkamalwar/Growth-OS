@@ -34,6 +34,8 @@ async def test_onboarding_shell_is_semantic_and_hardened(client: AsyncClient) ->
     assert '<link rel="icon" href="data:,">' in response.text
     assert '<main id="main">' in response.text
     assert response.text.count('<section class="step"') == 8
+    assert 'id="step-panel" class="panel" aria-labelledby="step-title-0"' in response.text
+    assert response.text.count('id="step-title-') == 8
     assert "Growth OS is paused" in response.text
     assert "does not grant permission" in response.text
     assert "X-Tenant-ID" not in response.text
@@ -54,3 +56,4 @@ async def test_onboarding_assets_are_local_and_available(client: AsyncClient) ->
     assert "is_archived" in javascript.text
     assert "autonomySummary" in javascript.text
     assert " — ${detail}" in javascript.text
+    assert 'setAttribute("aria-labelledby",`step-title-${step}`)' in javascript.text
