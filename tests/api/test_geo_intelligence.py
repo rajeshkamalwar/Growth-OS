@@ -224,3 +224,31 @@ async def test_geo_analysis_rejects_oversize_citation_before_analysis(
     assert response.status_code == 422
     async with factory() as session:
         assert list((await session.scalars(select(GeoAnalysis))).all()) == []
+
+
+async def test_geo_customer_page_assets_and_openapi_contract(
+    database: tuple[AsyncClient, async_sessionmaker],
+) -> None:
+    client, _ = database
+
+    page = await client.get("/geo-intelligence")
+    stylesheet = await client.get("/geo-intelligence.css")
+    script = await client.get("/geo-intelligence.js")
+    schema = (await client.get("/openapi.json")).json()
+
+    assert page.status_code == 200
+    assert page.headers["cache-control"] == "no-store"
+    assert "AI answer visibility intelligence" in page.text
+    assert "does not contact external AI" in page.text
+    assert stylesheet.status_code == 200
+    assert stylesheet.headers["content-type"].startswith("text/css")
+    assert script.status_code == 200
+    assert script.headers["content-type"].startswith("text/javascript")
+
+    create_path = "/api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/geo-analyses"
+    assert "post" in schema["paths"][create_path]
+    citation_schema = schema["components"]["schemas"]["GeoPromptObservation"]["properties"]
+    citation_items = citation_schema["citations"]["items"]
+    assert citation_schema["citations"]["maxItems"] == 25
+    assert citation_items["minLength"] == 1
+    assert citation_items["maxLength"] == 2048
