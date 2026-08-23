@@ -10,6 +10,7 @@ from growth_os.api.schemas import (
     AutonomyPolicyCreate,
     AutonomyPolicyResponse,
     AutonomyPolicyUpdate,
+    BusinessContextResponse,
     BusinessProfileCreate,
     BusinessProfileResponse,
     BusinessProfileUpdate,
@@ -76,6 +77,15 @@ def create_foundation_router(
             items=items,
             pagination=Pagination(limit=limit, offset=offset, total=total),
         )
+
+    @router.get(
+        "/tenants/{tenant_id}/workspaces/{workspace_id}/business-context",
+        response_model=BusinessContextResponse,
+    )
+    async def get_business_context(
+        workspace_id: UUID, context: Context, session: Session
+    ) -> BusinessContextResponse:
+        return await service(session).get_business_context(context, workspace_id)
 
     @router.get(
         "/tenants/{tenant_id}/workspaces/{workspace_id}/onboarding-status",

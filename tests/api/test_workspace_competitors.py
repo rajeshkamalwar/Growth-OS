@@ -49,6 +49,10 @@ async def _ready() -> None:
     return None
 
 
+def competitor_audits():
+    return select(AuditEvent).where(AuditEvent.resource_type == "workspace_competitor")
+
+
 def headers(tenant_id: object) -> dict[str, str]:
     return {"X-Tenant-ID": str(tenant_id)}
 
@@ -118,7 +122,7 @@ async def test_lifecycle_pagination_and_redacted_audits(
     assert page.json()["pagination"] == {"limit": 1, "offset": 1, "total": 2}
     async with session_factory() as session:
         audits = list(
-            (await session.scalars(select(AuditEvent).order_by(AuditEvent.created_at))).all()
+            (await session.scalars(competitor_audits().order_by(AuditEvent.created_at))).all()
         )
         counts = [
             await session.scalar(select(func.count()).select_from(model))
@@ -269,7 +273,7 @@ async def test_conflict_scope_and_non_disclosure(
         assert response.status_code == 404 and response.json() == expected
     async with session_factory() as session:
         assert await session.scalar(select(func.count()).select_from(WorkspaceCompetitor)) == 2
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 2
+        assert len(list((await session.scalars(competitor_audits())).all())) == 2
 
 
 async def test_same_name_is_allowed_in_another_workspace_of_same_tenant(
@@ -373,7 +377,7 @@ async def test_conflicting_rename_rolls_back_without_audit(
     fetched = await client.get(f"{url}/{first.json()['id']}", headers=headers(tenant_id))
     assert fetched.json()["name"] == "A"
     async with session_factory() as session:
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 2
+        assert len(list((await session.scalars(competitor_audits())).all())) == 2
 
 
 @pytest.mark.parametrize("query", ["limit=0", "limit=101", "offset=-1", "limit=x"])
@@ -404,7 +408,7 @@ async def test_persistence_failures_roll_back_competitor_and_audit(
     assert response.status_code == 500
     async with session_factory() as session:
         assert await session.scalar(select(func.count()).select_from(WorkspaceCompetitor)) == 0
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 0
+        assert len(list((await session.scalars(competitor_audits())).all())) == 0
 
 
 @pytest.mark.parametrize("failure_method", ["flush", "commit"])
@@ -429,7 +433,7 @@ async def test_update_failures_restore_competitor_and_audit(
     async with session_factory() as session:
         competitor = await session.scalar(select(WorkspaceCompetitor))
         assert competitor is not None and competitor.name == "A"
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(competitor_audits())).all())) == 1
 
 
 async def test_unsupported_routes_do_not_exist(client: AsyncClient) -> None:

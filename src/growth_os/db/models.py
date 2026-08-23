@@ -105,6 +105,7 @@ class WorkspaceBusinessProfile(UUIDTimestampMixin, Base):
     business_description: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     products_services: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     target_audience: Mapped[str | None] = mapped_column(String(4000), nullable=True)
+    locations_markets: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     positioning: Mapped[str | None] = mapped_column(String(4000), nullable=True)
     brand_voice: Mapped[str | None] = mapped_column(String(4000), nullable=True)
 

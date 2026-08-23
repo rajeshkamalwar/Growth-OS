@@ -14,6 +14,7 @@ from growth_os.db.session import (
     create_database_engine,
     create_session_factory,
 )
+from growth_os.web import create_web_router
 
 
 def create_app(
@@ -53,6 +54,7 @@ def create_app(
     app.include_router(create_health_router(app_readiness_probe))
     app.include_router(create_foundation_router(app_session_factory))
     app.include_router(create_execution_router(app_session_factory))
+    app.include_router(create_web_router())
     return app
 
 

@@ -161,6 +161,23 @@ class FoundationRepository:
         )
         return items, total or 0
 
+    async def list_workspace_sites(
+        self, context: TenantContext, workspace_id: UUID, *, limit: int
+    ) -> tuple[list[Site], int]:
+        predicate = (
+            Site.tenant_id == context.tenant_id,
+            Site.workspace_id == workspace_id,
+        )
+        items = list(
+            (
+                await self.session.scalars(
+                    select(Site).where(*predicate).order_by(Site.created_at, Site.id).limit(limit)
+                )
+            ).all()
+        )
+        total = await self.session.scalar(select(func.count()).select_from(Site).where(*predicate))
+        return items, total or 0
+
     async def get_onboarding_record_status(
         self, context: TenantContext, workspace_id: UUID
     ) -> OnboardingRecordStatus:

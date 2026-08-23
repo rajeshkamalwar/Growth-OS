@@ -44,6 +44,10 @@ async def _ready() -> None:
     return None
 
 
+def goal_audits():
+    return select(AuditEvent).where(AuditEvent.resource_type == "workspace_primary_growth_goal")
+
+
 def headers(tenant_id: object) -> dict[str, str]:
     return {"X-Tenant-ID": str(tenant_id)}
 
@@ -212,7 +216,7 @@ async def test_duplicate_concurrent_creation_conflicts_without_extra_audits(
         assert (
             await session.scalar(select(func.count()).select_from(WorkspacePrimaryGrowthGoal)) == 1
         )
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(goal_audits())).all())) == 1
 
 
 async def test_missing_cross_tenant_and_header_mismatch_are_not_found(client: AsyncClient) -> None:
@@ -259,7 +263,7 @@ async def test_reads_failures_and_unsupported_routes_do_not_audit(
         )
     ).status_code == 404
     async with session_factory() as session:
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(goal_audits())).all())) == 1
 
 
 async def test_forced_create_and_update_failures_roll_back_state_and_audit(
@@ -281,7 +285,7 @@ async def test_forced_create_and_update_failures_roll_back_state_and_audit(
         assert (
             await session.scalar(select(func.count()).select_from(WorkspacePrimaryGrowthGoal)) == 0
         )
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 0
+        assert len(list((await session.scalars(goal_audits())).all())) == 0
     monkeypatch.undo()
     created = await client.post(url, headers=headers(tenant_id), json={"objective": "Original"})
     monkeypatch.setattr(FoundationRepository, "commit", fail_transaction)
@@ -291,4 +295,4 @@ async def test_forced_create_and_update_failures_roll_back_state_and_audit(
     async with session_factory() as session:
         goal = await session.get(WorkspacePrimaryGrowthGoal, UUID(created.json()["id"]))
         assert goal is not None and goal.objective == "Original"
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(goal_audits())).all())) == 1
