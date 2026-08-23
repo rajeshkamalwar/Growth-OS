@@ -11,6 +11,10 @@ _MAX_PROMPTS = 25
 _MAX_TEXT = 50_000
 
 
+def _normalized_context_value(value: str) -> str:
+    return " ".join(value.strip().split()).casefold()
+
+
 @dataclass(frozen=True, slots=True)
 class GeoPromptObservationInput:
     prompt: str
@@ -69,8 +73,19 @@ def analyze_geo_observations(
         raise ValueError("brand_name is required")
     if not observations or len(observations) > _MAX_PROMPTS:
         raise ValueError("provide between 1 and 25 prompt observations")
+    normalized_competitors = sorted(
+        {
+            normalized_competitor
+            for item in competitors
+            if (normalized_competitor := _normalized_context_value(item))
+        }
+    )
+    input_context = {
+        "brand_name": _normalized_context_value(brand),
+        "competitors": normalized_competitors,
+    }
 
-    normalized: list[dict[str, object]] = []
+    normalized_observations: list[dict[str, object]] = []
     opportunities: list[GeoOpportunityDraft] = []
     brand_mentions = 0
     competitor_mentions = {item.strip(): 0 for item in competitors if item.strip()}
@@ -100,7 +115,7 @@ def analyze_geo_observations(
         citation_domains.update(domains)
         if domains:
             prompts_with_citations += 1
-        normalized.append(
+        normalized_observations.append(
             {
                 "prompt": prompt,
                 "provider": provider,
@@ -153,7 +168,11 @@ def analyze_geo_observations(
     visibility_rate = prompts_with_brand / len(observations)
     citation_rate = prompts_with_citations / len(observations)
     score = round((visibility_rate * 75) + (citation_rate * 25))
-    payload = json.dumps(normalized, sort_keys=True, separators=(",", ":"))
+    payload = json.dumps(
+        {"input_context": input_context, "observations": normalized_observations},
+        sort_keys=True,
+        separators=(",", ":"),
+    )
     trend = "baseline"
     if visibility_rate == 0:
         trend = "not_visible_in_supplied_observations"
@@ -174,6 +193,7 @@ def analyze_geo_observations(
             "prompts_with_brand": prompts_with_brand,
             "prompts_with_citations": prompts_with_citations,
             "visibility_trend": trend,
+            "input_context": input_context,
             "source_status": {
                 "live_ai_access": "unavailable",
                 "supplied_cached_observations": "available",

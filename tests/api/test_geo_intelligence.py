@@ -66,6 +66,37 @@ def test_geo_analyzer_tracks_mentions_citations_trends_and_opportunities() -> No
         "competitor_visibility_gap",
         "citation_gap",
     }
+    assert result.summary["input_context"] == {
+        "brand_name": "acme",
+        "competitors": ["otherco"],
+    }
+
+
+def test_geo_input_hash_includes_normalized_brand_and_competitor_context() -> None:
+    observations = (
+        GeoPromptObservationInput(
+            prompt="best tools",
+            response_text="Acme and OtherCo are cited often.",
+            citations=("https://example.org/report",),
+        ),
+    )
+
+    base = analyze_geo_observations(
+        brand_name=" Acme ", competitors=("OtherCo",), observations=observations
+    )
+    differently_spaced_same_context = analyze_geo_observations(
+        brand_name="acme", competitors=(" otherco ", "OtherCo"), observations=observations
+    )
+    different_brand = analyze_geo_observations(
+        brand_name="Globex", competitors=("OtherCo",), observations=observations
+    )
+    different_competitor = analyze_geo_observations(
+        brand_name="Acme", competitors=("RivalCo",), observations=observations
+    )
+
+    assert base.input_hash == differently_spaced_same_context.input_hash
+    assert base.input_hash != different_brand.input_hash
+    assert base.input_hash != different_competitor.input_hash
 
 
 async def test_geo_analysis_flow_is_durable_deduplicated_audited_and_tenant_safe(
@@ -102,16 +133,23 @@ async def test_geo_analysis_flow_is_durable_deduplicated_audited_and_tenant_safe
     assert repeated.json()["id"] == body["id"]
     assert repeated.json()["deduplicated"] is True
 
+    different_brand = await client.post(
+        url, headers={"X-Tenant-ID": tenant_id}, json={**payload, "brand_name": "Globex"}
+    )
+    assert different_brand.status_code == 201
+    assert different_brand.json()["id"] != body["id"]
+    assert different_brand.json()["deduplicated"] is False
+
     listed = await client.get(url, headers={"X-Tenant-ID": tenant_id})
     assert listed.status_code == 200
-    assert listed.json()["total"] == 1
+    assert listed.json()["total"] == 2
     assert (await client.get(url, headers={"X-Tenant-ID": other_tenant})).status_code == 404
     assert (
         await client.get(f"{url}/{uuid4()}", headers={"X-Tenant-ID": tenant_id})
     ).status_code == 404
 
     async with factory() as session:
-        assert len(list((await session.scalars(select(GeoAnalysis))).all())) == 1
+        assert len(list((await session.scalars(select(GeoAnalysis))).all())) == 2
         audits = list(
             (
                 await session.scalars(
@@ -119,7 +157,7 @@ async def test_geo_analysis_flow_is_durable_deduplicated_audited_and_tenant_safe
                 )
             ).all()
         )
-        assert len(audits) == 1
+        assert len(audits) == 2
         assert set(audits[0].details) == {
             "workspace_id",
             "source_kind",
@@ -139,3 +177,50 @@ async def test_geo_analysis_rejects_bad_observations(
         json={"brand_name": "Acme", "observations": [{"prompt": " ", "response_text": "x"}]},
     )
     assert response.status_code == 422
+
+
+async def test_geo_analysis_accepts_citation_at_string_length_boundary(
+    database: tuple[AsyncClient, async_sessionmaker],
+) -> None:
+    client, _ = database
+    tenant_id, workspace_id = await setup_workspace(client, "One")
+    citation = "https://example.org/" + "a" * (2048 - len("https://example.org/"))
+
+    response = await client.post(
+        f"/api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/geo-analyses",
+        headers={"X-Tenant-ID": tenant_id},
+        json={
+            "brand_name": "Acme",
+            "observations": [
+                {"prompt": "best tools", "response_text": "Acme is cited.", "citations": [citation]}
+            ],
+        },
+    )
+
+    assert response.status_code == 201
+
+
+async def test_geo_analysis_rejects_oversize_citation_before_analysis(
+    database: tuple[AsyncClient, async_sessionmaker],
+) -> None:
+    client, factory = database
+    tenant_id, workspace_id = await setup_workspace(client, "One")
+
+    response = await client.post(
+        f"/api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/geo-analyses",
+        headers={"X-Tenant-ID": tenant_id},
+        json={
+            "brand_name": "Acme",
+            "observations": [
+                {
+                    "prompt": "best tools",
+                    "response_text": "Acme is cited.",
+                    "citations": ["x" * 2049],
+                }
+            ],
+        },
+    )
+
+    assert response.status_code == 422
+    async with factory() as session:
+        assert list((await session.scalars(select(GeoAnalysis))).all()) == []

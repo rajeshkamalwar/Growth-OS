@@ -19,6 +19,8 @@ from growth_os.db.models import (
 )
 from growth_os.geo import GeoPromptObservationInput, analyze_geo_observations
 
+CitationString = Annotated[str, Field(min_length=1, max_length=2048)]
+
 
 class StrictInput(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
@@ -29,7 +31,7 @@ class GeoPromptObservation(StrictInput):
     response_text: str = Field(max_length=50_000)
     provider: str = Field(default="cached", min_length=1, max_length=80)
     observed_at: str | None = Field(default=None, max_length=80)
-    citations: list[str] = Field(default_factory=list, max_length=25)
+    citations: list[CitationString] = Field(default_factory=list, max_length=25)
 
 
 class GeoAnalysisCreate(StrictInput):
