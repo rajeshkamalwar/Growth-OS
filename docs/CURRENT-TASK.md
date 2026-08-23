@@ -2,34 +2,35 @@
 
 ## Task ID
 
-V1-006 — Growth Orchestrator and Continuous Monitoring
+V1-007 — Evidence-Backed Reporting and Customer Dashboard
 
-## Status: V1-005 locally validated; V1-006 implementation in progress
+## Status: V1-006 locally validated; V1-007 implementation in progress
 
-V1-005 now provides a complete local customer-facing backlink and competitive opportunity vertical over persisted business memory, workspace competitors, and bounded supplied/fixture evidence. It retains observation history, deduplicates ingestion and canonical movement, distinguishes observed evidence from inference, prioritizes explainable authority opportunities, produces approval-gated review-only outreach drafts, records audits, and exposes `/authority-opportunities`. Evidence is recorded in [`docs/evidence/v1-005-local.md`](evidence/v1-005-local.md).
+V1-006 now provides a tenant-safe local Growth Orchestrator over persisted customer goals, autonomy policy, SEO, GEO/AEO, social, and authority evidence. It produces deterministic cross-domain priorities, recommendation history, provenance, approval-aware states, change detection, deduplication, no-action decisions, and workspace-effective pause/kill/resume controls. Evidence is recorded in [`docs/evidence/v1-006-local.md`](evidence/v1-006-local.md).
 
-The local slice performs no live backlink provider access, uncontrolled crawling, outreach, email, backlink creation, paid API use, account modification, or external write. It earns no roadmap completion credit beyond proven evidence.
+The local vertical performs no external writes and does not prove a production scheduler, connector runtime, PostgreSQL runtime, or external-action execution. Completion credit remains bounded by actual acceptance evidence.
 
 ## Preserved prior evidence
 
-- V1-004 local strategy, draft review, and fixture-performance evidence remains in [`docs/evidence/v1-004-local.md`](evidence/v1-004-local.md). Production social ingestion and external publishing/scheduling remain pending.
-- V1-003 supplied/cached GEO evidence remains in [`docs/evidence/v1-003-local.md`](evidence/v1-003-local.md). Live GEO/search/AI connector acceptance remains pending.
-- V1-002 supplied-evidence website/SEO evidence remains in [`docs/evidence/v1-002-local.md`](evidence/v1-002-local.md). Live connectors and controlled website-write acceptance remain pending.
+- V1-005 local authority evidence: [`docs/evidence/v1-005-local.md`](evidence/v1-005-local.md).
+- V1-004 local social evidence: [`docs/evidence/v1-004-local.md`](evidence/v1-004-local.md).
+- V1-003 local GEO evidence: [`docs/evidence/v1-003-local.md`](evidence/v1-003-local.md).
+- V1-002 local website/SEO evidence: [`docs/evidence/v1-002-local.md`](evidence/v1-002-local.md).
 
 ## Active implementation target
 
-Build V1-006 as one practical tenant-scoped decision loop over existing SEO, GEO/AEO, social, and authority outputs. It must produce a deterministic evidence-, goal-, confidence-, freshness-, cost-, risk-, autonomy-, and policy-aware priority queue with monitoring history, change detection, deduplication, approval awareness, pause/kill behavior, retry/idempotency boundaries, no-action decisions, auditability, and a usable customer interface. External writes remain disabled unless separately approved.
+Build V1-007 as one coherent customer product that explains what Growth OS knows, found, prioritized, changed, completed, and needs approved. Integrate onboarding memory, goals, website/SEO, GEO/AEO, social, authority, monitoring, approvals, audit history, evidence, and progress into a plain-language dashboard plus repeatable evidence-backed report history. Do not expose only raw APIs and do not invent measurements.
 
-After local V1-006 validation and checkpoint, continue directly through V1-007 and V1-008.
+After local V1-007 validation and checkpoint, continue directly to V1-008 hardening and end-to-end acceptance.
 
 ## Deferred acceptance register
 
-External connector, PostgreSQL runtime, controlled external-action, and rendered-browser gates do not block continued local construction. They will be consolidated during V1-008. No unavailable external dependency is treated as proof of completion.
+Live website/search/analytics/SERP/GEO/social/backlink connectors, controlled external writes, production scheduling, PostgreSQL runtime, rendered-browser acceptance, outreach, publishing, and production deployment remain pending where authorization or environment is unavailable. These gates do not block current local construction and will be consolidated during V1-008.
 
 ## Approval and execution gates
 
-Explicit human approval remains required for credentials/secrets, production or sandbox account access, production deployment, website modification, social publishing, outreach/email, real backlink creation, paid spending, third-party account changes, destructive migrations, or material authentication, tenant-isolation, or security-boundary changes. None is required for the current local V1-006 construction.
+Credentials, secrets, production or sandbox account access, website modification, social publishing, outreach/email, real backlink creation, paid spending, third-party account changes, production deployment, destructive migrations, and material authentication, tenant-isolation, or security-boundary changes remain explicit human gates.
 
-## V1-005 rollback
+## V1-006 rollback
 
-Disable the authority router/page and revert its domain logic, models, migration, tests, and evidence note. Migration `20260823_0012` is additive, but downgrade drops authority observation and analysis history and is disposable-environment-only unless explicit approval, verified backup, and tested recovery cover meaningful data. No external provider or account recovery is needed because none was accessed.
+Pause monitoring, disable the orchestrator router/page, and revert its logic, models, migration, tests, and evidence. Migration `20260823_0013` is additive, but downgrade drops monitoring and recommendation history and is disposable-environment-only unless explicit approval, verified backup, and tested recovery cover meaningful data.

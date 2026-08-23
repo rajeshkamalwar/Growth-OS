@@ -97,4 +97,20 @@ def create_web_router() -> APIRouter:
     async def authority_opportunities_js() -> FileResponse:
         return FileResponse(ASSETS / "authority_opportunities.js", media_type="text/javascript")
 
+    @router.get("/growth-orchestrator", include_in_schema=False)
+    async def growth_orchestrator() -> FileResponse:
+        return FileResponse(
+            ASSETS / "growth_orchestrator.html",
+            media_type="text/html",
+            headers={"Cache-Control": "no-store"},
+        )
+
+    @router.get("/growth_orchestrator.css", include_in_schema=False)
+    async def growth_orchestrator_css() -> FileResponse:
+        return FileResponse(ASSETS / "growth_orchestrator.css", media_type="text/css")
+
+    @router.get("/growth_orchestrator.js", include_in_schema=False)
+    async def growth_orchestrator_js() -> FileResponse:
+        return FileResponse(ASSETS / "growth_orchestrator.js", media_type="text/javascript")
+
     return router

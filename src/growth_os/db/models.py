@@ -92,6 +92,23 @@ class SocialDraftStatus(StrEnum):
     REJECTED = "rejected"
 
 
+class MonitoringCycleStatus(StrEnum):
+    RUNNING = "running"
+    COMPLETED = "completed"
+    PARTIAL_FAILED = "partial_failed"
+    PAUSED = "paused"
+    KILLED = "killed"
+
+
+class GrowthRecommendationStatus(StrEnum):
+    RECOMMENDED = "recommended"
+    AWAITING_APPROVAL = "awaiting_approval"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    NO_ACTION = "no_action"
+    SKIPPED_DUPLICATE = "skipped_duplicate"
+
+
 class Tenant(UUIDTimestampMixin, Base):
     __tablename__ = "tenants"
 
@@ -773,3 +790,86 @@ class AuthorityOpportunityAnalysis(UUIDTimestampMixin, Base):
     summary: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
     opportunities: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
     outreach_drafts: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
+
+
+class MonitoringCycle(UUIDTimestampMixin, Base):
+    __tablename__ = "monitoring_cycles"
+    __table_args__ = (
+        UniqueConstraint("id", "tenant_id", name="uq_monitoring_cycles_id_tenant_id"),
+        ForeignKeyConstraint(
+            ["workspace_id", "tenant_id"],
+            ["workspaces.id", "workspaces.tenant_id"],
+            ondelete="RESTRICT",
+            name="fk_monitoring_cycles_workspace_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id", "workspace_id", "input_hash", name="uq_monitoring_cycles_input"
+        ),
+    )
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    input_hash: Mapped[str] = mapped_column(String(64), nullable=False)
+    status: Mapped[MonitoringCycleStatus] = mapped_column(
+        Enum(
+            MonitoringCycleStatus,
+            native_enum=False,
+            create_constraint=True,
+            name="monitoring_cycle_status",
+            values_callable=lambda enum: [item.value for item in enum],
+            length=20,
+        ),
+        nullable=False,
+    )
+    is_paused: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    is_killed: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    summary: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    change_set: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
+    failures: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False)
+
+
+class GrowthRecommendation(UUIDTimestampMixin, Base):
+    __tablename__ = "growth_recommendations"
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["cycle_id", "tenant_id"],
+            ["monitoring_cycles.id", "monitoring_cycles.tenant_id"],
+            ondelete="CASCADE",
+            name="fk_growth_recommendations_cycle_tenant",
+        ),
+        UniqueConstraint(
+            "tenant_id",
+            "workspace_id",
+            "cycle_id",
+            "fingerprint",
+            name="uq_growth_recommendation_fingerprint",
+        ),
+    )
+    tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    workspace_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    cycle_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
+    domain: Mapped[str] = mapped_column(String(40), nullable=False)
+    fingerprint: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(240), nullable=False)
+    recommendation: Mapped[str] = mapped_column(String(1200), nullable=False)
+    status: Mapped[GrowthRecommendationStatus] = mapped_column(
+        Enum(
+            GrowthRecommendationStatus,
+            native_enum=False,
+            create_constraint=True,
+            name="growth_recommendation_status",
+            values_callable=lambda enum: [item.value for item in enum],
+            length=30,
+        ),
+        nullable=False,
+    )
+    priority_score: Mapped[int] = mapped_column(Integer, nullable=False)
+    confidence: Mapped[str] = mapped_column(String(20), nullable=False)
+    risk_level: Mapped[RiskLevel] = mapped_column(
+        Enum(RiskLevel, native_enum=False, length=20), nullable=False
+    )
+    requires_approval: Mapped[bool] = mapped_column(Boolean, nullable=False)
+    impact: Mapped[int] = mapped_column(Integer, nullable=False)
+    freshness: Mapped[int] = mapped_column(Integer, nullable=False)
+    cost: Mapped[int] = mapped_column(Integer, nullable=False)
+    policy_factor: Mapped[int] = mapped_column(Integer, nullable=False)
+    evidence: Mapped[dict[str, Any]] = mapped_column(JSON, nullable=False)
