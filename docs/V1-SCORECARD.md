@@ -1,0 +1,92 @@
+# Growth OS V1 Customer-Outcome Scorecard
+
+## Completion
+
+**Overall V1 completion: `0 / 15 = 0%`.** The denominator is the sprint directive's 15
+definition-of-done customer outcomes. An outcome earns credit only after its end-to-end acceptance
+check passes with linked evidence. Reusable foundations and partial verticals earn no fractional or
+completion credit.
+
+- **Current milestone:** V1-001 — Business onboarding and persistent memory
+- **Next milestone:** V1-001 — complete and prove the first vertical customer journey
+- **Last evidence date:** 2026-08-23
+- **DEVOPS-006 merge:** `8b18052fead4ed2d0a49ec1899d44531e61bdef7`
+  ([PR #111](https://github.com/rajeshkamalwar/Growth-OS/pull/111))
+- **PRODUCT-015 merge:** `5e58f35f2196c19974feb98cd9ac2a484d5b7048`
+  ([PR #112](https://github.com/rajeshkamalwar/Growth-OS/pull/112))
+
+## Definition-of-done outcomes
+
+| # | Customer outcome | Roadmap owner | Status | Completion evidence |
+|---:|---|---|---|---|
+| 1 | Complete a plain-language business, website, goal, competitor, and autonomy onboarding journey. | V1-001 | Remaining | End-to-end check not yet passed |
+| 2 | Return to durable, correct, tenant-safe business memory that later capabilities can use. | V1-001 | Remaining | End-to-end check not yet passed |
+| 3 | See trustworthy website, Search Console, GA4, SERP, and connector/snapshot status. | V1-002 | Remaining | End-to-end check not yet passed |
+| 4 | Receive source-backed technical and on-page SEO health findings. | V1-002 | Remaining | End-to-end check not yet passed |
+| 5 | Receive prioritized metadata, internal-link, content-decay, and keyword/page opportunities. | V1-002 | Remaining | End-to-end check not yet passed |
+| 6 | Execute permitted low-risk SEO updates through policy, approval, audit, verification, pause, idempotency, and rollback controls. | V1-002 | Remaining | End-to-end check not yet passed |
+| 7 | Track GEO/AEO prompts, brand/competitor mentions, citations, trends, and opportunities. | V1-003 | Remaining | End-to-end check not yet passed |
+| 8 | Receive an evidence-informed social strategy, channel plan, calendar, and content drafts. | V1-004 | Remaining | End-to-end check not yet passed |
+| 9 | Schedule or publish permitted social content through policy, approval, audit, pause, idempotency, and provider-result controls, and ingest observed performance. | V1-004 | Remaining | End-to-end check not yet passed |
+| 10 | Monitor backlink movement and receive prioritized competitive authority opportunities. | V1-005 | Remaining | End-to-end check not yet passed |
+| 11 | Review provenance-backed outreach briefs/drafts without automatic sending or link creation. | V1-005 | Remaining | End-to-end check not yet passed |
+| 12 | Receive one evidence-, goal-, risk-, cost-, and policy-aware priority queue across growth domains. | V1-006 | Remaining | End-to-end check not yet passed |
+| 13 | Rely on continuous idempotent monitoring with health, pause/kill, approval, audit, and recovery controls. | V1-006 | Remaining | End-to-end check not yet passed |
+| 14 | Understand truthful multi-domain status, actions, approvals, provenance, and next work in a customer dashboard. | V1-007 | Remaining | End-to-end check not yet passed |
+| 15 | Receive a repeatable daily evidence-backed report and pass the complete safe V1 customer journey. | V1-007 / V1-008 | Remaining | End-to-end check not yet passed |
+
+## Fully completed customer capabilities
+
+None. Existing work has not yet passed any of the 15 end-to-end customer-outcome checks.
+
+## Partial and reusable foundations
+
+These foundations reduce implementation work but contribute **zero completion credit**:
+
+- Tenant/workspace, site, pagination, error, health/readiness, and audit foundations.
+- Durable business profile, primary growth goal, autonomy preference, competitor catalog, and
+  onboarding-completeness records and APIs.
+- Offline on-page evidence extraction and bounded robots acquisition/caching policy substrates,
+  including the completed PRODUCT-015 selector.
+- Deterministic development handoff, gate, review, recovery, and bounded auto-merge infrastructure
+  through DEVOPS-006.
+- Existing unit/integration, tenant-boundary, migration, lint, formatting, typing, and dependency
+  security verification foundations.
+
+None alone proves a usable onboarding journey, live intelligence domain, continuous orchestrator,
+customer dashboard, daily report, or full V1 acceptance.
+
+## Remaining customer capabilities
+
+All 15 outcomes in the definition-of-done table remain. Delivery order and detailed boundaries are
+defined in the [V1 customer-capability roadmap](../plans/V1-CAPABILITY-ROADMAP.md).
+
+## Blockers
+
+No current blocker is recorded. A demonstrated product-delivery blocker may justify narrowly scoped
+infrastructure work, but development-tooling expansion remains frozen after DEVOPS-006 and should
+remain below 10% of sprint effort.
+
+## High-risk gates awaiting approval
+
+None currently. PR #112 merged PRODUCT-015, so it is not a pending approval gate.
+
+Future milestones identify gates, but they are not pre-approved: authentication/authorization or
+tenant-isolation architecture, destructive migrations, secrets, production infrastructure or
+deployment, material security tradeoffs, spending, external writes, live website modification,
+social publishing, outreach/email, real backlink creation, and third-party account modification all
+require explicit human approval when encountered. Roadmap or merge authorization never grants
+production deployment or external-action permission.
+
+## Update rule
+
+Update this scorecard only from acceptance evidence. For each credited outcome, link the passing
+end-to-end check and reviewed merge SHA, advance the numerator by one, recalculate
+`completed / 15 * 100`, update the evidence date, and preserve partial foundations separately.
+Fixture or sandbox coverage alone cannot credit outcomes that require core or production connector
+operation; link separately approved, redacted read-only integration acceptance evidence for those
+outcomes. Outcomes 6 and 9 additionally require controlled-target evidence from a production-capable
+adapter proving the permitted external-action path and its policy controls; fixtures alone are not
+sufficient. This evidence requirement does not authorize account changes, live customer website
+modification or social scheduling/publishing, secrets, other external writes, or production
+deployment; each live external action requires separate explicit human approval.

@@ -2,48 +2,47 @@
 
 ## Task ID
 
-PRODUCT-015 ([GitHub issue #104](https://github.com/rajeshkamalwar/Growth-OS/issues/104))
+PLANNING-025 ([GitHub issue #113](https://github.com/rajeshkamalwar/Growth-OS/issues/113))
 
-## Status: approved — executable only after planning merge and `main` reinspection
+## Status: active — V1 customer-capability sprint authorized
 
-PRODUCT-014 and PR #103 are merged at
-`2cef25ca3b2e1aae62657ba2e3e271dce9d689a5`.
+DEVOPS-006 merged at `8b18052fead4ed2d0a49ec1899d44531e61bdef7`
+([PR #111](https://github.com/rajeshkamalwar/Growth-OS/pull/111)). PRODUCT-015 merged at
+`5e58f35f2196c19974feb98cd9ac2a484d5b7048`
+([PR #112](https://github.com/rajeshkamalwar/Growth-OS/pull/112)); it is complete, not pending.
 
-On 2026-08-17, the user explicitly approved implementation of PRODUCT-015 under issue #104's
-exact contract, preserved in [`plans/PRODUCT-015.md`](../plans/PRODUCT-015.md). That approval
-becomes executable only after the planning PR for issue #107 merges and the orchestrator
-re-inspects `main`. Planning issue #107 does not itself queue implementation; only after that
-merge and reinspection may the orchestrator apply `codex-ready` to issue #104.
+The user's Growth OS V1 Product Completion Sprint directive authorizes this planning change and
+subsequent low-risk and explicitly scoped medium-risk milestone implementation under the repository
+task-branch, deterministic gate, fresh review, draft-PR, and bounded auto-merge policy. The active
+plan is [`plans/V1-CAPABILITY-ROADMAP.md`](../plans/V1-CAPABILITY-ROADMAP.md), measured by
+[`docs/V1-SCORECARD.md`](V1-SCORECARD.md).
 
-## Approval and Merge Gates
+## Next implementation target
 
-After the planning merge and `main` reinspection, approval authorizes only the deterministic,
-synchronous, offline cached-outcome selector, its values-only tests, verification, and a reviewed
-draft implementation PR under issue #104's exact contract.
+V1-001 — Business onboarding and persistent memory. Deliver and prove the first substantial
+customer journey before awarding either of its scorecard outcomes completion credit. Internal
+classes, helpers, migrations, and tests remain implementation details within V1-001 rather than
+separate milestones.
 
-PRODUCT-015 remains **high risk** because selecting a cached robots acquisition outcome can affect
-future crawl authorization. The implementation PR must not be auto-merged and must remain open
-after all gates and a fresh independent cache/time/protocol/security-focused read-only review with
-zero blocking findings for a separate explicit human merge decision.
+## Approval and execution gates
 
-Approval does not authorize implementation merge, cache storage or retrieval, stale-on-error
-reuse, clock access, live retrieval, site/target binding, robots permission evaluation, crawling,
-scheduling, persistence, tenant/site database integration, audit or runtime integration,
-deployment, production traffic, or any external/customer-facing activity. It does not authorize
-weakening or broadening issue #104.
+Reversible low-risk work and roadmap-authorized medium-risk development may proceed autonomously
+through all repository checks and a separate read-only review. Auto-merge applies only when every
+condition in `AGENTS.md` and the active milestone is satisfied. It authorizes merge only, never
+deployment or external/customer-facing action.
 
-Every no-action, fail-closed, exact-type and exact-identity composition requirement, PRODUCT-014
-delegation rule, PRODUCT-012 acquisition-error boundary, PRODUCT-013 future-use gate, and future
-integration gate in the complete PRODUCT-015 contract remains mandatory.
+Explicit human approval remains required for authentication/authorization architecture,
+tenant-isolation architecture, destructive migrations, secrets, production infrastructure or
+deployment, material security tradeoffs, spending money, external writes, live website
+modification, social publishing, outreach/email, real backlink creation, and third-party account
+modification. Future milestone gates are identified but not pre-approved. There is no current
+high-risk gate awaiting approval after PR #112 merged.
 
-## Planning Delivery and Rollback
+Development-tooling expansion is frozen after DEVOPS-006. Infrastructure work is permitted only
+when a demonstrated blocker prevents product delivery and should remain below 10% of sprint effort.
 
-Planning issue #107 is documentation only and changes exactly this file and
-`plans/PRODUCT-015.md`. It records the 2026-08-17 approval but does not itself queue implementation
-or authorize implementation before its planning PR merges and the orchestrator re-inspects
-`main`. It does not authorize implementation merge, deployment, live requests, or any external
-activity.
+## Planning delivery and rollback
 
-Planning rollback restores the prior proposal-only wording in both changed files. No runtime,
-dependency, schema, durable data, production resource, credential, or external recovery is
-needed.
+PLANNING-025 changes only this file, the V1 roadmap, and the V1 scorecard. It changes no runtime,
+dependency, schema, tenant, authentication, credential, production, deployment, or external state.
+Rollback is a revert of the planning merge; no data or infrastructure recovery is required.
