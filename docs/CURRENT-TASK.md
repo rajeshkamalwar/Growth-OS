@@ -2,27 +2,28 @@
 
 ## Task ID
 
-PLANNING-025 ([GitHub issue #113](https://github.com/rajeshkamalwar/Growth-OS/issues/113))
+V1-001 ([GitHub issue #115](https://github.com/rajeshkamalwar/Growth-OS/issues/115))
 
-## Status: active — V1 customer-capability sprint authorized
+## Status: acceptance passed — independent review and merge pending
 
-DEVOPS-006 merged at `8b18052fead4ed2d0a49ec1899d44531e61bdef7`
-([PR #111](https://github.com/rajeshkamalwar/Growth-OS/pull/111)). PRODUCT-015 merged at
-`5e58f35f2196c19974feb98cd9ac2a484d5b7048`
-([PR #112](https://github.com/rajeshkamalwar/Growth-OS/pull/112)); it is complete, not pending.
+The V1 customer-capability sprint is authorized by PLANNING-025
+([issue #113](https://github.com/rajeshkamalwar/Growth-OS/issues/113)) and measured by
+[`docs/V1-SCORECARD.md`](V1-SCORECARD.md). DEVOPS-006 and PRODUCT-015 remain complete at their
+recorded merge SHAs; development-tooling expansion remains frozen.
 
-The user's Growth OS V1 Product Completion Sprint directive authorizes this planning change and
-subsequent low-risk and explicitly scoped medium-risk milestone implementation under the repository
-task-branch, deterministic gate, fresh review, draft-PR, and bounded auto-merge policy. The active
-plan is [`plans/V1-CAPABILITY-ROADMAP.md`](../plans/V1-CAPABILITY-ROADMAP.md), measured by
-[`docs/V1-SCORECARD.md`](V1-SCORECARD.md).
+V1-001 now provides a responsive eight-step onboarding journey and a durable tenant/workspace-
+scoped business-context read. Host Chrome and disposable PostgreSQL acceptance passed for two
+tenants, revisit/edit behavior, reversible competitor archive/restore, redacted audits, responsive
+and keyboard behavior, migration recovery, and the full local repository gates. Evidence is in
+[`docs/evidence/v1-001/verification.md`](evidence/v1-001/verification.md). PR #116 remains a draft
+until its exact final head receives a fresh zero-finding independent review.
 
 ## Next implementation target
 
-V1-001 — Business onboarding and persistent memory. Deliver and prove the first substantial
-customer journey before awarding either of its scorecard outcomes completion credit. Internal
-classes, helpers, migrations, and tests remain implementation details within V1-001 rather than
-separate milestones.
+After V1-001 merges, credit scorecard outcomes 1 and 2 with the reviewed merge SHA, then begin
+V1-002 — Website intelligence and SEO execution. Start with its safe offline/read-only vertical and
+do not treat fixtures as completion evidence for required live connectors or controlled-target
+execution.
 
 ## Approval and execution gates
 
@@ -35,14 +36,12 @@ Explicit human approval remains required for authentication/authorization archit
 tenant-isolation architecture, destructive migrations, secrets, production infrastructure or
 deployment, material security tradeoffs, spending money, external writes, live website
 modification, social publishing, outreach/email, real backlink creation, and third-party account
-modification. Future milestone gates are identified but not pre-approved. There is no current
-high-risk gate awaiting approval after PR #112 merged.
+modification. V1-001 required none of these gates: competitor removal is reversible soft archive,
+and all browser/PostgreSQL acceptance used disposable local targets with synthetic data.
 
-Development-tooling expansion is frozen after DEVOPS-006. Infrastructure work is permitted only
-when a demonstrated blocker prevents product delivery and should remain below 10% of sprint effort.
+## Rollback
 
-## Planning delivery and rollback
-
-PLANNING-025 changes only this file, the V1 roadmap, and the V1 scorecard. It changes no runtime,
-dependency, schema, tenant, authentication, credential, production, deployment, or external state.
-Rollback is a revert of the planning merge; no data or infrastructure recovery is required.
+Revert V1-001 UI/API consumers while retaining additive `locations_markets` and `is_archived`
+state. Downgrading either V1-001 migration is disposable-environment-only unless explicit approval,
+a verified backup, and a tested recovery plan cover meaningful data. No external system,
+credential, customer account, or production recovery is required.

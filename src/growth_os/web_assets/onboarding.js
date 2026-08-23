@@ -45,6 +45,12 @@ function reviewSection(title,text){
   const section=document.createElement("section"),heading=document.createElement("h3"),body=document.createElement("p");
   heading.textContent=title;body.textContent=text||"Not added";section.append(heading,body);return section;
 }
+function autonomySummary(){
+  const choice=document.querySelector("input[name=level]:checked").parentElement;
+  const title=choice.querySelector("strong").textContent;
+  const detail=choice.querySelector("span").textContent.slice(title.length);
+  return `${title} — ${detail}`;
+}
 function renderReview(){
   const review=document.querySelector("#review");review.replaceChildren(
     reviewSection("Organization and workspace",`${value("tenant-name")} — ${value("workspace-name")}`),
@@ -53,7 +59,7 @@ function renderReview(){
     reviewSection("Audience and markets",`${value("target-audience")}\n${value("locations-markets")}\n${value("positioning")}\n${value("brand-voice")}`),
     reviewSection("Primary goal",value("objective")),
     reviewSection("Competitors",value("competitors")),
-    reviewSection("Autonomy preference",document.querySelector("input[name=level]:checked").parentElement.innerText)
+    reviewSection("Autonomy preference",autonomySummary())
   );
 }
 
@@ -85,12 +91,21 @@ async function saveCurrentStep(){
   }else if(step===5){
     const names=value("competitors").split("\n").map(name=>name.trim()).filter(Boolean);
     if(names.length>20||names.some(name=>name.length>200))throw new Error("Add no more than 20 competitors, with each name under 200 characters.");
-    if(names.length<context.competitors.length)throw new Error("Competitors cannot be removed during onboarding. Keep the existing lines or rename them.");
-    for(let index=0;index<names.length;index+=1){
-      const existing=context.competitors[index];
-      if(existing&&existing.name!==names[index])context.competitors[index]=await api(path(`/workspaces/${context.workspaceId}/competitors/${existing.id}`),{method:"PATCH",headers:requestHeaders(),body:JSON.stringify({name:names[index]})});
-      if(!existing)context.competitors.push(await api(path(`/workspaces/${context.workspaceId}/competitors`),{method:"POST",headers:requestHeaders(),body:JSON.stringify({name:names[index]})}));
+    if(new Set(names).size!==names.length)throw new Error("List each competitor only once.");
+    const catalog=await api(path(`/workspaces/${context.workspaceId}/competitors?include_archived=true&limit=100&offset=0`),{headers:requestHeaders()});
+    const byName=new Map(catalog.items.map(item=>[item.name,item]));
+    const selected=[];
+    for(const name of names){
+      let existing=byName.get(name);
+      if(existing?.is_archived)existing=await api(path(`/workspaces/${context.workspaceId}/competitors/${existing.id}`),{method:"PATCH",headers:requestHeaders(),body:JSON.stringify({is_archived:false})});
+      if(!existing)existing=await api(path(`/workspaces/${context.workspaceId}/competitors`),{method:"POST",headers:requestHeaders(),body:JSON.stringify({name})});
+      selected.push(existing);
     }
+    const selectedNames=new Set(names);
+    for(const existing of catalog.items){
+      if(!existing.is_archived&&!selectedNames.has(existing.name))await api(path(`/workspaces/${context.workspaceId}/competitors/${existing.id}`),{method:"PATCH",headers:requestHeaders(),body:JSON.stringify({is_archived:true})});
+    }
+    context.competitors=selected;
   }else if(step===6){
     const payload={level:document.querySelector("input[name=level]:checked").value,is_paused:true};
     context.policy=await api(path(`/workspaces/${context.workspaceId}/autonomy-policy`),{method:context.policy?"PATCH":"POST",headers:requestHeaders(),body:JSON.stringify(payload)});

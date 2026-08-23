@@ -290,9 +290,14 @@ def create_foundation_router(
         session: Session,
         limit: Limit = 50,
         offset: Offset = 0,
+        include_archived: bool = False,
     ) -> Page[WorkspaceCompetitorResponse]:
         items, total = await service(session).list_competitors(
-            context, workspace_id, limit=limit, offset=offset
+            context,
+            workspace_id,
+            limit=limit,
+            offset=offset,
+            include_archived=include_archived,
         )
         return page(
             [WorkspaceCompetitorResponse.model_validate(item) for item in items],

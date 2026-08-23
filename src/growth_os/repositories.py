@@ -140,16 +140,19 @@ class FoundationRepository:
         *,
         limit: int,
         offset: int,
+        include_archived: bool = False,
     ) -> tuple[list[WorkspaceCompetitor], int]:
-        predicate = (
+        predicates = [
             WorkspaceCompetitor.tenant_id == context.tenant_id,
             WorkspaceCompetitor.workspace_id == workspace_id,
-        )
+        ]
+        if not include_archived:
+            predicates.append(WorkspaceCompetitor.is_archived.is_(False))
         items = list(
             (
                 await self.session.scalars(
                     select(WorkspaceCompetitor)
-                    .where(*predicate)
+                    .where(*predicates)
                     .order_by(WorkspaceCompetitor.created_at, WorkspaceCompetitor.id)
                     .limit(limit)
                     .offset(offset)
@@ -157,7 +160,7 @@ class FoundationRepository:
             ).all()
         )
         total = await self.session.scalar(
-            select(func.count()).select_from(WorkspaceCompetitor).where(*predicate)
+            select(func.count()).select_from(WorkspaceCompetitor).where(*predicates)
         )
         return items, total or 0
 

@@ -120,6 +120,18 @@ async def test_context_is_exact_durable_ordered_and_read_only(
     assert body["onboarding_status"]["is_foundation_complete"] is True
     assert after == before
 
+    archived = await client.patch(
+        f"/api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/competitors/{competitors[0]['id']}",
+        headers=request_headers,
+        json={"is_archived": True},
+    )
+    assert archived.status_code == 200
+    refreshed = (
+        await client.get(context_url(tenant_id, workspace_id), headers=request_headers)
+    ).json()
+    assert [item["id"] for item in refreshed["competitors"]] == [competitors[1]["id"]]
+    assert refreshed["competitors_total"] == 1
+
 
 async def test_context_empty_and_cross_tenant_are_non_disclosing(
     api: tuple[AsyncClient, async_sessionmaker[AsyncSession]],

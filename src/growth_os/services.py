@@ -431,11 +431,21 @@ class FoundationService:
         return competitor
 
     async def list_competitors(
-        self, context: TenantContext, workspace_id: UUID, *, limit: int, offset: int
+        self,
+        context: TenantContext,
+        workspace_id: UUID,
+        *,
+        limit: int,
+        offset: int,
+        include_archived: bool = False,
     ) -> tuple[list[WorkspaceCompetitor], int]:
         await self.get_owned(Workspace, context, workspace_id)
         return await self.repository.list_competitors(
-            context, workspace_id, limit=limit, offset=offset
+            context,
+            workspace_id,
+            limit=limit,
+            offset=offset,
+            include_archived=include_archived,
         )
 
     async def get_competitor(
@@ -459,10 +469,15 @@ class FoundationService:
         competitor = await self.get_competitor(context, workspace_id, competitor_id)
         for field, value in changes.items():
             setattr(competitor, field, value)
-        self.repository.add(
-            self._competitor_audit(
-                competitor, "workspace_competitor.updated", sorted(changes), actor_id
+        event_type = "workspace_competitor.updated"
+        if set(changes) == {"is_archived"}:
+            event_type = (
+                "workspace_competitor.archived"
+                if changes["is_archived"]
+                else "workspace_competitor.restored"
             )
+        self.repository.add(
+            self._competitor_audit(competitor, event_type, sorted(changes), actor_id)
         )
         return await self._persist_competitor(competitor)
 

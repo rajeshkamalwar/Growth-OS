@@ -97,9 +97,11 @@ async def test_lifecycle_pagination_and_redacted_audits(
         "name",
         "website_url",
         "notes",
+        "is_archived",
         "created_at",
         "updated_at",
     }
+    assert created["is_archived"] is False
     await client.post(
         collection_url(tenant_id, workspace_id),
         headers=headers(tenant_id),
@@ -190,6 +192,61 @@ async def test_patch_omission_preserves_nullable_fields(client: AsyncClient) -> 
     )
     assert updated.json()["website_url"] == "https://example.com/"
     assert updated.json()["notes"] == "Note"
+
+
+async def test_archive_is_reversible_audited_and_hidden_from_active_lists(
+    client: AsyncClient, session_factory: async_sessionmaker[AsyncSession]
+) -> None:
+    tenant_id, workspace_id = await setup_workspace(client)
+    url = collection_url(tenant_id, workspace_id)
+    first = await client.post(url, headers=headers(tenant_id), json={"name": "Keep"})
+    second = await client.post(url, headers=headers(tenant_id), json={"name": "Remove"})
+    item_url = f"{url}/{second.json()['id']}"
+
+    archived = await client.patch(
+        item_url,
+        headers=headers(tenant_id),
+        json={"is_archived": True},
+    )
+    assert archived.status_code == 200
+    assert archived.json()["is_archived"] is True
+
+    active = await client.get(url, headers=headers(tenant_id))
+    assert [item["id"] for item in active.json()["items"]] == [first.json()["id"]]
+    assert active.json()["pagination"]["total"] == 1
+
+    retained = await client.get(f"{url}?include_archived=true", headers=headers(tenant_id))
+    assert {item["id"] for item in retained.json()["items"]} == {
+        first.json()["id"],
+        second.json()["id"],
+    }
+    assert retained.json()["pagination"]["total"] == 2
+
+    restored = await client.patch(
+        item_url,
+        headers=headers(tenant_id),
+        json={"is_archived": False},
+    )
+    assert restored.status_code == 200
+    assert restored.json()["is_archived"] is False
+    assert (await client.get(url, headers=headers(tenant_id))).json()["pagination"]["total"] == 2
+
+    async with session_factory() as session:
+        stored = await session.get(WorkspaceCompetitor, UUID(second.json()["id"]))
+        audits = list(
+            (await session.scalars(competitor_audits().order_by(AuditEvent.created_at))).all()
+        )
+    assert stored is not None
+    assert stored.name == "Remove"
+    assert stored.is_archived is False
+    assert [audit.event_type for audit in audits][-2:] == [
+        "workspace_competitor.archived",
+        "workspace_competitor.restored",
+    ]
+    assert [audit.details["changed_fields"] for audit in audits][-2:] == [
+        ["is_archived"],
+        ["is_archived"],
+    ]
 
 
 @pytest.mark.parametrize(

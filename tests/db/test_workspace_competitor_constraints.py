@@ -4,7 +4,7 @@ from uuid import uuid4
 
 import pytest
 from sqlalchemy import event, text
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.orm import sessionmaker
 
@@ -132,8 +132,10 @@ async def test_postgresql_enforces_url_length_and_null_name(
     postgres_session: AsyncSession,
 ) -> None:
     tenant, workspace = await create_workspace(postgres_session)
+    tenant_id = tenant.id
+    workspace_id = workspace.id
     for name, website_url in ((None, None), ("Acme", "x" * 2049)):
-        with pytest.raises(IntegrityError):
+        with pytest.raises(DBAPIError):
             await postgres_session.execute(
                 text(
                     "INSERT INTO workspace_competitors "
@@ -142,8 +144,8 @@ async def test_postgresql_enforces_url_length_and_null_name(
                 ),
                 {
                     "id": uuid4(),
-                    "tenant": tenant.id,
-                    "workspace": workspace.id,
+                    "tenant": tenant_id,
+                    "workspace": workspace_id,
                     "name": name,
                     "website_url": website_url,
                 },

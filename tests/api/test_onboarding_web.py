@@ -31,6 +31,7 @@ async def test_onboarding_shell_is_semantic_and_hardened(client: AsyncClient) ->
     assert response.status_code == 200
     assert response.headers["content-security-policy"].startswith("default-src 'self'")
     assert response.headers["x-frame-options"] == "DENY"
+    assert '<link rel="icon" href="data:,">' in response.text
     assert '<main id="main">' in response.text
     assert response.text.count('<section class="step"') == 8
     assert "Growth OS is paused" in response.text
@@ -45,5 +46,11 @@ async def test_onboarding_assets_are_local_and_available(client: AsyncClient) ->
     assert css.status_code == 200
     assert javascript.status_code == 200
     assert "prefers-reduced-motion" in css.text
+    assert "@media(max-width:767px)" in css.text
+    assert ".actions{position:static" in css.text
     assert "textContent" in javascript.text
     assert "innerHTML" not in javascript.text
+    assert "Competitors cannot be removed" not in javascript.text
+    assert "is_archived" in javascript.text
+    assert "autonomySummary" in javascript.text
+    assert " — ${detail}" in javascript.text

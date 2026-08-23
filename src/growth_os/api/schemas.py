@@ -222,6 +222,7 @@ class WorkspaceCompetitorUpdate(StrictInput):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     website_url: AnyHttpUrl | None = Field(default=None, max_length=2048)
     notes: str | None = Field(default=None, min_length=1, max_length=4000)
+    is_archived: StrictBool | None = None
     actor_id: UUID | None = None
 
     @model_validator(mode="after")
@@ -231,6 +232,8 @@ class WorkspaceCompetitorUpdate(StrictInput):
             raise ValueError("At least one competitor field must be updated")
         if "name" in supplied and self.name is None:
             raise ValueError("Competitor name cannot be cleared")
+        if "is_archived" in supplied and self.is_archived is None:
+            raise ValueError("Competitor archive state cannot be cleared")
         return self
 
 
@@ -240,6 +243,7 @@ class WorkspaceCompetitorResponse(AuditFields):
     name: str
     website_url: str | None
     notes: str | None
+    is_archived: bool
 
 
 class MembershipCreate(StrictInput):
