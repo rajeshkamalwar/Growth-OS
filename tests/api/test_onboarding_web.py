@@ -65,6 +65,10 @@ async def test_website_intelligence_page_is_customer_facing_and_safe(client: Asy
     javascript = await client.get("/website-intelligence.js")
 
     assert page.status_code == 200
+    assert "frame-ancestors 'none'" in page.headers["content-security-policy"]
+    assert page.headers["referrer-policy"] == "no-referrer"
+    assert page.headers["x-content-type-options"] == "nosniff"
+    assert page.headers["x-frame-options"] == "DENY"
     assert css.status_code == 200
     assert javascript.status_code == 200
     assert "See what needs attention" in page.text
@@ -76,3 +80,27 @@ async def test_website_intelligence_page_is_customer_facing_and_safe(client: Asy
     assert "innerHTML" not in javascript.text
     assert "website-analyses" in javascript.text
     assert "No website changes were made" in javascript.text
+
+
+async def test_all_customer_pages_share_security_headers_and_accessible_controls(
+    client: AsyncClient,
+) -> None:
+    for route in (
+        "/geo-intelligence",
+        "/social-strategy",
+        "/authority-opportunities",
+        "/growth-orchestrator",
+    ):
+        response = await client.get(route)
+        assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
+        assert response.headers["referrer-policy"] == "no-referrer"
+        assert response.headers["x-content-type-options"] == "nosniff"
+        assert response.headers["x-frame-options"] == "DENY"
+
+    orchestrator = await client.get("/growth-orchestrator")
+    assert "<label>Tenant ID" in orchestrator.text
+    assert "<label>Workspace ID" in orchestrator.text
+
+    dashboard_css = await client.get("/dashboard.css")
+    assert "grid-template-columns:repeat(12,minmax(0,1fr))" in dashboard_css.text
+    assert ".metric>*{min-width:0}" in dashboard_css.text

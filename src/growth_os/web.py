@@ -5,6 +5,18 @@ from fastapi.responses import FileResponse
 
 ASSETS = Path(__file__).with_name("web_assets")
 
+HTML_HEADERS = {
+    "Cache-Control": "no-store",
+    "Content-Security-Policy": (
+        "default-src 'self'; script-src 'self'; style-src 'self'; "
+        "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
+        "base-uri 'none'; frame-ancestors 'none'"
+    ),
+    "Referrer-Policy": "no-referrer",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+}
+
 
 def create_web_router() -> APIRouter:
     router = APIRouter()
@@ -13,16 +25,7 @@ def create_web_router() -> APIRouter:
     async def onboarding() -> FileResponse:
         return FileResponse(
             ASSETS / "onboarding.html",
-            headers={
-                "Content-Security-Policy": (
-                    "default-src 'self'; script-src 'self'; style-src 'self'; "
-                    "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
-                    "base-uri 'none'; frame-ancestors 'none'"
-                ),
-                "Referrer-Policy": "no-referrer",
-                "X-Content-Type-Options": "nosniff",
-                "X-Frame-Options": "DENY",
-            },
+            headers=HTML_HEADERS,
         )
 
     @router.get("/onboarding.css", include_in_schema=False)
@@ -38,7 +41,7 @@ def create_web_router() -> APIRouter:
         return FileResponse(
             ASSETS / "website_intelligence.html",
             media_type="text/html",
-            headers={"Cache-Control": "no-store"},
+            headers=HTML_HEADERS,
         )
 
     @router.get("/website-intelligence.css", include_in_schema=False)
@@ -54,7 +57,7 @@ def create_web_router() -> APIRouter:
         return FileResponse(
             ASSETS / "geo_intelligence.html",
             media_type="text/html",
-            headers={"Cache-Control": "no-store"},
+            headers=HTML_HEADERS,
         )
 
     @router.get("/geo-intelligence.css", include_in_schema=False)
@@ -70,7 +73,7 @@ def create_web_router() -> APIRouter:
         return FileResponse(
             ASSETS / "social_strategy.html",
             media_type="text/html",
-            headers={"Cache-Control": "no-store"},
+            headers=HTML_HEADERS,
         )
 
     @router.get("/social-strategy.css", include_in_schema=False)
@@ -86,7 +89,7 @@ def create_web_router() -> APIRouter:
         return FileResponse(
             ASSETS / "authority_opportunities.html",
             media_type="text/html",
-            headers={"Cache-Control": "no-store"},
+            headers=HTML_HEADERS,
         )
 
     @router.get("/authority-opportunities.css", include_in_schema=False)
@@ -102,7 +105,7 @@ def create_web_router() -> APIRouter:
         return FileResponse(
             ASSETS / "growth_orchestrator.html",
             media_type="text/html",
-            headers={"Cache-Control": "no-store"},
+            headers=HTML_HEADERS,
         )
 
     @router.get("/growth_orchestrator.css", include_in_schema=False)
@@ -118,17 +121,7 @@ def create_web_router() -> APIRouter:
         return FileResponse(
             ASSETS / "dashboard.html",
             media_type="text/html",
-            headers={
-                "Cache-Control": "no-store",
-                "Content-Security-Policy": (
-                    "default-src 'self'; script-src 'self'; style-src 'self'; "
-                    "img-src 'self' data:; connect-src 'self'; object-src 'none'; "
-                    "base-uri 'none'; frame-ancestors 'none'"
-                ),
-                "Referrer-Policy": "no-referrer",
-                "X-Content-Type-Options": "nosniff",
-                "X-Frame-Options": "DENY",
-            },
+            headers=HTML_HEADERS,
         )
 
     @router.get("/dashboard.css", include_in_schema=False)
