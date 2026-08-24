@@ -200,6 +200,7 @@ def create_website_intelligence_router(
             summary=result.summary,
         )
         session.add(analysis)
+        await session.flush()
         for item in result.findings:
             session.add(
                 SeoFinding(
