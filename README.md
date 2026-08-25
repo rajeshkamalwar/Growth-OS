@@ -95,6 +95,14 @@ Run the complete local verification suite with:
 make check
 ```
 
+## Self-hosted deployment
+
+The V1 deployment target is a single operator-controlled Linux VPS using PostgreSQL 16, systemd,
+Uvicorn, and Nginx. See [`docs/VPS-DEPLOYMENT.md`](docs/VPS-DEPLOYMENT.md) for the exact environment,
+migration, service, HTTPS, backup, smoke-test, and rollback procedures. The repository deployment
+artifacts are under [`deploy/`](deploy/). Production deployment and external provider actions remain
+explicitly approval-gated.
+
 ## Offline on-page evidence extraction
 
 `growth_os.evidence.extract_on_page_evidence` deterministically extracts a bounded internal

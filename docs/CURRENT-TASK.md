@@ -4,11 +4,11 @@
 
 V1-008 — V1 Hardening and End-to-End Acceptance
 
-## Status: V1-008 locally validated; external acceptance pending
+## Status: V1-008 locally validated; self-hosted deployment preparation in progress
 
 V1-008 now provides a passing realistic local customer journey across onboarding/business memory, goal and policy, website/SEO, GEO/AEO, social, authority/backlinks, cross-domain orchestration, monitoring pause/resume, approval boundaries, reporting, and dashboard integration. Evidence is recorded in [`docs/evidence/v1-008-local.md`](evidence/v1-008-local.md).
 
-Local construction is complete through V1-008. Isolated PostgreSQL runtime acceptance and equivalent real-Firefox rendered-browser acceptance have now passed. The roadmap score remains `0 / 15` under the existing scorecard rule because live connectors, controlled external-action exercises, continuous staging runtime, and required reviewed merge evidence remain pending. The consolidated register is [`docs/DEFERRED-ACCEPTANCE.md`](DEFERRED-ACCEPTANCE.md).
+Local construction is complete through V1-008. Isolated PostgreSQL runtime acceptance and equivalent real-Firefox rendered-browser acceptance have now passed. The roadmap score remains `0 / 15` under the existing scorecard rule because live connectors, controlled external-action exercises, and continuous staging runtime remain pending. The consolidated register is [`docs/DEFERRED-ACCEPTANCE.md`](DEFERRED-ACCEPTANCE.md).
 
 ## Preserved prior evidence
 
@@ -26,9 +26,11 @@ Close the consolidated deferred gates only in explicitly authorized environments
 
 ## Deferred acceptance register
 
-Live website/search/analytics/SERP/GEO/social/backlink connectors, controlled external writes, production scheduling, outreach, publishing, reviewed merge evidence, and production deployment remain pending where authorization or environment is unavailable. PostgreSQL runtime and equivalent real-Firefox rendered-browser acceptance are closed locally. These remaining gates do not block current local construction.
+Live website/search/analytics/SERP/GEO/social/backlink connectors, controlled external writes, production scheduling, outreach, publishing, staging deployment evidence, and production deployment remain pending where authorization or environment is unavailable. PostgreSQL runtime, migration cleanliness, independent review, and equivalent real-Firefox rendered-browser acceptance are closed locally. These remaining gates do not block current local construction.
 
-The final exact-head completion gates also found pre-existing Alembic metadata drift on the migrated PostgreSQL schema. The database is at `20260823_0014`, the complete PostgreSQL-backed suite passes, and upgrade/latest-rollback SQL renders, but `alembic check` proposes enum/type and legacy check-constraint naming changes. Resolving that drift requires an explicitly reviewed schema migration or metadata-alignment decision; it must not be hidden by disabling comparison or applied to meaningful data without approval and recovery planning.
+The approved Alembic metadata alignment is complete at revision `20260825_0015`. The two missing enum-integrity checks are validated, downgrade/re-upgrade is verified without data transformation, the full migration chain passes, and `alembic check` is clean.
+
+Growth OS is intended for an operator-controlled self-hosted VPS. GitHub hosted CI is optional and currently externally blocked by account billing; it is not a V1 release blocker. Local acceptance, independent review, staging validation, backup/restore evidence, and the approved VPS release procedure are the release gates. Production deployment remains explicitly unauthorized until separately approved.
 
 ## Approval and execution gates
 
