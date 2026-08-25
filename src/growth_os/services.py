@@ -5,7 +5,17 @@ from uuid import UUID
 from sqlalchemy.exc import IntegrityError
 
 from growth_os.api.errors import ConflictError, NotFoundError
-from growth_os.api.schemas import OnboardingStatusResponse, OnboardingStep
+from growth_os.api.schemas import (
+    AutonomyPolicyResponse,
+    BusinessContextResponse,
+    BusinessProfileResponse,
+    OnboardingStatusResponse,
+    OnboardingStep,
+    PrimaryGrowthGoalResponse,
+    SiteResponse,
+    WorkspaceCompetitorResponse,
+    WorkspaceResponse,
+)
 from growth_os.db.models import (
     AuditEvent,
     Connector,
@@ -29,7 +39,45 @@ class FoundationService:
         self.repository = repository
 
     async def create_tenant(self, *, name: str) -> Tenant:
-        return await self._persist(Tenant(name=name))
+        tenant = Tenant(name=name)
+        return await self._persist_with_audit(
+            tenant,
+            self._foundation_audit(tenant, "tenant.created", "tenant", ["name"]),
+        )
+
+    async def get_business_context(
+        self, context: TenantContext, workspace_id: UUID
+    ) -> BusinessContextResponse:
+        workspace = await self.get_owned(Workspace, context, workspace_id)
+        sites, sites_total = await self.repository.list_workspace_sites(
+            context, workspace_id, limit=100
+        )
+        profile = await self.repository.get_business_profile(context, workspace_id)
+        goal = await self.repository.get_primary_growth_goal(context, workspace_id)
+        competitors, competitors_total = await self.repository.list_competitors(
+            context, workspace_id, limit=100, offset=0
+        )
+        policy = await self.repository.get_autonomy_policy(context, workspace_id)
+        onboarding_status = await self.get_onboarding_status(context, workspace_id)
+        return BusinessContextResponse(
+            tenant_id=context.tenant_id,
+            workspace=WorkspaceResponse.model_validate(workspace),
+            sites=[SiteResponse.model_validate(site) for site in sites],
+            sites_total=sites_total,
+            business_profile=(
+                BusinessProfileResponse.model_validate(profile) if profile is not None else None
+            ),
+            primary_goal=(
+                PrimaryGrowthGoalResponse.model_validate(goal) if goal is not None else None
+            ),
+            competitors=[WorkspaceCompetitorResponse.model_validate(item) for item in competitors],
+            competitors_total=competitors_total,
+            is_context_truncated=(sites_total > len(sites) or competitors_total > len(competitors)),
+            autonomy_preference=(
+                AutonomyPolicyResponse.model_validate(policy) if policy is not None else None
+            ),
+            onboarding_status=onboarding_status,
+        )
 
     async def get_onboarding_status(
         self, context: TenantContext, workspace_id: UUID
@@ -63,11 +111,20 @@ class FoundationService:
     async def update_tenant(self, context: TenantContext, *, name: str) -> Tenant:
         tenant = await self.get_tenant(context)
         tenant.name = name
-        return await self._persist(tenant)
+        return await self._persist_with_audit(
+            tenant,
+            self._foundation_audit(tenant, "tenant.updated", "tenant", ["name"]),
+        )
 
     async def create_workspace(self, context: TenantContext, *, name: str) -> Workspace:
         await self.get_tenant(context)
-        return await self._persist(Workspace(tenant_id=context.tenant_id, name=name))
+        workspace = Workspace(tenant_id=context.tenant_id, name=name)
+        return await self._persist_with_audit(
+            workspace,
+            self._foundation_audit(
+                workspace, "workspace.created", "workspace", ["name"], workspace.id
+            ),
+        )
 
     async def create_membership(
         self, context: TenantContext, *, workspace_id: UUID, user_id: UUID, role: Any
@@ -86,13 +143,15 @@ class FoundationService:
         self, context: TenantContext, *, workspace_id: UUID, name: str, url: str
     ) -> Site:
         await self.get_owned(Workspace, context, workspace_id)
-        return await self._persist(
-            Site(
-                tenant_id=context.tenant_id,
-                workspace_id=workspace_id,
-                name=name,
-                url=url,
-            )
+        site = Site(
+            tenant_id=context.tenant_id,
+            workspace_id=workspace_id,
+            name=name,
+            url=url,
+        )
+        return await self._persist_with_audit(
+            site,
+            self._foundation_audit(site, "site.created", "site", ["name", "url"], workspace_id),
         )
 
     async def create_connector(
@@ -144,7 +203,56 @@ class FoundationService:
         entity = await self.get_owned(model, context, resource_id)
         for field, value in changes.items():
             setattr(entity, field, value)
+        if isinstance(entity, (Workspace, Site)):
+            workspace_id = entity.id if isinstance(entity, Workspace) else entity.workspace_id
+            resource_type = "workspace" if isinstance(entity, Workspace) else "site"
+            return await self._persist_with_audit(
+                entity,
+                self._foundation_audit(
+                    entity,
+                    f"{resource_type}.updated",
+                    resource_type,
+                    sorted(changes),
+                    workspace_id,
+                ),
+            )
         return await self._persist(entity)
+
+    @staticmethod
+    def _foundation_audit(
+        entity: Tenant | Workspace | Site,
+        event_type: str,
+        resource_type: str,
+        changed_fields: list[str],
+        workspace_id: UUID | None = None,
+    ) -> AuditEvent:
+        details: dict[str, object] = {"changed_fields": changed_fields}
+        if workspace_id is not None:
+            details["workspace_id"] = str(workspace_id)
+        tenant_id = entity.id if isinstance(entity, Tenant) else entity.tenant_id
+        return AuditEvent(
+            tenant_id=tenant_id,
+            event_type=event_type,
+            resource_type=resource_type,
+            resource_id=entity.id,
+            actor_id=None,
+            details=details,
+        )
+
+    async def _persist_with_audit(self, entity: Entity, audit: AuditEvent) -> Entity:
+        self.repository.add(entity)
+        try:
+            await self.repository.flush()
+            self.repository.add(audit)
+            await self.repository.commit()
+        except IntegrityError as error:
+            await self.repository.rollback()
+            raise ConflictError from error
+        except Exception:
+            await self.repository.rollback()
+            raise
+        await self.repository.refresh(entity)
+        return entity
 
     async def create_business_profile(
         self,
@@ -323,11 +431,21 @@ class FoundationService:
         return competitor
 
     async def list_competitors(
-        self, context: TenantContext, workspace_id: UUID, *, limit: int, offset: int
+        self,
+        context: TenantContext,
+        workspace_id: UUID,
+        *,
+        limit: int,
+        offset: int,
+        include_archived: bool = False,
     ) -> tuple[list[WorkspaceCompetitor], int]:
         await self.get_owned(Workspace, context, workspace_id)
         return await self.repository.list_competitors(
-            context, workspace_id, limit=limit, offset=offset
+            context,
+            workspace_id,
+            limit=limit,
+            offset=offset,
+            include_archived=include_archived,
         )
 
     async def get_competitor(
@@ -351,10 +469,15 @@ class FoundationService:
         competitor = await self.get_competitor(context, workspace_id, competitor_id)
         for field, value in changes.items():
             setattr(competitor, field, value)
-        self.repository.add(
-            self._competitor_audit(
-                competitor, "workspace_competitor.updated", sorted(changes), actor_id
+        event_type = "workspace_competitor.updated"
+        if set(changes) == {"is_archived"}:
+            event_type = (
+                "workspace_competitor.archived"
+                if changes["is_archived"]
+                else "workspace_competitor.restored"
             )
+        self.repository.add(
+            self._competitor_audit(competitor, event_type, sorted(changes), actor_id)
         )
         return await self._persist_competitor(competitor)
 

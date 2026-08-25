@@ -1026,7 +1026,7 @@ async def test_rejection_and_audit_history_are_paginated(client: AsyncClient) ->
     assert rejected.status_code == 201
     assert audit.status_code == 200
     body = audit.json()
-    assert body["pagination"]["total"] == 3
+    assert body["pagination"]["total"] == 5
     assert len(body["items"]) == 2
     assert all(item["tenant_id"] == tenant["id"] for item in body["items"])
 
