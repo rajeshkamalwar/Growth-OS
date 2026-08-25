@@ -19,6 +19,7 @@ from sqlalchemy import (
     func,
 )
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.schema import conv
 
 from growth_os.db.base import Base, UUIDTimestampMixin
 from growth_os.execution import ExecutionStatus
@@ -194,6 +195,10 @@ class WorkspaceAutonomyPolicy(UUIDTimestampMixin, Base):
             "workspace_id",
             name="uq_workspace_autonomy_policies_tenant_workspace",
         ),
+        CheckConstraint(
+            "level IN ('observe_only', 'recommend_only', 'approval_required', 'low_risk_auto')",
+            name=conv("ck_workspace_autonomy_policies_autonomy_level"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False)
@@ -202,10 +207,9 @@ class WorkspaceAutonomyPolicy(UUIDTimestampMixin, Base):
         Enum(
             AutonomyLevel,
             native_enum=False,
-            create_constraint=True,
-            name="autonomy_level",
+            create_constraint=False,
             values_callable=lambda enum: [item.value for item in enum],
-            length=20,
+            length=17,
         ),
         nullable=False,
     )
@@ -240,7 +244,7 @@ class WorkspaceCompetitor(UUIDTimestampMixin, Base):
         CheckConstraint("name = trim(name)", name="workspace_competitor_name_trimmed"),
         CheckConstraint(
             "website_url IS NULL OR length(website_url) <= 2048",
-            name="workspace_competitor_website_url_length",
+            name=conv("ck_workspace_competitors_workspace_competitor_website_u_a3d8"),
         ),
         CheckConstraint(
             "notes IS NULL OR length(notes) BETWEEN 1 AND 4000",
@@ -289,6 +293,10 @@ class WebsiteAnalysis(UUIDTimestampMixin, Base):
             "input_hash",
             name="uq_website_analyses_tenant_workspace_site_input",
         ),
+        CheckConstraint(
+            "status IN ('completed', 'failed')",
+            name=conv("ck_website_analyses_website_analysis_status"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
@@ -300,10 +308,9 @@ class WebsiteAnalysis(UUIDTimestampMixin, Base):
         Enum(
             WebsiteAnalysisStatus,
             native_enum=False,
-            create_constraint=True,
-            name="website_analysis_status",
+            create_constraint=False,
             values_callable=lambda enum: [item.value for item in enum],
-            length=20,
+            length=9,
         ),
         nullable=False,
     )
@@ -322,6 +329,10 @@ class SeoFinding(UUIDTimestampMixin, Base):
             name="fk_seo_findings_analysis_tenant",
         ),
         UniqueConstraint("analysis_id", "fingerprint", name="uq_seo_findings_analysis_fingerprint"),
+        CheckConstraint(
+            "severity IN ('high', 'medium', 'low')",
+            name=conv("ck_seo_findings_seo_finding_severity"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
@@ -334,10 +345,9 @@ class SeoFinding(UUIDTimestampMixin, Base):
         Enum(
             SeoFindingSeverity,
             native_enum=False,
-            create_constraint=True,
-            name="seo_finding_severity",
+            create_constraint=False,
             values_callable=lambda enum: [item.value for item in enum],
-            length=10,
+            length=6,
         ),
         nullable=False,
     )
@@ -362,6 +372,10 @@ class GeoAnalysis(UUIDTimestampMixin, Base):
         UniqueConstraint(
             "tenant_id", "workspace_id", "input_hash", name="uq_geo_analyses_tenant_workspace_input"
         ),
+        CheckConstraint(
+            "status IN ('completed', 'failed')",
+            name=conv("ck_geo_analyses_geo_analysis_status"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
@@ -372,10 +386,9 @@ class GeoAnalysis(UUIDTimestampMixin, Base):
         Enum(
             GeoAnalysisStatus,
             native_enum=False,
-            create_constraint=True,
-            name="geo_analysis_status",
+            create_constraint=False,
             values_callable=lambda enum: [item.value for item in enum],
-            length=20,
+            length=9,
         ),
         nullable=False,
     )
@@ -398,6 +411,10 @@ class GeoOpportunity(UUIDTimestampMixin, Base):
             "fingerprint",
             name="uq_geo_opportunities_analysis_fingerprint",
         ),
+        CheckConstraint(
+            "priority IN ('high', 'medium', 'low')",
+            name=conv("ck_geo_opportunities_geo_opportunity_priority"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
@@ -409,10 +426,9 @@ class GeoOpportunity(UUIDTimestampMixin, Base):
         Enum(
             GeoOpportunityPriority,
             native_enum=False,
-            create_constraint=True,
-            name="geo_opportunity_priority",
+            create_constraint=False,
             values_callable=lambda enum: [item.value for item in enum],
-            length=10,
+            length=6,
         ),
         nullable=False,
     )
@@ -467,6 +483,10 @@ class SocialContentDraft(UUIDTimestampMixin, Base):
             name="fk_social_content_drafts_strategy_tenant",
         ),
         UniqueConstraint("strategy_id", "channel", name="uq_social_content_drafts_channel"),
+        CheckConstraint(
+            "status IN ('draft', 'in_review', 'approved', 'rejected')",
+            name=conv("ck_social_content_drafts_social_draft_status"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
@@ -483,10 +503,9 @@ class SocialContentDraft(UUIDTimestampMixin, Base):
         Enum(
             SocialDraftStatus,
             native_enum=False,
-            create_constraint=True,
-            name="social_draft_status",
+            create_constraint=False,
             values_callable=lambda enum: [item.value for item in enum],
-            length=20,
+            length=9,
         ),
         nullable=False,
         default=SocialDraftStatus.DRAFT,
@@ -646,10 +665,22 @@ class ExecutionRun(UUIDTimestampMixin, Base):
         ),
         UniqueConstraint("id", "tenant_id", name="uq_execution_runs_id_tenant_id"),
         UniqueConstraint("tenant_id", "job_id", "attempt_number", name="uq_runs_job_attempt"),
-        CheckConstraint("attempt_number >= 1", name="attempt_positive"),
-        CheckConstraint("max_attempts BETWEEN 1 AND 10", name="max_attempts"),
-        CheckConstraint("attempt_number <= max_attempts", name="attempt_within_max"),
-        CheckConstraint("retry_delay_seconds BETWEEN 0 AND 86400", name="retry_delay"),
+        CheckConstraint(
+            "attempt_number >= 1",
+            name=conv("ck_execution_runs_ck_execution_runs_attempt_positive"),
+        ),
+        CheckConstraint(
+            "max_attempts BETWEEN 1 AND 10",
+            name=conv("ck_execution_runs_ck_execution_runs_max_attempts"),
+        ),
+        CheckConstraint(
+            "attempt_number <= max_attempts",
+            name=conv("ck_execution_runs_ck_execution_runs_attempt_within_max"),
+        ),
+        CheckConstraint(
+            "retry_delay_seconds BETWEEN 0 AND 86400",
+            name=conv("ck_execution_runs_ck_execution_runs_retry_delay"),
+        ),
     )
 
     tenant_id: Mapped[UUID] = mapped_column(nullable=False, index=True)
@@ -677,7 +708,7 @@ class ActionProposal(UUIDTimestampMixin, Base):
         UniqueConstraint("id", "tenant_id", name="uq_action_proposals_id_tenant_id"),
         CheckConstraint(
             "risk_level != 'HIGH' OR requires_approval",
-            name="high_risk_requires_approval",
+            name=conv("ck_action_proposals_ck_action_proposals_high_risk_requi_fd41"),
         ),
     )
 
@@ -686,7 +717,7 @@ class ActionProposal(UUIDTimestampMixin, Base):
     action_type: Mapped[str] = mapped_column(String(100), nullable=False)
     description: Mapped[str] = mapped_column(String(2000), nullable=False)
     risk_level: Mapped[RiskLevel] = mapped_column(
-        Enum(RiskLevel, native_enum=False, length=20), nullable=False
+        Enum(RiskLevel, native_enum=False, length=9), nullable=False
     )
     requires_approval: Mapped[bool] = mapped_column(Boolean, nullable=False)
     status: Mapped[ProposalStatus] = mapped_column(
