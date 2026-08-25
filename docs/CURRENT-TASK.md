@@ -8,7 +8,7 @@ V1-008 — V1 Hardening and End-to-End Acceptance
 
 V1-008 now provides a passing realistic local customer journey across onboarding/business memory, goal and policy, website/SEO, GEO/AEO, social, authority/backlinks, cross-domain orchestration, monitoring pause/resume, approval boundaries, reporting, and dashboard integration. Evidence is recorded in [`docs/evidence/v1-008-local.md`](evidence/v1-008-local.md).
 
-Local construction is complete through V1-008. The roadmap score remains `0 / 15` under the existing scorecard rule because live connectors, controlled external-action exercises, PostgreSQL runtime, rendered-browser behavior, continuous staging runtime, and required reviewed merge evidence remain pending. The consolidated register is [`docs/DEFERRED-ACCEPTANCE.md`](DEFERRED-ACCEPTANCE.md).
+Local construction is complete through V1-008. Isolated PostgreSQL runtime acceptance and equivalent real-Firefox rendered-browser acceptance have now passed. The roadmap score remains `0 / 15` under the existing scorecard rule because live connectors, controlled external-action exercises, continuous staging runtime, and required reviewed merge evidence remain pending. The consolidated register is [`docs/DEFERRED-ACCEPTANCE.md`](DEFERRED-ACCEPTANCE.md).
 
 ## Preserved prior evidence
 
@@ -26,7 +26,7 @@ Close the consolidated deferred gates only in explicitly authorized environments
 
 ## Deferred acceptance register
 
-Live website/search/analytics/SERP/GEO/social/backlink connectors, controlled external writes, production scheduling, PostgreSQL runtime, rendered-browser acceptance, outreach, publishing, and production deployment remain pending where authorization or environment is unavailable. These gates do not block current local construction and will be consolidated during V1-008.
+Live website/search/analytics/SERP/GEO/social/backlink connectors, controlled external writes, production scheduling, outreach, publishing, reviewed merge evidence, and production deployment remain pending where authorization or environment is unavailable. PostgreSQL runtime and equivalent real-Firefox rendered-browser acceptance are closed locally. These remaining gates do not block current local construction.
 
 ## Approval and execution gates
 

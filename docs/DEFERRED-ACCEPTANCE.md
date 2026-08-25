@@ -2,7 +2,7 @@
 
 Date: 2026-08-23
 
-This is the single consolidated register for acceptance that cannot be completed safely in the current local environment. These gates do not block local V1 construction. They do block final acceptance where the scorecard requires real providers, PostgreSQL, rendered-browser behavior, or controlled external writes.
+This is the single consolidated register for acceptance that cannot be completed safely in the current local environment. These gates do not block local V1 construction. They do block final acceptance where the scorecard requires real providers, controlled external writes, continuous runtime, reviewed merge evidence, or deployment evidence. PostgreSQL and rendered-browser gates are recorded as locally closed below.
 
 | Capability | Missing dependency | Exact test still required | Required credential/account/environment | Risk | Blocks local implementation | Blocks final V1 acceptance |
 |---|---|---|---|---|---|---|
@@ -15,19 +15,19 @@ This is the single consolidated register for acceptance that cannot be completed
 | Controlled website write | Explicit external-write approval and adapter target | Apply one reversible low-risk SEO update to a controlled non-live target and verify policy, approval, audit, idempotency, verification, pause, and rollback | Controlled non-live site, adapter credentials, explicit write approval | High | No | Yes, outcome 6 |
 | Live backlink/competitive sources | Authorized read-only provider | Ingest real backlink/referring-domain/competitor evidence and verify movement, gaps, metrics, provenance, freshness, failure handling, and dedupe | Read-only backlink provider test credentials, with spending approval if billable | Medium or high if paid | No | Yes, outcome 10 |
 | Outreach or backlink creation | Explicit external-action approval | If required by a later acceptance scope, execute a controlled reversible sandbox outreach/link workflow with approval, audit, provider result, and stop controls | Approved sandbox account and explicit outreach/link-creation approval | High | No | No for review-only outcome 11; any real-action claim remains pending |
-| PostgreSQL runtime | PostgreSQL test environment | Run the complete migration chain, constraint/tenant-boundary suite, rollback rehearsal, persistence restart, and V1 acceptance scenario against PostgreSQL | `GROWTH_OS_TEST_DATABASE_URL` for an isolated disposable database | Medium | No | Yes |
-| Rendered-browser customer acceptance | Connected browser bridge | Complete the full customer journey in a real browser at supported viewports, verify interaction, accessibility basics, responsive layout, CSP/no console errors, and evidence drill-down | Firefox bridge extension installed and connected, or equivalent supported browser environment | Low | No | Yes |
 | Production scheduling and continuous runtime | Authorized worker/scheduler environment | Run multiple scheduled cycles across an observation window, prove recovery after restart, retries, pause/kill/resume, connector health, duplicate prevention, and daily report cadence | Non-production staging runtime with scheduler/worker and provider test accounts | Medium | No | Yes, outcomes 13 and 15 |
 | Production deployment | Explicit deployment approval | Run deployment, smoke, rollback, observability, and recovery checks in the authorized environment | Approved production or staging infrastructure and deployment authorization | High | No | Yes for production-readiness claims, not for local V1 readiness |
 
-## Rendered-browser setup attempted
+## Locally closed environment gates
 
-The installed browser bridge was checked and repair was attempted. The Firefox extension was not connected. The remaining human action is to install/approve `/Users/rudra/.jcode/browser/browser-agent-bridge.xpi` in Firefox, then rerun browser acceptance. Static assets, HTTP routes, API integration, and security headers were validated locally, but this is not rendered-browser acceptance.
+- **PostgreSQL runtime: closed locally.** Against the isolated disposable `growth_os_v1_acceptance` database, the complete migration/constraint/tenant-boundary and V1 suite passed with `991 passed, 0 skipped`; rollback/re-upgrade, restart persistence, dedupe, and public-interface integration behavior passed.
+- **Rendered browser: closed locally.** The Jcode Firefox bridge extension remained unavailable, so the approved equivalent local Playwright Firefox path was used. Seven customer routes rendered across 320, 768, 1024, and 1440 pixel viewports: `28` pages, `28` screenshots, and `0` failures. Route interaction, PostgreSQL-backed onboarding restoration, dashboard refresh, orchestrator monitoring creation, keyboard focus, basic accessibility, responsive overflow, security headers, and console/page errors were checked. The installed-wheel public routes also passed `7 / 7`.
+- Evidence checkpoint: exact clean head `bc6e1bd8094c60f747b373ece59b158fd91a836c`.
 
 ## Local environment closure instructions
 
-- PostgreSQL: provide an isolated disposable PostgreSQL database and export its uncommitted URL as `GROWTH_OS_TEST_DATABASE_URL` using the `postgresql+asyncpg://` driver. On a clean Homebrew setup, the minimum path is `brew install postgresql@16`, `brew services start postgresql@16`, add its `bin` directory to `PATH`, create `growth_os_v1_acceptance`, and export the test URL. Do not point this variable at an unknown or production database.
-- Firefox: click **Add** on the open extension prompt, or open `about:addons`, choose **Install Add-on From File…**, select `/Users/rudra/.jcode/browser/browser-agent-bridge.xpi`, and approve installation. Then rerun the browser bridge status check and rendered journey.
+- PostgreSQL reruns must continue to use an isolated disposable database and an uncommitted `GROWTH_OS_TEST_DATABASE_URL`; never point acceptance at an unknown or production database.
+- The native Jcode Firefox bridge may still be repaired separately, but it is no longer an acceptance blocker because equivalent real-Firefox acceptance passed.
 
 ## Prohibited inference
 

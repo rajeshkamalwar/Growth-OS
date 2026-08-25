@@ -4,7 +4,7 @@ Date: 2026-08-23
 
 ## Scope
 
-Constructed and passed one realistic local customer workflow spanning onboarding/business memory, goal and autonomy policy, website/SEO supplied evidence, GEO/AEO cached evidence, social strategy and fixture performance, backlink/authority evidence, cross-domain monitoring, approval boundaries, evidence-backed reporting, and customer routes. This is representative local acceptance, not live-provider or rendered-browser acceptance.
+Constructed and passed one realistic local customer workflow spanning onboarding/business memory, goal and autonomy policy, website/SEO supplied evidence, GEO/AEO cached evidence, social strategy and fixture performance, backlink/authority evidence, cross-domain monitoring, approval boundaries, evidence-backed reporting, and customer routes. Subsequent closure passed isolated PostgreSQL runtime and equivalent real-Firefox rendered-browser acceptance. Live-provider, controlled external-action, continuous staging, reviewed-merge, and production evidence remain pending.
 
 ## End-to-end scenario passed
 
@@ -41,10 +41,13 @@ The final exact-head acceptance review found and fixed two additional regression
 - The localhost API process was then stopped and restarted against the same isolated file-backed database. Business memory, the single report history entry, 50 dashboard provenance references, monitoring-cycle identity, and report identity remained durable; repeated monitoring and report requests were still deduplicated after restart. This validates local process-restart persistence through public APIs, not PostgreSQL or production recovery.
 - The default production-configured API was also started without PostgreSQL available. Over real TCP, `/health` remained `200` while `/ready` truthfully returned `503` with `database: unavailable`. This validates the liveness/readiness dependency boundary and does not count as PostgreSQL runtime acceptance.
 - The built wheel was installed with its declared runtime dependencies into a fresh supported-Python scratch environment and the same real-TCP workflow passed against the installed artifact. The installer rejected macOS Python 3.9 as below the declared `>=3.12` requirement; installation and the full public workflow succeeded under supported Python. The test-only `aiosqlite` adapter was installed separately because the production package correctly targets PostgreSQL. This validates wheel contents, dependency metadata, importability, and packaged public behavior, not PostgreSQL runtime acceptance.
-- Browser bridge setup was attempted but the Firefox extension did not connect. Rendered-browser acceptance remains explicitly pending.
+- Browser bridge setup was attempted but the Firefox extension did not connect. Equivalent rendered-browser acceptance subsequently passed through local Playwright Firefox.
 - Final closure verification after the exact-head fixes: focused orchestrator/reporting/V1 acceptance tests `7 passed`; full suite `983 passed, 7 skipped`; Ruff, format, strict mypy, dependency audit, upgrade/rollback SQL rendering, `git diff --check`, wheel build, and installed-wheel public HTTP smoke all passed. An independent read-only review reported no remaining actionable findings in the closure diff.
 - PostgreSQL closure inspection found no configured `GROWTH_OS_TEST_DATABASE_URL`, PostgreSQL client/server binaries, running service, listener, container runtime, or project provisioning script. No unknown database was touched.
 - Browser closure inspection found the native host configured but the Firefox bridge extension awaiting human installation/approval at `/Users/rudra/.jcode/browser/browser-agent-bridge.xpi`.
+- PostgreSQL closure then passed against the isolated disposable database: the full suite reported `991 passed, 0 skipped`, with migration upgrade/rollback/re-upgrade, constraints, tenant isolation, restart persistence, dedupe, and public API integration exercised.
+- Equivalent real-Firefox closure rendered all seven customer routes at four supported viewports. It produced `28` screenshots and `0` failures across route status and hardened headers, dashboard/orchestrator interaction, PostgreSQL-backed onboarding restoration, keyboard focus, semantic/accessibility basics, responsive overflow, console errors, and unhandled page errors.
+- Packaging closure built a supported-Python wheel, verified required web assets, and passed all seven installed-wheel public routes with their security headers. Ruff, format, strict mypy, `git diff --check`, and dependency audit also passed.
 
 ## Security and tenant boundaries
 
@@ -52,7 +55,7 @@ The final exact-head acceptance review found and fixed two additional regression
 - Every persistence query exercised by the V1 workflow is tenant/workspace scoped.
 - High-risk work remains approval-required; the local approval record did not dispatch an external action.
 - Social publishing, outreach, backlink creation, site modification, credentials, spending, account changes, and production deployment were not performed.
-- Customer dashboard content uses DOM `textContent` and hardening headers; rendered-browser verification remains pending.
+- Customer dashboard content uses DOM `textContent` and hardening headers; equivalent real-Firefox verification passed at all four tested viewports.
 
 ## Acceptance classification and score
 
@@ -60,7 +63,7 @@ The final exact-head acceptance review found and fixed two additional regression
 - V1-006 orchestrator vertical: **locally validated**.
 - V1-007 customer product vertical: **locally validated**.
 - V1-008 local workflow: **locally validated**.
-- Roadmap score: **0 / 15 = 0%**, unchanged under `docs/V1-SCORECARD.md` because required reviewed merge, live connector, controlled external-action, PostgreSQL runtime, rendered-browser, and continuous-runtime evidence remains absent.
+- Roadmap score: **0 / 15 = 0%**, unchanged under `docs/V1-SCORECARD.md` because required reviewed merge, live connector, controlled external-action, and continuous-runtime evidence remains absent. PostgreSQL runtime and rendered-browser evidence are now present.
 - Product status: **ACCEPTANCE PENDING**. The local implementation is ready for the deferred acceptance environments, but V1 is not fully accepted.
 
 ## Deferred acceptance
