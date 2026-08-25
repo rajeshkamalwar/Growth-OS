@@ -28,6 +28,8 @@ Close the consolidated deferred gates only in explicitly authorized environments
 
 Live website/search/analytics/SERP/GEO/social/backlink connectors, controlled external writes, production scheduling, outreach, publishing, reviewed merge evidence, and production deployment remain pending where authorization or environment is unavailable. PostgreSQL runtime and equivalent real-Firefox rendered-browser acceptance are closed locally. These remaining gates do not block current local construction.
 
+The final exact-head completion gates also found pre-existing Alembic metadata drift on the migrated PostgreSQL schema. The database is at `20260823_0014`, the complete PostgreSQL-backed suite passes, and upgrade/latest-rollback SQL renders, but `alembic check` proposes enum/type and legacy check-constraint naming changes. Resolving that drift requires an explicitly reviewed schema migration or metadata-alignment decision; it must not be hidden by disabling comparison or applied to meaningful data without approval and recovery planning.
+
 ## Approval and execution gates
 
 Credentials, secrets, production or sandbox account access, website modification, social publishing, outreach/email, real backlink creation, paid spending, third-party account changes, production deployment, destructive migrations, and material authentication, tenant-isolation, or security-boundary changes remain explicit human gates.
