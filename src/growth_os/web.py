@@ -21,6 +21,18 @@ HTML_HEADERS = {
 def create_web_router() -> APIRouter:
     router = APIRouter()
 
+    @router.get("/", include_in_schema=False)
+    async def customer_entry() -> FileResponse:
+        return FileResponse(
+            ASSETS / "entry.html",
+            media_type="text/html",
+            headers=HTML_HEADERS,
+        )
+
+    @router.get("/entry.js", include_in_schema=False)
+    async def entry_js() -> FileResponse:
+        return FileResponse(ASSETS / "entry.js", media_type="text/javascript")
+
     @router.get("/onboarding", include_in_schema=False)
     async def onboarding() -> FileResponse:
         return FileResponse(

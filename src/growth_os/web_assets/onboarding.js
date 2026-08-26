@@ -136,7 +136,7 @@ async function resume(){
   loading.hidden=true;form.hidden=false;render();
 }
 
-form.addEventListener("submit",async event=>{event.preventDefault();clearMessages();const section=document.querySelector(`.step[data-step="${step}"]`);const invalid=section.querySelector(":invalid");if(invalid){invalid.reportValidity();invalid.focus();return}setBusy(true);let completed=false;try{await saveCurrentStep();if(step<7){step+=1;saveNavigation();render()}else{completed=true;saveNavigation();notice.textContent="Setup complete and saved. Growth OS remains paused. You can revisit any step to edit it.";notice.hidden=false}}catch(failure){showError(failure.message)}finally{setBusy(false);if(completed)nextButton.textContent="Saved"}});
+form.addEventListener("submit",async event=>{event.preventDefault();clearMessages();const section=document.querySelector(`.step[data-step="${step}"]`);const invalid=section.querySelector(":invalid");if(invalid){invalid.reportValidity();invalid.focus();return}setBusy(true);let completed=false;try{await saveCurrentStep();if(step<7){step+=1;saveNavigation();render()}else{completed=true;saveNavigation();notice.textContent="Setup complete and saved. Growth OS remains paused. Open your dashboard to review the workspace and choose what to do next.";notice.hidden=false}}catch(failure){showError(failure.message)}finally{setBusy(false);if(completed){nextButton.hidden=true;document.querySelector("#open-dashboard").hidden=false}}});
 backButton.addEventListener("click",()=>{if(step>0){clearMessages();step-=1;render()}});
 document.querySelector("#retry").addEventListener("click",()=>{clearMessages();nextButton.focus()});
 resume();

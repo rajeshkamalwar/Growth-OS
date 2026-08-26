@@ -71,7 +71,8 @@ For source reload during development, use `make dev` after `make migrate`.
 
 ## Browser and health URLs
 
-- Application: <http://127.0.0.1:8000/onboarding>
+- Application: <http://127.0.0.1:8000/> (opens onboarding for an incomplete/new saved workspace, or the dashboard for a configured saved workspace)
+- Business setup and memory: <http://127.0.0.1:8000/onboarding>
 - Dashboard/reporting: <http://127.0.0.1:8000/dashboard>
 - Website intelligence: <http://127.0.0.1:8000/website-intelligence>
 - GEO/AEO: <http://127.0.0.1:8000/geo-intelligence>

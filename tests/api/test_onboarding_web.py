@@ -42,6 +42,23 @@ async def test_onboarding_shell_is_semantic_and_hardened(client: AsyncClient) ->
     assert "UUID" not in response.text
 
 
+async def test_root_entry_uses_saved_workspace_to_choose_customer_destination(
+    client: AsyncClient,
+) -> None:
+    page = await client.get("/")
+    javascript = await client.get("/entry.js")
+
+    assert page.status_code == 200
+    assert page.headers["cache-control"] == "no-store"
+    assert "Opening your workspace" in page.text
+    assert javascript.status_code == 200
+    assert "growth-os-onboarding-context" in javascript.text
+    assert "onboarding-status" in javascript.text
+    assert "is_foundation_complete" in javascript.text
+    assert 'window.location.replace("/dashboard")' in javascript.text
+    assert 'window.location.replace("/onboarding")' in javascript.text
+
+
 async def test_onboarding_assets_are_local_and_available(client: AsyncClient) -> None:
     css = await client.get("/onboarding.css")
     javascript = await client.get("/onboarding.js")

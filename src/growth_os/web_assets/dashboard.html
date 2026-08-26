@@ -1,1 +1,45 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Growth OS Dashboard</title><link rel="stylesheet" href="/dashboard.css"></head><body><main><header><p class="eyebrow">Evidence-backed Growth OS</p><h1>Customer dashboard</h1><p id="status">Enter tenant and workspace IDs to load the dashboard.</p></header><section class="controls"><label>Tenant ID <input id="tenant" autocomplete="off"></label><label>Workspace ID <input id="workspace" autocomplete="off"></label><button id="load">Load dashboard</button><button id="report">Generate daily report</button></section><section id="app" class="grid"></section></main><script src="/dashboard.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Growth OS dashboard</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Customer journey">
+      <a href="/">Growth OS</a>
+      <a href="/onboarding">Business memory</a>
+      <a href="/website-intelligence">Website &amp; SEO</a>
+      <a href="/geo-intelligence">GEO / AEO</a>
+      <a href="/social-strategy">Social</a>
+      <a href="/authority-opportunities">Authority</a>
+      <a href="/growth-orchestrator">Priorities</a>
+      <a href="/dashboard" aria-current="page">Dashboard &amp; reports</a>
+    </nav>
+    <header>
+      <p class="eyebrow">Evidence-backed Growth OS</p>
+      <h1>Your growth dashboard</h1>
+      <p id="status" role="status" aria-live="polite">Loading your saved workspace…</p>
+    </header>
+    <section class="controls" aria-label="Dashboard actions">
+      <button id="load">Refresh dashboard</button>
+      <button id="report">Generate today’s report</button>
+      <details>
+        <summary>Use a different local workspace</summary>
+        <label>Tenant ID <input id="tenant" autocomplete="off"></label>
+        <label>Workspace ID <input id="workspace" autocomplete="off"></label>
+      </details>
+    </section>
+    <section id="setup-needed" class="card wide" hidden>
+      <h2>Finish business setup first</h2>
+      <p>Growth OS needs a website, business profile, primary goal, and autonomy preference before it can build this dashboard.</p>
+      <a href="/onboarding">Continue business setup</a>
+    </section>
+    <section id="app" class="grid" aria-live="polite"></section>
+  </main>
+</body>
+</html>
