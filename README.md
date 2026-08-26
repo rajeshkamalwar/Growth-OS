@@ -8,21 +8,25 @@ intentionally out of scope.
 ## Requirements
 
 - Python 3.12
-- Docker with Docker Compose (for local PostgreSQL)
+- PostgreSQL 16 listening on loopback
 
 ## Local development
 
 ```bash
 cp .env.example .env
-docker compose up -d db
 make install
-make migrate
-make dev
+# Start PostgreSQL 16 separately, then:
+make local
 ```
 
 The API is available at `http://127.0.0.1:8000`. Use `GET /health` for process
 liveness and `GET /ready` for database-backed readiness. Interactive API documentation
 is available at `http://127.0.0.1:8000/docs`.
+
+`make local` applies pending migrations and starts one non-reloading Uvicorn process bound
+explicitly to loopback. Use `make dev` when source reload is useful. See
+[`docs/LOCALHOST.md`](docs/LOCALHOST.md) for PostgreSQL setup, environment variables, shutdown,
+testing, troubleshooting, and the intentional local data-reset procedure.
 
 Open `http://127.0.0.1:8000/onboarding` for the responsive eight-step business setup journey. It
 stores organization/workspace, website, business, audience/market, primary-goal, competitor, and
@@ -112,9 +116,6 @@ Python standard-library parsing.
 
 This component is offline parsing substrate only. It does not fetch URLs, resolve DNS, read files,
 persist or audit content, score pages, infer missing values, recommend changes, or execute actions.
-
-Stop PostgreSQL with `docker compose down`. The named database volume is retained; use
-`docker compose down --volumes` only when intentionally discarding local development data.
 
 ## Migrations and rollback
 

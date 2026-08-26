@@ -1,4 +1,4 @@
-.PHONY: audit check dev format install lint migrate test typecheck
+.PHONY: audit check dev format install lint local migrate test typecheck
 
 install:
 	python3.12 -m venv .venv
@@ -6,7 +6,10 @@ install:
 	.venv/bin/pip install -e '.[dev]'
 
 dev:
-	.venv/bin/uvicorn growth_os.main:app --reload
+	.venv/bin/uvicorn growth_os.main:app --host 127.0.0.1 --port 8000 --reload
+
+local: migrate
+	.venv/bin/uvicorn growth_os.main:app --host 127.0.0.1 --port 8000
 
 migrate:
 	.venv/bin/alembic upgrade head
@@ -27,4 +30,3 @@ audit:
 	.venv/bin/pip-audit
 
 check: lint typecheck test audit
-
