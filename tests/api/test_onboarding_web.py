@@ -62,6 +62,17 @@ async def test_root_entry_uses_saved_workspace_to_choose_customer_destination(
     assert 'window.location.replace("/onboarding")' in javascript.text
 
 
+async def test_workspace_shell_does_not_fetch_tenant_wide_approvals_or_activity(
+    client: AsyncClient,
+) -> None:
+    javascript = await client.get("/app.js")
+
+    assert javascript.status_code == 200
+    assert "/action-proposals?" not in javascript.text
+    assert "/audit-events?" not in javascript.text
+    assert "API can enforce workspace scope" in javascript.text
+
+
 async def test_onboarding_assets_are_local_and_available(client: AsyncClient) -> None:
     css = await client.get("/onboarding.css")
     javascript = await client.get("/onboarding.js")
