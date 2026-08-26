@@ -120,6 +120,8 @@ async def test_shared_saas_pages_use_only_truthful_workspace_requests(
     assert "NOT CONNECTED" in javascript
     assert "SETUP REQUIRED" in javascript
     assert "attempts to connect an external account" in javascript
+    assert 'LEAD_GENERATION:"Lead generation"' in javascript
+    assert 'approval_required:"Ask before every action"' in javascript
     assert 'a.href="/onboarding"' in javascript
 
 
