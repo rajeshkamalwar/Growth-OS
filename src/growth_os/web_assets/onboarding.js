@@ -104,8 +104,10 @@ function positioningValue() {
 function goalLabel() { return goalSelect.selectedOptions[0]?.textContent || "Not selected"; }
 function updateGoalFields() {
   const code = goalSelect.value;
+  const customGoal = document.querySelector("#custom-goal");
   document.querySelector("#goal-follow-up").hidden = !code;
   document.querySelector("#custom-goal-group").hidden = code !== "OTHER";
+  customGoal.required = code === "OTHER";
   document.querySelector("#success-definition-label").firstChild.textContent = `${goalPrompts[code] || "How will you recognize success?"} `;
 }
 function filterGoals() {

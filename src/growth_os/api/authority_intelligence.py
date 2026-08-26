@@ -20,6 +20,7 @@ from growth_os.db.models import (
     WorkspaceCompetitor,
     WorkspacePrimaryGrowthGoal,
 )
+from growth_os.goals import effective_goal_objective
 
 
 class StrictInput(BaseModel):
@@ -137,7 +138,7 @@ def create_authority_intelligence_router(
         return AuthorityContext(
             company_name=profile.company_name,
             website_url=site.url if site else "",
-            objective=goal.objective,
+            objective=effective_goal_objective(goal),
             competitors=tuple(competitors),
         )
 

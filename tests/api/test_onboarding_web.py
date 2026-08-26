@@ -114,7 +114,9 @@ async def test_shared_saas_pages_use_only_truthful_workspace_requests(
         assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
 
     assert 'page==="opportunities"){body=await api(endpoint("/monitoring-cycles"))' in javascript
-    assert 'endpoint("/monitoring-cycles"),{method:"POST"}' not in javascript
+    assert 'page==="orchestrator"){body=await api(endpoint("/monitoring-cycles"))' in javascript
+    assert 'api(endpoint("/monitoring-cycles"),{method:"POST"})' in javascript
+    assert "Run monitoring cycle" in javascript
     assert 'api(endpoint("/dashboard"))' in javascript
     assert 'api(endpoint("/reports"))' in javascript
     assert 'api(endpoint("/reports"),{method:"POST"})' in javascript
@@ -134,6 +136,7 @@ async def test_onboarding_assets_are_local_and_available(client: AsyncClient) ->
     javascript = await client.get("/onboarding.js")
     assert css.status_code == 200
     assert javascript.status_code == 200
+    assert 'customGoal.required = code === "OTHER"' in javascript.text
     assert "prefers-reduced-motion" in css.text
     assert "@media(max-width:767px)" in css.text
     assert ".actions{position:static" in css.text

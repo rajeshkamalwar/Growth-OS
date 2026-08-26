@@ -22,6 +22,7 @@ from growth_os.db.models import (
     WorkspaceBusinessProfile,
     WorkspacePrimaryGrowthGoal,
 )
+from growth_os.goals import effective_goal_objective
 from growth_os.social import (
     SUPPORTED_CHANNELS,
     SocialContext,
@@ -179,7 +180,7 @@ def create_social_intelligence_router(
             target_audience=profile.target_audience or "",
             positioning=profile.positioning or "",
             brand_voice=profile.brand_voice or "",
-            objective=goal.objective,
+            objective=effective_goal_objective(goal),
             success_definition=goal.success_definition or "",
         )
 

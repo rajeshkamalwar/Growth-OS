@@ -32,6 +32,7 @@ from growth_os.db.models import (
     WorkspaceBusinessProfile,
     WorkspacePrimaryGrowthGoal,
 )
+from growth_os.goals import effective_goal_objective
 
 
 @dataclass(frozen=True)
@@ -407,7 +408,7 @@ async def build_customer_dashboard(
             ),
             "goal": _metric(
                 "Primary goal",
-                goal.objective if goal else None,
+                effective_goal_objective(goal) if goal else None,
                 EvidenceRef(
                     "primary_growth_goal",
                     str(goal.id),

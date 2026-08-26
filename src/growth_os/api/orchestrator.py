@@ -24,6 +24,7 @@ from growth_os.db.models import (
     WorkspaceAutonomyPolicy,
     WorkspacePrimaryGrowthGoal,
 )
+from growth_os.goals import effective_goal_objective
 from growth_os.orchestrator import build_growth_queue
 
 
@@ -242,7 +243,7 @@ def create_orchestrator_router(session_factory: async_sessionmaker[AsyncSession]
         )
         authority = list(auth.opportunities) if auth else []
         meta = {
-            "goal": goal.objective if goal else None,
+            "goal": effective_goal_objective(goal) if goal else None,
             "autonomy_level": policy.level if policy else None,
             "policy_paused": bool(policy.is_paused) if policy else True,
         }
