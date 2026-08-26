@@ -3,27 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Growth priorities | Growth OS</title>
+  <meta name="color-scheme" content="light">
+  <title>Monitoring | Growth OS</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/growth_orchestrator.css">
+  <link rel="stylesheet" href="/app.css">
   <script src="/growth_orchestrator.js" defer></script>
+  <script src="/app.js" defer></script>
 </head>
-<body>
-<main>
-  <nav aria-label="Customer journey"><a href="/">Growth OS</a> · <a href="/onboarding">Business memory</a> · <a href="/website-intelligence">Website &amp; SEO</a> · <a href="/geo-intelligence">GEO / AEO</a> · <a href="/social-strategy">Social</a> · <a href="/authority-opportunities">Authority</a> · <a href="/growth-orchestrator" aria-current="page">Priorities</a> · <a href="/dashboard">Dashboard &amp; reports</a></nav>
-  <h1>Growth priorities</h1>
-  <p>Review the highest-value next steps across your saved evidence. Running a cycle only analyzes local data. It does not publish, contact anyone, spend money, or change your website.</p>
-  <form id="controls">
-    <button>Refresh growth priorities</button>
-    <details>
-      <summary>Use a different local workspace</summary>
-      <label>Tenant ID <input id="tenant" autocomplete="off" required></label>
-      <label>Workspace ID <input id="workspace" autocomplete="off" required></label>
-    </details>
-  </form>
-  <p id="status" role="status" aria-live="polite">Loading your saved workspace…</p>
-  <section><h2>Priority queue</h2><ol id="queue"><li>No priorities loaded yet.</li></ol></section>
-  <p><a href="/dashboard">Continue to dashboard and reports</a></p>
-</main>
-</body>
+<body><div id="app-shell" class="shell"></div><noscript>Growth OS requires JavaScript to load workspace data. <label>Tenant ID <input autocomplete="off"></label> <label>Workspace ID <input autocomplete="off"></label></noscript></body>
 </html>
