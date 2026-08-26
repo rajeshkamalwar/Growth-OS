@@ -47,6 +47,13 @@ async def test_onboarding_shell_is_semantic_and_hardened(client: AsyncClient) ->
     assert "Locations or markets" in response.text
     assert "Contact, social, and important pages" in response.text
     assert "Add a link" in response.text
+    assert 'id="goal-search" type="search"' in response.text
+    assert '<select id="objective" required>' in response.text
+    assert '<option value="LEAD_GENERATION">Lead generation</option>' in response.text
+    assert '<option value="GEO_AI_VISIBILITY">GEO / AI visibility</option>' in response.text
+    assert '<option value="AUTHORITY_BACKLINKS">Authority and backlinks</option>' in response.text
+    assert '<option value="OTHER">Other</option>' in response.text
+    assert 'textarea id="objective"' not in response.text
     assert "Growth OS is paused" in response.text
     assert "does not grant permission" in response.text
     assert "X-Tenant-ID" not in response.text
@@ -156,7 +163,7 @@ async def test_website_intelligence_page_is_customer_facing_and_safe(client: Asy
     assert css.status_code == 200
     assert javascript.status_code == 200
     assert "See what needs attention" in page.text
-    assert "never changes your site" in page.text
+    assert "No network crawl runs and no website changes are made." in page.text
     assert "Search Console, GA4, and SERP data remain marked unavailable" in page.text
     assert 'role="alert"' in page.text
     assert 'aria-live="polite"' in page.text

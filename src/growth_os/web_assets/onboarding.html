@@ -54,9 +54,32 @@
         </section>
         <section class="step" data-step="2" hidden>
           <p class="eyebrow">Step 3</p><h2 id="step-title-2" tabindex="-1">Choose your primary growth goal</h2>
-          <label for="objective">What is the main outcome you want?</label><textarea id="objective" required maxlength="2000" rows="4"></textarea>
-          <label for="success-definition">How will you recognize success? <span>(optional)</span></label><textarea id="success-definition" maxlength="2000" rows="3"></textarea>
-          <label for="target-date">Target date <span>(optional)</span></label><input id="target-date" type="date">
+          <label for="goal-search">Find a goal</label><input id="goal-search" type="search" autocomplete="off" placeholder="Search goals, for example leads or SEO" aria-describedby="goal-search-help">
+          <p id="goal-search-help" class="hint">Choose a standard goal so Growth OS can prioritize consistently.</p>
+          <label for="objective">Primary goal</label>
+          <select id="objective" required>
+            <option value="">Choose a goal</option>
+            <option value="LEAD_GENERATION">Lead generation</option>
+            <option value="ONLINE_SALES">Online sales</option>
+            <option value="QUALIFIED_TRAFFIC">Qualified website traffic</option>
+            <option value="ORGANIC_SEARCH_VISIBILITY">Organic search visibility</option>
+            <option value="LOCAL_SEARCH_VISIBILITY">Local search visibility</option>
+            <option value="GEO_AI_VISIBILITY">GEO / AI visibility</option>
+            <option value="CONVERSION_RATE">Conversion rate</option>
+            <option value="SOCIAL_GROWTH">Social audience growth</option>
+            <option value="SOCIAL_ENGAGEMENT">Social engagement</option>
+            <option value="AUTHORITY_BACKLINKS">Authority and backlinks</option>
+            <option value="BRAND_AWARENESS">Brand awareness</option>
+            <option value="PRODUCT_LAUNCH">Product launch</option>
+            <option value="MARKET_EXPANSION">Market expansion</option>
+            <option value="RETENTION">Customer retention</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <div id="custom-goal-group" hidden><label for="custom-goal">Describe your goal <span>(optional)</span></label><input id="custom-goal" maxlength="500" placeholder="A goal not listed above"></div>
+          <div id="goal-follow-up" hidden>
+            <label id="success-definition-label" for="success-definition">How will you recognize success? <span>(optional)</span></label><textarea id="success-definition" maxlength="2000" rows="3"></textarea>
+            <label for="target-date">Target date <span>(optional)</span></label><input id="target-date" type="date">
+          </div>
         </section>
         <section class="step" data-step="3" hidden>
           <p class="eyebrow">Step 4</p><h2 id="step-title-3" tabindex="-1">How should Growth OS help?</h2>

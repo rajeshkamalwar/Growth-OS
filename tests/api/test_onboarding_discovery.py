@@ -277,9 +277,7 @@ async def test_discovery_rejects_malformed_or_unsafe_url_shapes(customer_input: 
     async def unexpected_html(*, url: str) -> FetchedHtml:
         raise AssertionError("invalid input must not reach acquisition")
 
-    async for client in client_for(
-        robots_fetcher=unexpected_robots, html_fetcher=unexpected_html
-    ):
+    async for client in client_for(robots_fetcher=unexpected_robots, html_fetcher=unexpected_html):
         response = await client.post(
             "/api/v1/onboarding/discover", json={"website_url": customer_input}
         )
@@ -315,7 +313,7 @@ async def test_discovery_crawls_only_bounded_relevant_same_origin_homepage_links
             requested_url=url,
             final_url=url,
             body=(
-                f'<title>{slug.title()} | Example Co</title>'
+                f"<title>{slug.title()} | Example Co</title>"
                 f'<meta name="description" content="Observed {slug} information.">'
                 f'<h1>{slug.title()}</h1><a href="/{slug}/deeper">Do not crawl</a>'
             ),
@@ -404,9 +402,7 @@ async def test_each_target_path_requires_robots_authorization_and_denials_are_sk
     html_calls: list[str] = []
 
     async def fetch_robots(*, site_url: str) -> FetchedRobots:
-        return robots_for(
-            site_url, body=b"User-agent: *\nAllow: /\nDisallow: /pricing\n"
-        )
+        return robots_for(site_url, body=b"User-agent: *\nAllow: /\nDisallow: /pricing\n")
 
     async def fetch_html(*, url: str) -> FetchedHtml:
         html_calls.append(url)

@@ -205,8 +205,10 @@ def _origin(value: str) -> tuple[str, str, int]:
     parsed = urlsplit(value)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
         raise ValueError("invalid origin")
-    return parsed.scheme, parsed.hostname.lower().rstrip("."), parsed.port or (
-        443 if parsed.scheme == "https" else 80
+    return (
+        parsed.scheme,
+        parsed.hostname.lower().rstrip("."),
+        parsed.port or (443 if parsed.scheme == "https" else 80),
     )
 
 

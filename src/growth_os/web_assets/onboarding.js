@@ -12,6 +12,25 @@ const analyzeButton = document.querySelector("#analyze");
 let step = 0;
 let retryAction = null;
 let context = {tenantId:null,workspaceId:null,site:null,profile:null,goal:null,competitors:[],policy:null};
+const goalSelect = document.querySelector("#objective");
+const goalOptions = Array.from(goalSelect.options).map(option => ({value:option.value,label:option.textContent}));
+const goalPrompts = {
+  LEAD_GENERATION:"What number or quality of enquiries would show progress?",
+  ONLINE_SALES:"What sales outcome would show progress?",
+  QUALIFIED_TRAFFIC:"What qualified traffic outcome would show progress?",
+  ORGANIC_SEARCH_VISIBILITY:"What organic search outcome would show progress?",
+  LOCAL_SEARCH_VISIBILITY:"What local search outcome would show progress?",
+  GEO_AI_VISIBILITY:"What AI visibility outcome would show progress?",
+  CONVERSION_RATE:"What conversion outcome would show progress?",
+  SOCIAL_GROWTH:"What audience growth outcome would show progress?",
+  SOCIAL_ENGAGEMENT:"What engagement outcome would show progress?",
+  AUTHORITY_BACKLINKS:"What authority outcome would show progress?",
+  BRAND_AWARENESS:"How will you measure stronger awareness?",
+  PRODUCT_LAUNCH:"What launch outcome would show progress?",
+  MARKET_EXPANSION:"What market expansion outcome would show progress?",
+  RETENTION:"What retention outcome would show progress?",
+  OTHER:"How will you recognize success?"
+};
 
 const value = id => document.querySelector(`#${id}`).value.trim();
 const nullable = id => value(id) || null;
@@ -82,12 +101,36 @@ function positioningValue() {
   const positioning = value("positioning");
   return [category && `Industry/category: ${category}`, positioning && `Value proposition/positioning: ${positioning}`].filter(Boolean).join("\n") || null;
 }
+function goalLabel() { return goalSelect.selectedOptions[0]?.textContent || "Not selected"; }
+function updateGoalFields() {
+  const code = goalSelect.value;
+  document.querySelector("#goal-follow-up").hidden = !code;
+  document.querySelector("#custom-goal-group").hidden = code !== "OTHER";
+  document.querySelector("#success-definition-label").firstChild.textContent = `${goalPrompts[code] || "How will you recognize success?"} `;
+}
+function filterGoals() {
+  const query = value("goal-search").toLowerCase();
+  const selected = goalSelect.value;
+  goalSelect.replaceChildren(...goalOptions.filter(option => !option.value || option.label.toLowerCase().includes(query) || option.value === selected).map(option => {
+    const element = document.createElement("option");
+    element.value = option.value;
+    element.textContent = option.label;
+    element.selected = option.value === selected;
+    return element;
+  }));
+}
+function persistedSuccessDefinition() {
+  const success = nullable("success-definition");
+  const custom = nullable("custom-goal");
+  if (goalSelect.value !== "OTHER" || !custom) return success;
+  return [`Custom goal: ${custom}`, success && `Success: ${success}`].filter(Boolean).join("\n");
+}
 function renderReview() {
   document.querySelector("#review").replaceChildren(
     reviewSection("Organization and workspace", `${value("tenant-name")} — ${value("workspace-name")}`),
     reviewSection("Website", `${value("site-name")} — ${value("confirmed-site-url")}`),
     reviewSection("Business", [value("company-name"), value("business-description"), value("products-services"), value("industry-category"), value("positioning"), value("target-audience"), value("locations-markets")].filter(Boolean).join("\n")),
-    reviewSection("Primary goal", value("objective")),
+    reviewSection("Primary goal", `${goalLabel()}${value("custom-goal") ? ` — ${value("custom-goal")}` : ""}`),
     reviewSection("Autonomy preference", autonomySummary())
   );
 }
@@ -245,7 +288,7 @@ async function saveCurrentStep() {
     context.profile = await api(path(`/workspaces/${context.workspaceId}/business-profile`), {method:context.profile ? "PATCH" : "POST",headers:requestHeaders(),body:JSON.stringify(profilePayload)});
     saveNavigation();
   } else if (step === 2) {
-    const payload = {objective:value("objective"),success_definition:nullable("success-definition"),target_date:nullable("target-date")};
+    const payload = {objective:value("objective"),success_definition:persistedSuccessDefinition(),target_date:nullable("target-date")};
     context.goal = await api(path(`/workspaces/${context.workspaceId}/primary-growth-goal`), {method:context.goal ? "PATCH" : "POST",headers:requestHeaders(),body:JSON.stringify(payload)});
   } else if (step === 3) {
     const payload = {level:document.querySelector("input[name=level]:checked").value,is_paused:true};
@@ -273,7 +316,17 @@ function populate(tenant, businessContext) {
     setValue("industry-category", industry?.[1] || "");
     setValue("positioning", positioning?.[1] || (industry ? "" : stored));
   }
-  if (context.goal) { setValue("objective", context.goal.objective); setValue("success-definition", context.goal.success_definition); setValue("target-date", context.goal.target_date); }
+  if (context.goal) {
+    const knownGoal = goalOptions.some(option => option.value === context.goal.objective);
+    setValue("objective", knownGoal ? context.goal.objective : "OTHER");
+    const storedSuccess = context.goal.success_definition || "";
+    const customMatch = storedSuccess.match(/^Custom goal: (.*)$/m);
+    const successMatch = storedSuccess.match(/^Success: ([\s\S]*)$/m);
+    setValue("custom-goal", customMatch?.[1] || (knownGoal ? "" : context.goal.objective));
+    setValue("success-definition", successMatch?.[1] || (customMatch ? "" : storedSuccess));
+    setValue("target-date", context.goal.target_date);
+    updateGoalFields();
+  }
   if (context.policy) document.querySelector(`input[name=level][value="${context.policy.level}"]`).checked = true;
   if (!context.site || !context.profile) step = 1;
   else if (!context.goal) step = 2;
@@ -310,6 +363,8 @@ async function resume() {
 }
 
 analyzeButton.addEventListener("click", analyze);
+document.querySelector("#goal-search").addEventListener("input", filterGoals);
+goalSelect.addEventListener("change", updateGoalFields);
 document.querySelector("#add-link").addEventListener("click", () => addLinkRow());
 document.querySelector("#no-website").addEventListener("click", () => {
   clearMessages();
