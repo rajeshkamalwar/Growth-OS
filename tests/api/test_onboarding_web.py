@@ -86,7 +86,10 @@ async def test_workspace_shell_does_not_fetch_tenant_wide_approvals_or_activity(
     assert "/action-proposals?" not in javascript.text
     assert "/audit-events?" not in javascript.text
     assert "AUTH REQUIRED" in javascript.text
-    assert "Approval actions will be enabled after secure user authentication is configured." in javascript.text
+    assert (
+        "Approval actions will be enabled after secure user authentication is configured."
+        in javascript.text
+    )
     assert "Tenant-wide proposals are deliberately not fetched" in javascript.text
     assert "Tenant-wide audit events are deliberately not fetched" in javascript.text
 
