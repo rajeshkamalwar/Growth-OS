@@ -38,7 +38,15 @@ async def test_onboarding_shell_is_semantic_and_hardened(client: AsyncClient) ->
     assert response.text.count('id="step-title-') == 5
     assert "Analyze my business" in response.text
     assert "I don't have a website" in response.text
-    assert "Confirm your business details" in response.text
+    assert "Here’s what Growth OS learned" in response.text
+    assert 'type="text" inputmode="url"' in response.text
+    assert "Observed" in response.text
+    assert "Inferred" in response.text
+    assert "Value proposition or positioning" in response.text
+    assert "Target audience" in response.text
+    assert "Locations or markets" in response.text
+    assert "Contact, social, and important pages" in response.text
+    assert "Add a link" in response.text
     assert "Growth OS is paused" in response.text
     assert "does not grant permission" in response.text
     assert "X-Tenant-ID" not in response.text
@@ -120,10 +128,19 @@ async def test_onboarding_assets_are_local_and_available(client: AsyncClient) ->
     assert "innerHTML" not in javascript.text
     assert "Competitors cannot be removed" not in javascript.text
     assert "/api/v1/onboarding/discover" in javascript.text
-    assert "Homepage suggestions are ready. Nothing has been saved yet." in javascript.text
+    assert "Website suggestions are ready. Nothing has been saved yet." in javascript.text
     assert "autonomySummary" in javascript.text
     assert " — ${detail}" in javascript.text
-    assert 'setAttribute("aria-labelledby",`step-title-${step}`)' in javascript.text
+    assert 'setAttribute("aria-labelledby", `step-title-${step}`)' in javascript.text
+    assert "business_context_candidates" in javascript.text
+    assert "evidence_type" in javascript.text
+    assert "confidence" in javascript.text
+    assert "provenance" in javascript.text
+    assert 'target_audience:nullable("target-audience")' in javascript.text
+    assert 'locations_markets:nullable("locations-markets")' in javascript.text
+    assert "positioning:positioningValue()" in javascript.text
+    assert "showError(failure.message, analyze)" in javascript.text
+    assert "if (action) await action()" in javascript.text
 
 
 async def test_website_intelligence_page_is_customer_facing_and_safe(client: AsyncClient) -> None:

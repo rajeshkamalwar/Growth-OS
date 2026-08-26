@@ -14,7 +14,7 @@
   <main id="main"><div class="layout">
     <aside aria-label="Onboarding progress">
       <p class="eyebrow">Your setup</p><h1>Start with your website</h1>
-      <p class="intro">We can safely read the public homepage, then you decide what to keep.</p>
+      <p class="intro">We can safely read public pages, then you decide what to keep.</p>
       <p id="progress-label" class="progress-label">Step 1 of 5</p>
       <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
       <ol id="step-list"><li aria-current="step">Website</li><li>Confirm details</li><li>Goal</li><li>Autonomy</li><li>Review</li></ol>
@@ -26,24 +26,31 @@
       <form id="onboarding-form" novalidate hidden>
         <section class="step" data-step="0">
           <p class="eyebrow">Step 1</p><h2 id="step-title-0" tabindex="-1">What is your website?</h2>
-          <p>We only analyze the public homepage after robots rules and network safety checks pass. Analysis does not save your business or change the site.</p>
+          <p>Enter the address the way you normally would. We only read public pages after robots rules and network safety checks pass. Analysis does not save your business or change the site.</p>
           <label for="site-url">Website address</label>
-          <input id="site-url" name="site_url" type="url" required maxlength="2048" placeholder="https://example.com" autocomplete="url">
+          <input id="site-url" name="site_url" type="text" inputmode="url" required maxlength="2048" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false">
           <div class="discovery-actions"><button id="analyze" type="button" class="button primary">Analyze my business</button><button id="no-website" type="button" class="button text">I don't have a website</button></div>
           <p id="no-website-help" class="hint" hidden>Continue manually. To create the required site record, add a public business profile or landing-page address before completing setup.</p>
         </section>
         <section class="step" data-step="1" hidden>
-          <p class="eyebrow">Step 2</p><h2 id="step-title-1" tabindex="-1">Confirm your business details</h2>
-          <p>These are suggestions from public homepage content. Edit anything that is incomplete or wrong.</p>
+          <p class="eyebrow">Step 2</p><h2 id="step-title-1" tabindex="-1">Here’s what Growth OS learned</h2>
+          <p>Nothing below is saved yet. Review the evidence, edit or remove anything that is wrong, and add what is missing.</p>
           <div id="discovery-source" class="source-note" hidden></div>
-          <label for="confirmed-site-url">Website, public profile, or landing-page address</label><input id="confirmed-site-url" type="url" required maxlength="2048" placeholder="https://example.com">
-          <label for="tenant-name">Organization name</label><input id="tenant-name" required maxlength="200" autocomplete="organization">
-          <label for="workspace-name">Workspace name</label><input id="workspace-name" required maxlength="200">
-          <label for="site-name">Website name</label><input id="site-name" required maxlength="200" placeholder="Main website">
-          <label for="company-name">Business name</label><input id="company-name" required maxlength="200" autocomplete="organization">
-          <label for="business-description">Business description</label><textarea id="business-description" maxlength="4000" rows="5"></textarea>
-          <label for="products-services">Products or services <span>(optional)</span></label><textarea id="products-services" maxlength="4000" rows="3"></textarea>
-          <details><summary>Public links found</summary><ul id="discovered-links"></ul></details>
+          <p class="evidence-key"><strong>Observed</strong> means the value appeared on a public page. <strong>Inferred</strong> means Growth OS interpreted public content.</p>
+
+          <div class="field-review"><label for="confirmed-site-url">Website, public profile, or landing-page address</label><input id="confirmed-site-url" type="text" inputmode="url" required maxlength="2048" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false"><div id="site-url-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="tenant-name">Organization name</label><input id="tenant-name" required maxlength="200" autocomplete="organization"></div>
+          <div class="field-review"><label for="workspace-name">Workspace name</label><input id="workspace-name" required maxlength="200"></div>
+          <div class="field-review"><label for="site-name">Website name</label><input id="site-name" required maxlength="200" placeholder="Main website"></div>
+          <div class="field-review"><label for="company-name">Business name</label><input id="company-name" required maxlength="200" autocomplete="organization"><div id="company-name-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="business-description">Business description</label><textarea id="business-description" maxlength="4000" rows="5" placeholder="What the business does and who it helps"></textarea><div id="business-description-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="products-services">Products or services <span>(optional)</span></label><textarea id="products-services" maxlength="4000" rows="4" placeholder="One offering per line"></textarea><div id="products-services-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="industry-category">Industry or category <span>(optional)</span></label><input id="industry-category" maxlength="1000" placeholder="For example, sustainable packaging"><div id="industry-category-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="positioning">Value proposition or positioning <span>(optional)</span></label><textarea id="positioning" maxlength="4000" rows="3" placeholder="Why customers choose this business"></textarea><div id="positioning-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="target-audience">Target audience <span>(optional)</span></label><textarea id="target-audience" maxlength="4000" rows="3" placeholder="The customers or communities you want to reach"></textarea><div id="target-audience-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="locations-markets">Locations or markets <span>(optional)</span></label><textarea id="locations-markets" maxlength="4000" rows="3" placeholder="Cities, regions, or markets served"></textarea><div id="locations-markets-evidence" class="evidence-list"></div></div>
+
+          <fieldset class="links-editor"><legend>Contact, social, and important pages <span>(optional)</span></legend><p class="hint">Review-only references are not added to your business profile. You can edit, remove, or add links before continuing.</p><div id="discovered-links"></div><button id="add-link" type="button" class="button secondary">Add a link</button></fieldset>
         </section>
         <section class="step" data-step="2" hidden>
           <p class="eyebrow">Step 3</p><h2 id="step-title-2" tabindex="-1">Choose your primary growth goal</h2>
@@ -63,7 +70,7 @@
         </section>
         <section class="step" data-step="4" hidden>
           <p class="eyebrow">Step 5</p><h2 id="step-title-4" tabindex="-1">Review your setup</h2><div id="review" class="review"></div>
-          <div class="safety-note"><strong>Growth OS is paused.</strong> Completing setup stores your business context. It does not start monitoring or actions.</div>
+          <div class="safety-note"><strong>Growth OS is paused.</strong> Completing setup stores your confirmed business context. It does not start monitoring or actions.</div>
         </section>
         <div class="actions"><button id="back" type="button" class="button secondary" hidden>Back</button><button id="next" type="submit" class="button primary">Save and continue</button><a id="open-dashboard" class="button primary" href="/dashboard" hidden>Open dashboard</a></div>
       </form>
