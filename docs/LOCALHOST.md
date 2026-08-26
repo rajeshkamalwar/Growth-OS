@@ -116,8 +116,8 @@ explicitly disposable database with a verified backup.
 
 ## Tests
 
-Use a separate disposable PostgreSQL database for the PostgreSQL integration suite. The test guard
-rejects database names that do not identify a test/disposable database.
+Use a separate disposable PostgreSQL database for the PostgreSQL integration suite. Never point
+`GROWTH_OS_TEST_DATABASE_URL` at the development, staging, production, or an unknown database.
 
 ```bash
 createdb --owner=growth_os growth_os_test
@@ -175,14 +175,18 @@ Reinstall the current checkout with `make install`. The wheel includes `growth_o
 
 ## Intentional local data reset
 
-This permanently deletes the named local development database. Stop Growth OS first, verify the
-database name is exactly `growth_os`, and preserve any wanted demo data with `pg_dump` before reset.
-Never run this procedure against an unknown, shared, staging, or production database.
+This permanently deletes the named local development database. Stop Growth OS first. The commands
+below pin PostgreSQL to loopback and abort unless the connected database reports the exact name
+`growth_os`. Preserve any wanted demo data with `pg_dump` before reset. Never run this procedure
+against an unknown, shared, staging, or production database.
 
 ```bash
-pg_dump --format=custom --file=growth_os-local-backup.dump growth_os
-dropdb growth_os
-createdb --owner=growth_os growth_os
+test "$(psql --host=127.0.0.1 --username=growth_os --dbname=growth_os \
+  --tuples-only --no-align --command='select current_database()')" = growth_os
+pg_dump --host=127.0.0.1 --username=growth_os --dbname=growth_os \
+  --format=custom --file=growth_os-local-backup.dump
+dropdb --host=127.0.0.1 --username=growth_os growth_os
+createdb --host=127.0.0.1 --username=growth_os --owner=growth_os growth_os
 make migrate
 ```
 
