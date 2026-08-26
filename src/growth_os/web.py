@@ -1,3 +1,4 @@
+from collections.abc import Awaitable, Callable
 from pathlib import Path
 
 from fastapi import APIRouter
@@ -32,6 +33,14 @@ def create_web_router() -> APIRouter:
     @router.get("/entry.js", include_in_schema=False)
     async def entry_js() -> FileResponse:
         return FileResponse(ASSETS / "entry.js", media_type="text/javascript")
+
+    @router.get("/app.css", include_in_schema=False)
+    async def app_css() -> FileResponse:
+        return FileResponse(ASSETS / "app.css", media_type="text/css")
+
+    @router.get("/app.js", include_in_schema=False)
+    async def app_js() -> FileResponse:
+        return FileResponse(ASSETS / "app.js", media_type="text/javascript")
 
     @router.get("/onboarding", include_in_schema=False)
     async def onboarding() -> FileResponse:
@@ -144,4 +153,34 @@ def create_web_router() -> APIRouter:
     async def dashboard_js() -> FileResponse:
         return FileResponse(ASSETS / "dashboard.js", media_type="text/javascript")
 
+    for workspace in (
+        "opportunities",
+        "activity",
+        "approvals",
+        "reports",
+        "integrations",
+        "settings",
+    ):
+        router.add_api_route(
+            f"/{workspace}",
+            _asset_response(f"{workspace}.html", "text/html", HTML_HEADERS),
+            include_in_schema=False,
+        )
+        router.add_api_route(
+            f"/{workspace}.js",
+            _asset_response(f"{workspace}.js", "text/javascript"),
+            include_in_schema=False,
+        )
+
     return router
+
+
+def _asset_response(
+    filename: str,
+    media_type: str,
+    headers: dict[str, str] | None = None,
+) -> Callable[[], Awaitable[FileResponse]]:
+    async def response() -> FileResponse:
+        return FileResponse(ASSETS / filename, media_type=media_type, headers=headers)
+
+    return response

@@ -119,8 +119,9 @@ async def test_all_customer_pages_share_security_headers_and_accessible_controls
         assert response.headers["x-frame-options"] == "DENY"
 
     orchestrator = await client.get("/growth-orchestrator")
-    assert "<label>Tenant ID" in orchestrator.text
-    assert "<label>Workspace ID" in orchestrator.text
+    assert "Tenant ID" not in orchestrator.text
+    assert "Workspace ID" not in orchestrator.text
+    assert "Growth OS requires JavaScript" in orchestrator.text
 
     dashboard_css = await client.get("/dashboard.css")
     assert "grid-template-columns:repeat(12,minmax(0,1fr))" in dashboard_css.text

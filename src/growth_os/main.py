@@ -10,6 +10,7 @@ from growth_os.api.execution import create_execution_router
 from growth_os.api.foundation import create_foundation_router
 from growth_os.api.geo_intelligence import create_geo_intelligence_router
 from growth_os.api.health import ReadinessProbe, create_health_router
+from growth_os.api.onboarding_discovery import create_onboarding_discovery_router
 from growth_os.api.orchestrator import create_orchestrator_router
 from growth_os.api.reporting import create_reporting_router
 from growth_os.api.social_intelligence import create_social_intelligence_router
@@ -58,6 +59,7 @@ def create_app(
     app = FastAPI(title=app_settings.app_name, lifespan=lifespan)
     install_error_handlers(app)
     app.include_router(create_health_router(app_readiness_probe))
+    app.include_router(create_onboarding_discovery_router())
     app.include_router(create_foundation_router(app_session_factory))
     app.include_router(create_execution_router(app_session_factory))
     app.include_router(create_geo_intelligence_router(app_session_factory))
