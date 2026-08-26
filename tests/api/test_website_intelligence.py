@@ -145,3 +145,21 @@ async def test_analysis_rejects_cross_origin_and_wrong_site_ownership(
         headers=headers,
     )
     assert wrong_context.status_code == 404
+
+
+async def test_website_page_wires_current_site_manual_analysis_and_safe_evidence(
+    database: tuple[AsyncClient, async_sessionmaker],
+) -> None:
+    client, _ = database
+    page = await client.get("/website-intelligence")
+    script = await client.get("/website-intelligence.js")
+
+    assert page.status_code == 200
+    assert 'id="current-site-name"' in page.text
+    assert 'id="analysis-form"' in page.text
+    assert 'id="observed-pages"' in page.text
+    assert "never crawls or changes your site" in page.text
+    assert 'method:"POST"' in script.text
+    assert "/website-analyses" in script.text
+    assert "textContent" in script.text
+    assert "innerHTML" not in script.text

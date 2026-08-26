@@ -240,10 +240,16 @@ async def test_geo_customer_page_assets_and_openapi_contract(
     assert page.headers["cache-control"] == "no-store"
     assert "AI answer visibility intelligence" in page.text
     assert "does not contact external AI" in page.text
+    assert 'id="geo-form"' in page.text
+    assert "does not contact an AI provider or start monitoring" in page.text
     assert stylesheet.status_code == 200
     assert stylesheet.headers["content-type"].startswith("text/css")
     assert script.status_code == 200
     assert script.headers["content-type"].startswith("text/javascript")
+    assert 'method:"POST"' in script.text
+    assert "/geo-analyses" in script.text
+    assert "textContent" in script.text
+    assert "innerHTML" not in script.text
 
     create_path = "/api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/geo-analyses"
     assert "post" in schema["paths"][create_path]

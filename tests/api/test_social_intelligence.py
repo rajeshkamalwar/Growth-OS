@@ -316,10 +316,16 @@ async def test_social_customer_page_assets_and_openapi_contract(
     assert page.headers["cache-control"] == "no-store"
     assert "nothing is published" in page.text
     assert "Observed inputs are marked as observed" in page.text
+    assert 'id="strategy-form"' in page.text
+    assert "Approved drafts remain unpublished" in page.text
     css = await client.get("/social-strategy.css")
     js = await client.get("/social-strategy.js")
     assert css.status_code == 200 and css.headers["content-type"].startswith("text/css")
     assert js.status_code == 200 and "dataset.ready" in js.text
+    assert 'method:"POST"' in js.text
+    assert 'method:"PATCH"' in js.text
+    assert "Approved does not mean scheduled or published" in js.text
+    assert "innerHTML" not in js.text
 
     schema = (await client.get("/openapi.json")).json()
     paths = schema["paths"]

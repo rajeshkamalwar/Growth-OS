@@ -247,5 +247,11 @@ def test_authority_movement_deduplicates_provider_rows_and_ui_escapes_evidence()
 
     assert result.summary["gained_links"] == 1
     script = Path("src/growth_os/web_assets/authority_opportunities.js").read_text()
+    page = Path("src/growth_os/web_assets/authority_opportunities.html").read_text()
     assert "innerHTML" not in script
     assert "textContent" in script
+    assert 'id="evidence-form"' in page
+    assert "never creates backlinks or sends outreach" in page
+    assert "/backlink-evidence" in script
+    assert 'method:"POST"' in script
+    assert "No backlink was created and no outreach was sent" in script
