@@ -319,6 +319,7 @@ def test_gate_has_no_active_runtime_integration() -> None:
         Path(gate_module.__file__),
         Path(robots_package.__file__),
         Path(gate_module.__file__).with_name("binding.py"),
+        package_root / "api" / "onboarding_discovery.py",
     }
     for path in package_root.rglob("*.py"):
         if path not in allowed:

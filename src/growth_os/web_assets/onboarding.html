@@ -10,117 +10,64 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to onboarding</a>
-  <header class="site-header">
-    <a class="wordmark" href="/" aria-label="Growth OS home">Growth OS</a>
-    <p>Business setup</p>
-  </header>
-  <main id="main">
-    <div class="layout">
-      <aside aria-label="Onboarding progress">
-        <p class="eyebrow">Your setup</p>
-        <h1>Tell us about your business</h1>
-        <p class="intro">Add what you know now. You can return and update it at any time.</p>
-        <p id="progress-label" class="progress-label">Step 1 of 8</p>
-        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
-        <ol id="step-list">
-          <li aria-current="step">Organization</li><li>Website</li><li>Business</li>
-          <li>Audience</li><li>Goal</li><li>Competitors</li><li>Autonomy</li><li>Review</li>
-        </ol>
-      </aside>
-
-      <section id="step-panel" class="panel" aria-labelledby="step-title-0">
-        <div id="loading" role="status" aria-live="polite">Checking for saved progress…</div>
-        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
-        <div id="error" class="error" role="alert" hidden>
-          <p id="error-message"></p>
-          <button id="retry" type="button" class="button secondary">Try again</button>
-        </div>
-
-        <form id="onboarding-form" novalidate hidden>
-          <section class="step" data-step="0">
-            <p class="eyebrow">Step 1</p><h2 id="step-title-0" tabindex="-1">Organization and workspace</h2>
-            <p>Give this workspace names your team will recognize.</p>
-            <label for="tenant-name">Organization name</label>
-            <input id="tenant-name" name="tenant_name" required maxlength="200" autocomplete="organization">
-            <label for="workspace-name">Workspace name</label>
-            <input id="workspace-name" name="workspace_name" required maxlength="200">
-          </section>
-
-          <section class="step" data-step="1" hidden>
-            <p class="eyebrow">Step 2</p><h2 id="step-title-1" tabindex="-1">Your website</h2>
-            <p>We will store this website address only. Nothing is crawled or connected during setup.</p>
-            <label for="site-name">Website name</label>
-            <input id="site-name" name="site_name" required maxlength="200" placeholder="Main website">
-            <label for="site-url">Website address</label>
-            <input id="site-url" name="site_url" type="url" required maxlength="2048" placeholder="https://example.com">
-          </section>
-
-          <section class="step" data-step="2" hidden>
-            <p class="eyebrow">Step 3</p><h2 id="step-title-2" tabindex="-1">What does your business do?</h2>
-            <label for="company-name">Company name</label>
-            <input id="company-name" name="company_name" required maxlength="200" autocomplete="organization">
-            <label for="business-description">Company description</label>
-            <textarea id="business-description" name="business_description" maxlength="4000" rows="5"></textarea>
-            <label for="products-services">Products or services</label>
-            <textarea id="products-services" name="products_services" maxlength="4000" rows="4"></textarea>
-          </section>
-
-          <section class="step" data-step="3" hidden>
-            <p class="eyebrow">Step 4</p><h2 id="step-title-3" tabindex="-1">Who do you serve?</h2>
-            <label for="target-audience">Target audience</label>
-            <textarea id="target-audience" name="target_audience" maxlength="4000" rows="4"></textarea>
-            <label for="locations-markets">Locations or markets</label>
-            <textarea id="locations-markets" name="locations_markets" maxlength="4000" rows="3"></textarea>
-            <label for="positioning">Positioning</label>
-            <textarea id="positioning" name="positioning" maxlength="4000" rows="3"></textarea>
-            <label for="brand-voice">Brand voice</label>
-            <textarea id="brand-voice" name="brand_voice" maxlength="4000" rows="3"></textarea>
-          </section>
-
-          <section class="step" data-step="4" hidden>
-            <p class="eyebrow">Step 5</p><h2 id="step-title-4" tabindex="-1">Your primary growth goal</h2>
-            <label for="objective">What is the main outcome you want?</label>
-            <textarea id="objective" name="objective" required maxlength="2000" rows="4"></textarea>
-            <label for="success-definition">How will you recognize success? <span>(optional)</span></label>
-            <textarea id="success-definition" name="success_definition" maxlength="2000" rows="3"></textarea>
-            <label for="target-date">Target date <span>(optional)</span></label>
-            <input id="target-date" name="target_date" type="date">
-          </section>
-
-          <section class="step" data-step="5" hidden>
-            <p class="eyebrow">Step 6</p><h2 id="step-title-5" tabindex="-1">Competitors</h2>
-            <p>Add one competitor per line. You can leave this empty if you are not sure yet.</p>
-            <label for="competitors">Competitor names</label>
-            <textarea id="competitors" name="competitors" maxlength="4000" rows="7" placeholder="Example competitor&#10;Another competitor"></textarea>
-            <p class="hint">Up to 20 competitors, each no longer than 200 characters.</p>
-          </section>
-
-          <section class="step" data-step="6" hidden>
-            <p class="eyebrow">Step 7</p><h2 id="step-title-6" tabindex="-1">How should Growth OS help?</h2>
-            <fieldset>
-              <legend>Choose a preference</legend>
-              <label class="choice"><input type="radio" name="level" value="observe_only" checked> <span><strong>Observe only</strong>Store context without suggesting or doing work.</span></label>
-              <label class="choice"><input type="radio" name="level" value="recommend_only"> <span><strong>Recommend only</strong>Prepare recommendations for your review.</span></label>
-              <label class="choice"><input type="radio" name="level" value="approval_required"> <span><strong>Ask before every action</strong>Nothing proceeds without approval.</span></label>
-              <label class="choice"><input type="radio" name="level" value="low_risk_auto"> <span><strong>Prefer low-risk automation</strong>Record this preference for future policy setup.</span></label>
-            </fieldset>
-            <div class="safety-note"><strong>Setup remains paused.</strong> This preference does not grant permission, start work, or change approval requirements.</div>
-          </section>
-
-          <section class="step" data-step="7" hidden>
-            <p class="eyebrow">Step 8</p><h2 id="step-title-7" tabindex="-1">Review your setup</h2>
-            <div id="review" class="review"></div>
-            <div class="safety-note"><strong>Growth OS is paused.</strong> Completing setup stores your business context. It does not start monitoring or actions.</div>
-          </section>
-
-          <div class="actions">
-            <button id="back" type="button" class="button secondary" hidden>Back</button>
-            <button id="next" type="submit" class="button primary">Save and continue</button>
-            <a id="open-dashboard" class="button primary" href="/dashboard" hidden>Open dashboard</a>
-          </div>
-        </form>
-      </section>
-    </div>
-  </main>
+  <header class="site-header"><a class="wordmark" href="/" aria-label="Growth OS home">Growth OS</a><p>Business setup</p></header>
+  <main id="main"><div class="layout">
+    <aside aria-label="Onboarding progress">
+      <p class="eyebrow">Your setup</p><h1>Start with your website</h1>
+      <p class="intro">We can safely read the public homepage, then you decide what to keep.</p>
+      <p id="progress-label" class="progress-label">Step 1 of 5</p>
+      <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+      <ol id="step-list"><li aria-current="step">Website</li><li>Confirm details</li><li>Goal</li><li>Autonomy</li><li>Review</li></ol>
+    </aside>
+    <section id="step-panel" class="panel" aria-labelledby="step-title-0">
+      <div id="loading" role="status" aria-live="polite">Checking for saved progress…</div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="error" class="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button" class="button secondary">Try again</button></div>
+      <form id="onboarding-form" novalidate hidden>
+        <section class="step" data-step="0">
+          <p class="eyebrow">Step 1</p><h2 id="step-title-0" tabindex="-1">What is your website?</h2>
+          <p>We only analyze the public homepage after robots rules and network safety checks pass. Analysis does not save your business or change the site.</p>
+          <label for="site-url">Website address</label>
+          <input id="site-url" name="site_url" type="url" required maxlength="2048" placeholder="https://example.com" autocomplete="url">
+          <div class="discovery-actions"><button id="analyze" type="button" class="button primary">Analyze my business</button><button id="no-website" type="button" class="button text">I don't have a website</button></div>
+          <p id="no-website-help" class="hint" hidden>Continue manually. To create the required site record, add a public business profile or landing-page address before completing setup.</p>
+        </section>
+        <section class="step" data-step="1" hidden>
+          <p class="eyebrow">Step 2</p><h2 id="step-title-1" tabindex="-1">Confirm your business details</h2>
+          <p>These are suggestions from public homepage content. Edit anything that is incomplete or wrong.</p>
+          <div id="discovery-source" class="source-note" hidden></div>
+          <label for="confirmed-site-url">Website, public profile, or landing-page address</label><input id="confirmed-site-url" type="url" required maxlength="2048" placeholder="https://example.com">
+          <label for="tenant-name">Organization name</label><input id="tenant-name" required maxlength="200" autocomplete="organization">
+          <label for="workspace-name">Workspace name</label><input id="workspace-name" required maxlength="200">
+          <label for="site-name">Website name</label><input id="site-name" required maxlength="200" placeholder="Main website">
+          <label for="company-name">Business name</label><input id="company-name" required maxlength="200" autocomplete="organization">
+          <label for="business-description">Business description</label><textarea id="business-description" maxlength="4000" rows="5"></textarea>
+          <label for="products-services">Products or services <span>(optional)</span></label><textarea id="products-services" maxlength="4000" rows="3"></textarea>
+          <details><summary>Public links found</summary><ul id="discovered-links"></ul></details>
+        </section>
+        <section class="step" data-step="2" hidden>
+          <p class="eyebrow">Step 3</p><h2 id="step-title-2" tabindex="-1">Choose your primary growth goal</h2>
+          <label for="objective">What is the main outcome you want?</label><textarea id="objective" required maxlength="2000" rows="4"></textarea>
+          <label for="success-definition">How will you recognize success? <span>(optional)</span></label><textarea id="success-definition" maxlength="2000" rows="3"></textarea>
+          <label for="target-date">Target date <span>(optional)</span></label><input id="target-date" type="date">
+        </section>
+        <section class="step" data-step="3" hidden>
+          <p class="eyebrow">Step 4</p><h2 id="step-title-3" tabindex="-1">How should Growth OS help?</h2>
+          <fieldset><legend>Choose a preference</legend>
+            <label class="choice"><input type="radio" name="level" value="observe_only" checked> <span><strong>Observe only</strong>Store context without suggesting or doing work.</span></label>
+            <label class="choice"><input type="radio" name="level" value="recommend_only"> <span><strong>Recommend only</strong>Prepare recommendations for your review.</span></label>
+            <label class="choice"><input type="radio" name="level" value="approval_required"> <span><strong>Ask before every action</strong>Nothing proceeds without approval.</span></label>
+            <label class="choice"><input type="radio" name="level" value="low_risk_auto"> <span><strong>Prefer low-risk automation</strong>Record this preference for future policy setup.</span></label>
+          </fieldset>
+          <div class="safety-note"><strong>Setup remains paused.</strong> This preference does not grant permission, start work, or change approval requirements.</div>
+        </section>
+        <section class="step" data-step="4" hidden>
+          <p class="eyebrow">Step 5</p><h2 id="step-title-4" tabindex="-1">Review your setup</h2><div id="review" class="review"></div>
+          <div class="safety-note"><strong>Growth OS is paused.</strong> Completing setup stores your business context. It does not start monitoring or actions.</div>
+        </section>
+        <div class="actions"><button id="back" type="button" class="button secondary" hidden>Back</button><button id="next" type="submit" class="button primary">Save and continue</button><a id="open-dashboard" class="button primary" href="/dashboard" hidden>Open dashboard</a></div>
+      </form>
+    </section>
+  </div></main>
 </body>
 </html>

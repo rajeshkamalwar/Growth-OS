@@ -33,9 +33,12 @@ async def test_onboarding_shell_is_semantic_and_hardened(client: AsyncClient) ->
     assert response.headers["x-frame-options"] == "DENY"
     assert '<link rel="icon" href="data:,">' in response.text
     assert '<main id="main">' in response.text
-    assert response.text.count('<section class="step"') == 8
+    assert response.text.count('<section class="step"') == 5
     assert 'id="step-panel" class="panel" aria-labelledby="step-title-0"' in response.text
-    assert response.text.count('id="step-title-') == 8
+    assert response.text.count('id="step-title-') == 5
+    assert "Analyze my business" in response.text
+    assert "I don't have a website" in response.text
+    assert "Confirm your business details" in response.text
     assert "Growth OS is paused" in response.text
     assert "does not grant permission" in response.text
     assert "X-Tenant-ID" not in response.text
@@ -70,7 +73,8 @@ async def test_onboarding_assets_are_local_and_available(client: AsyncClient) ->
     assert "textContent" in javascript.text
     assert "innerHTML" not in javascript.text
     assert "Competitors cannot be removed" not in javascript.text
-    assert "is_archived" in javascript.text
+    assert "/api/v1/onboarding/discover" in javascript.text
+    assert "Homepage suggestions are ready. Nothing has been saved yet." in javascript.text
     assert "autonomySummary" in javascript.text
     assert " — ${detail}" in javascript.text
     assert 'setAttribute("aria-labelledby",`step-title-${step}`)' in javascript.text
