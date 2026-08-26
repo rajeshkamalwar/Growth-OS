@@ -309,8 +309,22 @@ async def test_full_local_dashboard_history_dedupe_provenance_approvals_and_asse
         )
     ).json()
     assert history["total"] == 1
+    other_workspace_id = (
+        await client.post(
+            f"/api/v1/tenants/{tenant_id}/workspaces", headers=headers, json={"name": "Other"}
+        )
+    ).json()["id"]
+    other_history = await client.get(
+        f"/api/v1/tenants/{tenant_id}/workspaces/{other_workspace_id}/reports", headers=headers
+    )
+    assert other_history.json() == {"items": [], "total": 0}
+    other_report = await client.post(
+        f"/api/v1/tenants/{tenant_id}/workspaces/{other_workspace_id}/reports", headers=headers
+    )
+    assert other_report.status_code == 201
+    assert other_report.json()["report"]["workspace_id"] == other_workspace_id
     async with factory() as session:
-        assert len((await session.scalars(select(CustomerReport))).all()) == 1
+        assert len((await session.scalars(select(CustomerReport))).all()) == 2
 
 
 @pytest.mark.anyio

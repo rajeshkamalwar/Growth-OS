@@ -229,6 +229,18 @@ async def test_monitoring_cycle_dedupes_audits_openapi_pause_kill_and_tenant_saf
     repeated = await client.post(base, headers=headers)
     assert repeated.json()["id"] == body["id"]
     assert repeated.json()["deduplicated"] is True
+    listed = await client.get(base, headers=headers)
+    assert listed.json()["total"] == 1
+    other_workspace_id = (
+        await client.post(
+            f"/api/v1/tenants/{tenant_id}/workspaces", headers=headers, json={"name": "Other"}
+        )
+    ).json()["id"]
+    other_workspace_cycles = await client.get(
+        f"/api/v1/tenants/{tenant_id}/workspaces/{other_workspace_id}/monitoring-cycles",
+        headers=headers,
+    )
+    assert other_workspace_cycles.json() == {"items": [], "total": 0}
     assert (await client.get(base, headers={"X-Tenant-ID": other_tenant})).status_code == 404
     paused = await client.post(
         f"{base}/{body['id']}/pause", headers=headers, json={"expected_status": "completed"}

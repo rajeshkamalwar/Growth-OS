@@ -70,7 +70,42 @@ async def test_workspace_shell_does_not_fetch_tenant_wide_approvals_or_activity(
     assert javascript.status_code == 200
     assert "/action-proposals?" not in javascript.text
     assert "/audit-events?" not in javascript.text
-    assert "API can enforce workspace scope" in javascript.text
+    assert "AUTH REQUIRED" in javascript.text
+    assert "Tenant-wide proposals are deliberately not fetched" in javascript.text
+    assert "Tenant-wide audit events are deliberately not fetched" in javascript.text
+
+
+async def test_shared_saas_pages_use_only_truthful_workspace_requests(
+    client: AsyncClient,
+) -> None:
+    javascript = (await client.get("/app.js")).text
+
+    for route in (
+        "/dashboard",
+        "/opportunities",
+        "/activity",
+        "/approvals",
+        "/reports",
+        "/integrations",
+        "/settings",
+    ):
+        response = await client.get(route)
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-store"
+        assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
+
+    assert 'page==="opportunities"){body=await api(endpoint("/monitoring-cycles"))' in javascript
+    assert 'endpoint("/monitoring-cycles"),{method:"POST"}' not in javascript
+    assert 'api(endpoint("/dashboard"))' in javascript
+    assert 'api(endpoint("/reports"))' in javascript
+    assert 'api(endpoint("/reports"),{method:"POST"})' in javascript
+    assert "Generate current report" in javascript
+    assert "Evidence details" in javascript
+    assert "LOCAL ONLY" in javascript
+    assert "NOT CONNECTED" in javascript
+    assert "SETUP REQUIRED" in javascript
+    assert "attempts to connect an external account" in javascript
+    assert 'a.href="/onboarding"' in javascript
 
 
 async def test_onboarding_assets_are_local_and_available(client: AsyncClient) -> None:
