@@ -226,7 +226,7 @@ def test_extraction_makes_no_external_calls(monkeypatch: pytest.MonkeyPatch) -> 
     assert actual.h1_texts == ("Observed",)
 
 
-def test_module_has_only_standard_library_imports_and_no_active_path_reference() -> None:
+def test_module_has_only_standard_library_imports_and_one_intentional_consumer() -> None:
     repository_root = Path(__file__).resolve().parents[2]
     module_path = repository_root / "src/growth_os/evidence/on_page.py"
     syntax = ast.parse(module_path.read_text(encoding="utf-8"))
@@ -247,6 +247,9 @@ def test_module_has_only_standard_library_imports_and_no_active_path_reference()
     ]
 
     assert imported_roots <= {"__future__", "dataclasses", "html", "re", "urllib"}
-    assert all(
-        "growth_os.evidence" not in path.read_text(encoding="utf-8") for path in active_paths
-    )
+    consumers = {
+        path.relative_to(repository_root).as_posix()
+        for path in active_paths
+        if "growth_os.evidence" in path.read_text(encoding="utf-8")
+    }
+    assert consumers == {"src/growth_os/seo.py"}

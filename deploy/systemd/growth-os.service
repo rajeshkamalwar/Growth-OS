@@ -1,0 +1,37 @@
+[Unit]
+Description=Growth OS FastAPI application
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=growth-os
+Group=growth-os
+WorkingDirectory=/opt/growth-os/current
+EnvironmentFile=/etc/growth-os/growth-os.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/growth-os/venv/bin/uvicorn growth_os.main:app --host 127.0.0.1 --port 8000 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=30
+TimeoutStopSec=30
+KillSignal=SIGTERM
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=growth-os
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

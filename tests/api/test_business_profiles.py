@@ -96,6 +96,7 @@ async def test_profile_lifecycle_is_partial_stable_and_audited(
         "business_description",
         "products_services",
         "target_audience",
+        "locations_markets",
         "positioning",
         "brand_voice",
         "created_at",
@@ -120,7 +121,15 @@ async def test_profile_lifecycle_is_partial_stable_and_audited(
     assert updated["business_description"] is None
 
     async with session_factory() as session:
-        events = list((await session.scalars(select(AuditEvent))).all())
+        events = list(
+            (
+                await session.scalars(
+                    select(AuditEvent).where(
+                        AuditEvent.resource_type == "workspace_business_profile"
+                    )
+                )
+            ).all()
+        )
     by_type = {event.event_type: event for event in events}
     assert set(by_type) == {
         "workspace_business_profile.created",
@@ -232,7 +241,11 @@ async def test_duplicate_and_concurrent_creation_conflict_without_extra_audits(
         profile_count = await session.scalar(
             select(func.count()).select_from(WorkspaceBusinessProfile)
         )
-        audit_count = await session.scalar(select(func.count()).select_from(AuditEvent))
+        audit_count = await session.scalar(
+            select(func.count())
+            .select_from(AuditEvent)
+            .where(AuditEvent.resource_type == "workspace_business_profile")
+        )
     assert profile_count == 1
     assert audit_count == 1
 
@@ -288,7 +301,11 @@ async def test_failed_access_and_mutations_do_not_add_audits(
     )
 
     async with session_factory() as session:
-        audit_count = await session.scalar(select(func.count()).select_from(AuditEvent))
+        audit_count = await session.scalar(
+            select(func.count())
+            .select_from(AuditEvent)
+            .where(AuditEvent.resource_type == "workspace_business_profile")
+        )
     assert audit_count == 1
 
 
@@ -314,7 +331,11 @@ async def test_failed_commit_rolls_back_profile_and_audit(
         profile_count = await session.scalar(
             select(func.count()).select_from(WorkspaceBusinessProfile)
         )
-        audit_count = await session.scalar(select(func.count()).select_from(AuditEvent))
+        audit_count = await session.scalar(
+            select(func.count())
+            .select_from(AuditEvent)
+            .where(AuditEvent.resource_type == "workspace_business_profile")
+        )
     assert profile_count == 0
     assert audit_count == 0
 
@@ -345,7 +366,11 @@ async def test_failed_update_rolls_back_changes_and_audit(
 
     async with session_factory() as session:
         profile = await session.get(WorkspaceBusinessProfile, profile_id)
-        audit_count = await session.scalar(select(func.count()).select_from(AuditEvent))
+        audit_count = await session.scalar(
+            select(func.count())
+            .select_from(AuditEvent)
+            .where(AuditEvent.resource_type == "workspace_business_profile")
+        )
     assert profile is not None
     assert profile.company_name == "Original"
     assert audit_count == 1

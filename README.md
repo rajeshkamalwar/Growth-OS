@@ -1,28 +1,38 @@
 # Growth OS
 
-Backend foundation for the Autonomous Growth OS. The repository provides a FastAPI
-control plane, PostgreSQL persistence and migrations, tenant-safe foundation resources,
-health checks, tests, and CI. Product integrations, billing, agents, autonomous actions,
-and the frontend remain intentionally out of scope.
+Customer-facing foundation for the Autonomous Growth OS. The repository provides a FastAPI
+control plane, PostgreSQL persistence and migrations, a tenant-safe business onboarding journey,
+health checks, tests, and CI. Product integrations, billing, agents, and autonomous actions remain
+intentionally out of scope.
 
 ## Requirements
 
 - Python 3.12
-- Docker with Docker Compose (for local PostgreSQL)
+- PostgreSQL 16 listening on loopback
 
 ## Local development
 
 ```bash
 cp .env.example .env
-docker compose up -d db
 make install
-make migrate
-make dev
+# Start PostgreSQL 16 separately, then:
+make local
 ```
 
 The API is available at `http://127.0.0.1:8000`. Use `GET /health` for process
 liveness and `GET /ready` for database-backed readiness. Interactive API documentation
 is available at `http://127.0.0.1:8000/docs`.
+
+`make local` applies pending migrations and starts one non-reloading Uvicorn process bound
+explicitly to loopback. Use `make dev` when source reload is useful. See
+[`docs/LOCALHOST.md`](docs/LOCALHOST.md) for PostgreSQL setup, environment variables, shutdown,
+testing, troubleshooting, and the intentional local data-reset procedure.
+
+Open `http://127.0.0.1:8000/onboarding` for the responsive eight-step business setup journey. It
+stores organization/workspace, website, business, audience/market, primary-goal, competitor, and
+paused autonomy-preference context through the API. Browser storage remembers only navigation IDs;
+PostgreSQL is the authoritative business memory. Completing setup stores context but starts no
+monitoring or action.
 
 Foundation endpoints are under `/api/v1`. Tenant-owned routes require the provider-neutral
 `X-Tenant-ID` request header to match the tenant ID in the path. This header is an explicit
@@ -60,9 +70,17 @@ Each workspace may store a bounded catalog of customer-supplied competitors at
 `/api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/competitors`. Use `POST` on the collection,
 `GET` on the collection or a nested `/{competitor_id}`, and `PATCH` on a nested competitor.
 Names are required; normalized HTTP(S) website URLs and notes are optional and may be cleared.
-The catalog is inert stored context only: it performs no crawling, discovery, monitoring,
+Active competitors are returned by default. A competitor removed during onboarding is soft-archived
+through `PATCH {"is_archived": true}`, retained for audit/recovery, and restorable; pass
+`include_archived=true` on the collection read to include archived records. The catalog is inert
+stored context only: it performs no crawling, discovery, monitoring,
 inference, outreach, backlink activity, connector call, or external action. Successful mutations
 add one value-redacted audit containing only the workspace ID and sorted supplied field names.
+
+Read the bounded durable memory used by onboarding and later capabilities with
+`GET /api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/business-context`. It returns the owned
+workspace, sites, profile (including optional locations/markets), primary goal, active competitors,
+paused autonomy preference, and foundational onboarding status without creating an audit event.
 
 Read foundational onboarding completeness with
 `GET /api/v1/tenants/{tenant_id}/workspaces/{workspace_id}/onboarding-status`. The response reports
@@ -81,6 +99,14 @@ Run the complete local verification suite with:
 make check
 ```
 
+## Self-hosted deployment
+
+The V1 deployment target is a single operator-controlled Linux VPS using PostgreSQL 16, systemd,
+Uvicorn, and Nginx. See [`docs/VPS-DEPLOYMENT.md`](docs/VPS-DEPLOYMENT.md) for the exact environment,
+migration, service, HTTPS, backup, smoke-test, and rollback procedures. The repository deployment
+artifacts are under [`deploy/`](deploy/). Production deployment and external provider actions remain
+explicitly approval-gated.
+
 ## Offline on-page evidence extraction
 
 `growth_os.evidence.extract_on_page_evidence` deterministically extracts a bounded internal
@@ -90,9 +116,6 @@ Python standard-library parsing.
 
 This component is offline parsing substrate only. It does not fetch URLs, resolve DNS, read files,
 persist or audit content, score pages, infer missing values, recommend changes, or execute actions.
-
-Stop PostgreSQL with `docker compose down`. The named database volume is retained; use
-`docker compose down --volumes` only when intentionally discarding local development data.
 
 ## Migrations and rollback
 
@@ -125,3 +148,9 @@ it only in a disposable development database. Before any downgrade involving mea
 stop writes, obtain explicit approval, take and verify a backup, and test recovery. Reapply the
 migration before restoring rows, then validate tenant/workspace ownership and exact-name
 uniqueness.
+
+For V1-001, retain the additive `locations_markets` column and competitor `is_archived` flag when
+reverting application consumers. Downgrading `20260823_0008` discards archive-state metadata, and
+downgrading `20260823_0007` drops stored locations/markets. Run either downgrade only against a
+disposable database unless explicit approval, a verified backup, and a tested recovery plan cover
+the meaningful data.

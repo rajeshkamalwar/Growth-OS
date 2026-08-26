@@ -49,6 +49,10 @@ async def _ready() -> None:
     return None
 
 
+def policy_audits():
+    return select(AuditEvent).where(AuditEvent.resource_type == "workspace_autonomy_policy")
+
+
 def headers(tenant_id: object) -> dict[str, str]:
     return {"X-Tenant-ID": str(tenant_id)}
 
@@ -100,7 +104,7 @@ async def test_lifecycle_defaults_paused_and_writes_redacted_audits(
     assert updated.json()["is_paused"] is False
     assert updated.json()["level"] == "low_risk_auto"
     async with session_factory() as session:
-        audits = list((await session.scalars(select(AuditEvent))).all())
+        audits = list((await session.scalars(policy_audits())).all())
         side_effect_counts = [
             await session.scalar(select(func.count()).select_from(model))
             for model in (ExecutionJob, ExecutionRun, ActionProposal, ApprovalDecision)
@@ -133,7 +137,7 @@ async def test_explicit_create_pause_is_audited_as_supplied(
     )
     assert response.status_code == 201 and response.json()["is_paused"] is False
     async with session_factory() as session:
-        audit = await session.scalar(select(AuditEvent))
+        audit = await session.scalar(policy_audits())
     assert audit is not None
     assert audit.details == {
         "workspace_id": workspace_id,
@@ -260,7 +264,7 @@ async def test_concurrent_create_conflicts_without_extra_audit(
     assert conflict.json() == {"error": {"code": "conflict", "message": "Resource already exists"}}
     async with session_factory() as session:
         assert await session.scalar(select(func.count()).select_from(WorkspaceAutonomyPolicy)) == 1
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(policy_audits())).all())) == 1
 
 
 async def test_tenant_non_disclosure_and_missing_resources(
@@ -291,7 +295,7 @@ async def test_tenant_non_disclosure_and_missing_resources(
         policies = list((await session.scalars(select(WorkspaceAutonomyPolicy))).all())
         assert len(policies) == 1
         assert policies[0].level.value == "observe_only" and policies[0].is_paused is True
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(policy_audits())).all())) == 1
 
 
 async def test_missing_policy_and_unsupported_routes(client: AsyncClient) -> None:
@@ -316,7 +320,7 @@ async def test_get_and_failed_validation_are_audit_read_only(
     invalid_path = policy_url(tenant_id, "not-a-uuid")
     assert (await client.get(invalid_path, headers=headers(tenant_id))).status_code == 422
     async with session_factory() as session:
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(policy_audits())).all())) == 1
 
 
 @pytest.mark.parametrize("failure_method", ["flush", "commit"])
@@ -340,7 +344,7 @@ async def test_persistence_failures_roll_back_policy_and_audit(
     assert response.status_code == 500
     async with session_factory() as session:
         assert await session.scalar(select(func.count()).select_from(WorkspaceAutonomyPolicy)) == 0
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 0
+        assert len(list((await session.scalars(policy_audits())).all())) == 0
 
 
 @pytest.mark.parametrize("failure_method", ["flush", "commit"])
@@ -366,4 +370,4 @@ async def test_update_persistence_failures_restore_policy_and_audit(
         policy = await session.scalar(select(WorkspaceAutonomyPolicy))
         assert policy is not None
         assert policy.level.value == "observe_only" and policy.is_paused is True
-        assert await session.scalar(select(func.count()).select_from(AuditEvent)) == 1
+        assert len(list((await session.scalars(policy_audits())).all())) == 1

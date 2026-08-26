@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your Growth OS workspace</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/onboarding.css">
+  <script src="/onboarding.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to onboarding</a>
+  <header class="site-header"><a class="wordmark" href="/" aria-label="Growth OS home">Growth OS</a><p>Business setup</p></header>
+  <main id="main"><div class="layout">
+    <aside aria-label="Onboarding progress">
+      <p class="eyebrow">Your setup</p><h1>Start with your website</h1>
+      <p class="intro">We can safely read public pages, then you decide what to keep.</p>
+      <p id="progress-label" class="progress-label">Step 1 of 5</p>
+      <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+      <ol id="step-list"><li aria-current="step">Website</li><li>Confirm details</li><li>Goal</li><li>Autonomy</li><li>Review</li></ol>
+    </aside>
+    <section id="step-panel" class="panel" aria-labelledby="step-title-0">
+      <div id="loading" role="status" aria-live="polite">Checking for saved progress…</div>
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="error" class="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button" class="button secondary">Try again</button></div>
+      <form id="onboarding-form" novalidate hidden>
+        <section class="step" data-step="0">
+          <p class="eyebrow">Step 1</p><h2 id="step-title-0" tabindex="-1">What is your website?</h2>
+          <p>Enter the address the way you normally would. We only read public pages after robots rules and network safety checks pass. Analysis does not save your business or change the site.</p>
+          <label for="site-url">Website address</label>
+          <input id="site-url" name="site_url" type="text" inputmode="url" required maxlength="2048" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false">
+          <div class="discovery-actions"><button id="analyze" type="button" class="button primary">Analyze my business</button><button id="no-website" type="button" class="button text">I don't have a website</button></div>
+          <p id="no-website-help" class="hint" hidden>Continue manually. To create the required site record, add a public business profile or landing-page address before completing setup.</p>
+        </section>
+        <section class="step" data-step="1" hidden>
+          <p class="eyebrow">Step 2</p><h2 id="step-title-1" tabindex="-1">Here’s what Growth OS learned</h2>
+          <p>Nothing below is saved yet. Review the evidence, edit or remove anything that is wrong, and add what is missing.</p>
+          <div id="discovery-source" class="source-note" hidden></div>
+          <p class="evidence-key"><strong>Observed</strong> means the value appeared on a public page. <strong>Inferred</strong> means Growth OS interpreted public content.</p>
+
+          <div class="field-review"><label for="confirmed-site-url">Website, public profile, or landing-page address</label><input id="confirmed-site-url" type="text" inputmode="url" required maxlength="2048" placeholder="example.com" autocomplete="url" autocapitalize="none" spellcheck="false"><div id="site-url-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="tenant-name">Organization name</label><input id="tenant-name" required maxlength="200" autocomplete="organization"></div>
+          <div class="field-review"><label for="workspace-name">Workspace name</label><input id="workspace-name" required maxlength="200"></div>
+          <div class="field-review"><label for="site-name">Website name</label><input id="site-name" required maxlength="200" placeholder="Main website"></div>
+          <div class="field-review"><label for="company-name">Business name</label><input id="company-name" required maxlength="200" autocomplete="organization"><div id="company-name-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="business-description">Business description</label><textarea id="business-description" maxlength="4000" rows="5" placeholder="What the business does and who it helps"></textarea><div id="business-description-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="products-services">Products or services <span>(optional)</span></label><textarea id="products-services" maxlength="4000" rows="4" placeholder="One offering per line"></textarea><div id="products-services-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="industry-category">Industry or category <span>(optional)</span></label><input id="industry-category" maxlength="1000" placeholder="For example, sustainable packaging"><div id="industry-category-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="positioning">Value proposition or positioning <span>(optional)</span></label><textarea id="positioning" maxlength="4000" rows="3" placeholder="Why customers choose this business"></textarea><div id="positioning-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="target-audience">Target audience <span>(optional)</span></label><textarea id="target-audience" maxlength="4000" rows="3" placeholder="The customers or communities you want to reach"></textarea><div id="target-audience-evidence" class="evidence-list"></div></div>
+          <div class="field-review"><label for="locations-markets">Locations or markets <span>(optional)</span></label><textarea id="locations-markets" maxlength="4000" rows="3" placeholder="Cities, regions, or markets served"></textarea><div id="locations-markets-evidence" class="evidence-list"></div></div>
+
+          <fieldset class="links-editor"><legend>Contact, social, and important pages <span>(optional)</span></legend><p class="hint">Review-only references are not added to your business profile. You can edit, remove, or add links before continuing.</p><div id="discovered-links"></div><button id="add-link" type="button" class="button secondary">Add a link</button></fieldset>
+        </section>
+        <section class="step" data-step="2" hidden>
+          <p class="eyebrow">Step 3</p><h2 id="step-title-2" tabindex="-1">Choose your primary growth goal</h2>
+          <label for="goal-search">Find a goal</label><input id="goal-search" type="search" autocomplete="off" placeholder="Search goals, for example leads or SEO" aria-describedby="goal-search-help">
+          <p id="goal-search-help" class="hint">Choose a standard goal so Growth OS can prioritize consistently.</p>
+          <label for="objective">Primary goal</label>
+          <select id="objective" required>
+            <option value="">Choose a goal</option>
+            <option value="LEAD_GENERATION">Lead generation</option>
+            <option value="ONLINE_SALES">Online sales</option>
+            <option value="QUALIFIED_TRAFFIC">Qualified website traffic</option>
+            <option value="ORGANIC_SEARCH_VISIBILITY">Organic search visibility</option>
+            <option value="LOCAL_SEARCH_VISIBILITY">Local search visibility</option>
+            <option value="GEO_AI_VISIBILITY">GEO / AI visibility</option>
+            <option value="CONVERSION_RATE">Conversion rate</option>
+            <option value="SOCIAL_GROWTH">Social audience growth</option>
+            <option value="SOCIAL_ENGAGEMENT">Social engagement</option>
+            <option value="AUTHORITY_BACKLINKS">Authority and backlinks</option>
+            <option value="BRAND_AWARENESS">Brand awareness</option>
+            <option value="PRODUCT_LAUNCH">Product launch</option>
+            <option value="MARKET_EXPANSION">Market expansion</option>
+            <option value="RETENTION">Customer retention</option>
+            <option value="OTHER">Other</option>
+          </select>
+          <div id="custom-goal-group" hidden><label for="custom-goal">Describe your goal</label><input id="custom-goal" maxlength="500" placeholder="A goal not listed above"></div>
+          <div id="goal-follow-up" hidden>
+            <label id="success-definition-label" for="success-definition">How will you recognize success? <span>(optional)</span></label><textarea id="success-definition" maxlength="2000" rows="3"></textarea>
+            <label for="target-date">Target date <span>(optional)</span></label><input id="target-date" type="date">
+          </div>
+        </section>
+        <section class="step" data-step="3" hidden>
+          <p class="eyebrow">Step 4</p><h2 id="step-title-3" tabindex="-1">How should Growth OS help?</h2>
+          <fieldset><legend>Choose a preference</legend>
+            <label class="choice"><input type="radio" name="level" value="observe_only" checked> <span><strong>Observe only</strong>Store context without suggesting or doing work.</span></label>
+            <label class="choice"><input type="radio" name="level" value="recommend_only"> <span><strong>Recommend only</strong>Prepare recommendations for your review.</span></label>
+            <label class="choice"><input type="radio" name="level" value="approval_required"> <span><strong>Ask before every action</strong>Nothing proceeds without approval.</span></label>
+            <label class="choice"><input type="radio" name="level" value="low_risk_auto"> <span><strong>Prefer low-risk automation</strong>Record this preference for future policy setup.</span></label>
+          </fieldset>
+          <div class="safety-note"><strong>Setup remains paused.</strong> This preference does not grant permission, start work, or change approval requirements.</div>
+        </section>
+        <section class="step" data-step="4" hidden>
+          <p class="eyebrow">Step 5</p><h2 id="step-title-4" tabindex="-1">Review your setup</h2><div id="review" class="review"></div>
+          <div class="safety-note"><strong>Growth OS is paused.</strong> Completing setup stores your confirmed business context. It does not start monitoring or actions.</div>
+        </section>
+        <div class="actions"><button id="back" type="button" class="button secondary" hidden>Back</button><button id="next" type="submit" class="button primary">Save and continue</button><a id="open-dashboard" class="button primary" href="/dashboard" hidden>Open dashboard</a></div>
+      </form>
+    </section>
+  </div></main>
+</body>
+</html>
